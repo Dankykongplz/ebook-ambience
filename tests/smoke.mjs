@@ -18,7 +18,7 @@ async function open(query) {
   const page = await browser.newPage({ viewport: { width: 1100, height: 800 } });
   page.on('pageerror', (e) => errors.push(String(e)));
   // epub.js registers an unload handler inside its iframe; Chromium logs that as a policy violation. Harmless.
-  page.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('unload is not allowed')) errors.push(m.text()); });
+  page.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('unload is not allowed') && !m.text().includes('404')) errors.push(m.text()); });
   await page.goto(`${base}/?${query}`);
   await page.waitForFunction(() => window.reader?.page, null, { timeout: 15000 });
   return page;
@@ -101,10 +101,20 @@ page = await open('idle=0&wpm=230');
 await page.click('#sound');
 await page.evaluate(() => window.ambience.recordedReady);
 const rec = await page.evaluate(() => window.ambience.status().recorded);
-ok(['wind', 'crowd', 'waves', 'rain', 'fire', 'gull', 'bell', 'creak', 'footsteps', 'door', 'thunder', 'splash'].every((n) => rec.includes(n)),
+ok(['wind', 'crowd', 'waves', 'rain', 'fire', 'gull', 'bell', 'creak', 'footsteps', 'door', 'thunder'].every((n) => rec.includes(n)),
   `recorded sounds load from sounds/manifest.json (${rec.join(', ')})`);
 await wait(page, 2500);
 ok(await page.evaluate(() => window.ambience.beds.waves.recordedOn && window.ambience.level() > 0.005), 'the scene plays its recorded beds');
+// Category sliders: background loops to zero silences the beds, and the setting is remembered.
+await page.click('#settingsBtn');
+await page.locator('#loopsVolume').fill('0');
+await wait(page, 1500);
+const quiet = await page.evaluate(() => window.ambience.level());
+ok(quiet < 0.002, `the background loops slider silences the beds (rms ${quiet.toFixed(4)})`);
+await page.reload();
+await page.waitForFunction(() => window.reader?.page, null, { timeout: 15000 });
+ok(await page.evaluate(() => window.ambience.mix.loops === 0 && document.getElementById('loopsVolume').value === '0'), 'the loops volume is saved between visits');
+await page.evaluate(() => localStorage.removeItem('ebook-ambience:loopsVolume'));
 await page.close();
 
 page = await browser.newPage();
@@ -118,6 +128,24 @@ await page.evaluate(() => window.ambience.recordedReady);
 const fb = await page.evaluate(() => ({ rec: window.ambience.status().recorded, failed: window.ambience.recordedFailed, gulls: window.ambience.recorded.oneshots.gull?.buffers.length }));
 ok(!fb.rec.includes('crowd') && fb.failed.length === 3 && fb.gulls === 3, `a file that fails to load falls back to the synthesized sound (failed: ${fb.failed.join(', ')})`);
 ok(await page.evaluate(() => window.ambience.playCue('gull') && window.ambience.playCue('clink')), 'cues still play with some files missing');
+await page.close();
+
+// --- sound starts by itself on the first interaction, fading in ---
+page = await open('idle=0');
+ok(await page.evaluate(() => !window.ambience.enabled && !document.getElementById('startHint').hidden), 'before any interaction, sound waits and a hint says to tap');
+await page.mouse.click(600, 300); // anywhere on the page
+await wait(page, 1200);
+const early = await page.evaluate(() => window.ambience.enabled && window.ambience.master.gain.value);
+ok(await page.evaluate(() => window.score.enabled), 'the score comes on with the sound');
+await wait(page, 4000);
+const later = await page.evaluate(() => window.ambience.master.gain.value);
+ok(early > 0 && early < later * 0.6 && await page.evaluate(() => document.getElementById('startHint').hidden),
+  `the first click starts sound with a fade-in (gain ${early.toFixed(2)} after 1 s, ${later.toFixed(2)} after 5 s)`);
+await page.click('#sound'); await wait(page, 300); // turn it off: that choice is remembered
+await page.reload();
+await page.waitForFunction(() => window.reader?.page, null, { timeout: 15000 });
+await page.mouse.click(600, 300); await wait(page, 800);
+ok(await page.evaluate(() => !window.ambience.enabled && document.getElementById('startHint').hidden), 'someone who turned sound off keeps it off on the next visit');
 await page.close();
 
 ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);

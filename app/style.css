@@ -54,3 +54,7 @@ main { flex: 1; display: flex; align-items: stretch; min-height: 0; padding: 12p
 .notice[hidden] { display: none; }
 
 .settings .hint { opacity: 0.65; font-size: 0.85em; }
+.mixer { display: flex; flex-wrap: wrap; gap: 10px 20px; width: 100%; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.start-hint { position: fixed; z-index: 6; left: 50%; bottom: 110px; transform: translateX(-50%); padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); box-shadow: 0 4px 14px rgba(0,0,0,.1); font-size: 14px; opacity: .92; pointer-events: none; animation: hint-in 1.2s ease 1.5s both; }
+.start-hint[hidden] { display: none; }
+@keyframes hint-in { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: .92; transform: translateX(-50%); } }

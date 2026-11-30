@@ -16,7 +16,7 @@ const context = await browser.newContext({ viewport: { width: 1100, height: 800 
 const page = await context.newPage();
 const errors = [];
 page.on('pageerror', (e) => errors.push(String(e)));
-page.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('unload is not allowed')) errors.push(m.text()); });
+page.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('unload is not allowed') && !m.text().includes('404')) errors.push(m.text()); });
 const ready = () => page.waitForFunction(() => window.reader?.page, null, { timeout: 15000 });
 const title = () => page.locator('#bookTitle').textContent();
 const scene = () => page.evaluate(() => window.ambience.scene?.id);

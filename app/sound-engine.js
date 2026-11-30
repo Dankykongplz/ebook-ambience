@@ -9,7 +9,7 @@
 //   1. Beds: continuous loops (wind, rain, waves, fire, crowd, room tone).
 //      All beds run all the time; a scene only sets each bed's level.
 //   2. One-shots: short events (gull, bell, creak, clink, door, thunder,
-//      footsteps, splash, gust). A scene fires them at random intervals, and
+//      footsteps, gust). A scene fires them at random intervals, and
 //      phrase cues fire them when the reader reaches a sentence.
 //   3. Mood: a quiet sustained chord picked from the scene's mood.
 //
@@ -79,6 +79,7 @@ export class AmbienceEngine {
   constructor() {
     this.ctx = null;
     this.volume = 0.7;
+    this.mix = { loops: 0.8, effects: 0.7 }; // per-category levels, under the overall volume
     this.enabled = false;
     this.active = true;          // false while the reader is idle
     this.moodEnabled = true;
@@ -121,6 +122,12 @@ export class AmbienceEngine {
     this.outdoorFilter.type = 'lowpass'; this.outdoorFilter.frequency.value = 16000;
     this.outdoorFilter.connect(this.sceneBus);
 
+    // Category faders: background loops (beds) and effects (one-shots and cues).
+    this.loopsIn = ctx.createGain(); this.loopsIn.connect(this.sceneBus);
+    this.loopsOut = ctx.createGain(); this.loopsOut.connect(this.outdoorFilter);
+    this.effectsBus = ctx.createGain(); this.effectsBus.connect(this.sceneBus);
+    this.applyMix(true);
+
     this.analyser = ctx.createAnalyser(); this.analyser.fftSize = 512;
     this.master.connect(this.analyser);
 
@@ -129,7 +136,7 @@ export class AmbienceEngine {
       fire: this.makeFire(), crowd: this.makeCrowd(), room: this.makeRoom(),
     };
     for (const [name, bed] of Object.entries(this.beds)) {
-      bed.out.connect(['wind', 'rain', 'waves'].includes(name) ? this.outdoorFilter : this.sceneBus);
+      bed.out.connect(['wind', 'rain', 'waves'].includes(name) ? this.loopsOut : this.loopsIn);
     }
 
     this.timer = setInterval(() => this.tick(), 100);
@@ -231,12 +238,23 @@ export class AmbienceEngine {
   }
 
   // ---------- public controls ----------
-  async setEnabled(on) {
+  // fadeSeconds: a slow fade-in (used when sound starts by itself on opening the app).
+  async setEnabled(on, { fadeSeconds = 0 } = {}) {
     this.enabled = on;
     if (on) await this.init();
+    this.fadeTau = on && fadeSeconds ? fadeSeconds / 3 : null; // ~95% of full volume after fadeSeconds
     this.updateMaster();
   }
   setVolume(v) { this.volume = v; this.updateMaster(); }
+  // mix: { loops, effects }, each 0..1.
+  setMix(mix) { Object.assign(this.mix, mix); this.applyMix(); this.emit(); }
+  applyMix(immediate = false) {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    for (const [node, v] of [[this.loopsIn, this.mix.loops], [this.loopsOut, this.mix.loops], [this.effectsBus, this.mix.effects]]) {
+      if (immediate) node.gain.value = v; else node.gain.setTargetAtTime(v, t, 0.05);
+    }
+  }
   setActive(active) {
     if (this.active === active) return;
     this.active = active; this.updateMaster();
@@ -252,7 +270,8 @@ export class AmbienceEngine {
     const t = this.ctx.currentTime;
     if (playing && this.ctx.state === 'suspended') await this.ctx.resume();
     this.master.gain.cancelScheduledValues(t);
-    this.master.gain.setTargetAtTime(playing ? this.volume : 0, t, playing ? 0.6 : 0.8);
+    this.master.gain.setTargetAtTime(playing ? this.volume : 0, t, playing ? (this.fadeTau ?? 0.6) : 0.8);
+    this.fadeTau = null;
     clearTimeout(this.suspendTimer);
     if (!playing) this.suspendTimer = setTimeout(() => {
       if (!(this.enabled && this.active)) this.ctx.suspend();
@@ -566,7 +585,7 @@ export class AmbienceEngine {
     const g = ctx.createGain();
     g.gain.value = gainValue * (0.6 + 0.6 * (this.scene?.intensity ?? 0.5)) * (this.cueBoost ? 1.6 : 1);
     const p = ctx.createStereoPanner(); p.pan.value = rand(-panRange, panRange);
-    g.connect(p).connect(this.sceneBus);
+    g.connect(p).connect(this.effectsBus);
     setTimeout(() => { g.disconnect(); p.disconnect(); }, 12000);
     return g;
   }
@@ -671,16 +690,6 @@ export class AmbienceEngine {
       while (t < when + dur * 0.7) { g.gain.linearRampToValueAtTime(rand(0.4, 1), t); t += rand(0.3, 0.9); }
       g.gain.linearRampToValueAtTime(0, when + dur);
       src.connect(lp).connect(g).connect(out); src.stop(when + dur + 0.1);
-    },
-    splash(when) {
-      const ctx = this.ctx, out = this.oneshotOut(0.5, 0.7);
-      const src = ctx.createBufferSource(); src.buffer = this.noise.pink;
-      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.7;
-      bp.frequency.setValueAtTime(2500, when); bp.frequency.exponentialRampToValueAtTime(500, when + 1.2);
-      const g = ctx.createGain(); g.gain.value = 0; g.gain.setValueAtTime(0, when);
-      g.gain.linearRampToValueAtTime(1.4, when + 0.04); g.gain.exponentialRampToValueAtTime(0.001, when + 1.4);
-      src.connect(bp).connect(g).connect(out); src.start(when, rand(0, 6), 1.5);
-      this.click(out, when, 0.15, 150, 0.8); // the body hitting the water
     },
     gust(when) {
       const ctx = this.ctx, out = this.oneshotOut(0.7, 0.8);

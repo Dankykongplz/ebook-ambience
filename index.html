@@ -15,12 +15,16 @@
   <select id="toc" aria-label="Chapter"></select>
   <div class="controls">
     <button id="sound" class="sound off" aria-pressed="false" title="Turn ambient sound on or off">🔇 Sound off</button>
-    <label class="vol" title="Volume">🔉 <input id="volume" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Volume"></label>
+    <label class="vol" title="Overall volume">🔉 <input id="volume" type="range" min="0" max="1" step="0.01" value="0.7" aria-label="Volume"></label>
     <button id="settingsBtn" aria-expanded="false" title="Settings">⚙</button>
   </div>
 </header>
 
 <div id="settings" class="settings" hidden>
+  <div id="mixer" class="mixer">
+    <label class="vol">Background loops <input id="loopsVolume" type="range" min="0" max="1" step="0.01" aria-label="Background loops volume"></label>
+    <label class="vol">Effects <input id="effectsVolume" type="range" min="0" max="1" step="0.01" aria-label="Effects volume"></label>
+  </div>
   <label><input id="mood" type="checkbox"> Ambience mood chord</label>
   <label title="Recorded sounds from Freesound (see sounds/CREDITS.md). Off plays the synthesized versions."><input id="recorded" type="checkbox" checked> Recorded sounds <span id="recordedInfo" class="hint"></span></label>
   <label>Pause sound after
@@ -41,6 +45,7 @@
   <button id="builtinBook" hidden>Back to the Moby-Dick sample</button>
 </div>
 <div id="notice" class="notice" role="status" title="Click to dismiss" hidden></div>
+<div id="startHint" class="start-hint" hidden>🔊 Tap anywhere to start the sound</div>
 
 <main>
   <button id="prev" class="nav" aria-label="Previous page">‹</button>

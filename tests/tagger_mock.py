@@ -45,11 +45,10 @@ CANNED = {
     "c4": {
         "scenes": [
             {"id": "hall-of-doors", "start": "c4-p0", "title": "Growing huge in the hall", "setting": "Low hall lit by lamps", "timeOfDay": "–", "mood": "wistful", "intensity": 0.35, "ambience": amb(room=0.5, reverb=0.45)},
-            {"id": "pool-of-tears", "start": "c4-p15", "phrase": "splash! she was up to her chin", "title": "Swimming in the pool of tears", "setting": "Salt-water pool", "timeOfDay": "–", "mood": "lively", "intensity": 0.55, "ambience": amb(waves=0.6, room=0.15, oneshots=[{"type": "splash", "every": 8}])},
+            {"id": "pool-of-tears", "start": "c4-p15", "phrase": "splash! she was up to her chin", "title": "Swimming in the pool of tears", "setting": "Salt-water pool", "timeOfDay": "–", "mood": "lively", "intensity": 0.55, "ambience": amb(waves=0.6, room=0.15)},
         ],
         "cues": [
             {"at": "c4-p7", "phrase": "a little pattering of feet", "sound": "footsteps"},
-            {"at": "c4-p15", "phrase": "splash! she was up to her chin", "sound": "splash"},
         ],
         "score": [
             {"start": "c4-p0", "mood": "playful", "intensity": 0.6},

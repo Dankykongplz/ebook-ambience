@@ -13,9 +13,9 @@ If you add a sound under CC-BY, list it here with the author and license, and sh
 | File | Used for | Source (Freesound) | Author | License | Cut from |
 |---|---|---|---|---|---|
 | `wind-210220.mp3` | wind | [Rolling Wind - looping](https://freesound.org/people/ERR0/sounds/210220/) | ERR0 | CC0 1.0 | 0–30 s |
+| `waves-827530.mp3` | waves | [Ocean_coast_04_092025_0659AM](https://freesound.org/people/YevgVerh/sounds/827530/) | YevgVerh | CC0 1.0 | 2–44 s (low-passed at 2.2 kHz and gently compressed so it's a soft, distant surf) |
 | `crowd-651364.mp3` | crowd | [background_chatter_tavern.wav](https://freesound.org/people/dazzamoo/sounds/651364/) | dazzamoo | CC0 1.0 | 3–48 s |
 | `crowd-326313.mp3` | crowd | [Tavern_Ambience_Inside_Laughter.WAV](https://freesound.org/people/ivolipa/sounds/326313/) | ivolipa | CC0 1.0 | 0–37.4 s |
-| `waves-342876.mp3` | waves | [Light waves hitting harbour wall at Hamburg Fischmarkt](https://freesound.org/people/Pfannkuchn/sounds/342876/) | Pfannkuchn | CC0 1.0 | 0–40 s |
 | `rain-856405.mp3` | rain | [20260531 Raining in Bangkok 01](https://freesound.org/people/kijjaz/sounds/856405/) | kijjaz | CC0 1.0 | 8–38 s |
 | `fire-81801.mp3` | fire | [Silencyo_CC_Fire in Fireplace_Close Up_Reverberant2.aif](https://freesound.org/people/silencyo/sounds/81801/) | silencyo | CC0 1.0 | 0–40 s |
 | `gull-510917a.mp3` | gull | [Seagulls_short.wav](https://freesound.org/people/Lydmakeren/sounds/510917/) | Lydmakeren | CC0 1.0 | 0.5–4 s |
@@ -35,10 +35,5 @@ If you add a sound under CC-BY, list it here with the author and license, and sh
 | `door-814857.mp3` | door | [Old.Wooden.Door.Open.and.Close](https://freesound.org/people/MorenaLuz/sounds/814857/) | MorenaLuz | CC0 1.0 | 3.5–10.3 s |
 | `thunder-683420.mp3` | thunder | [Short_Thunder_Deep.wav](https://freesound.org/people/SholeColtis/sounds/683420/) | SholeColtis | CC0 1.0 | 0–6.45 s |
 | `thunder-38250.mp3` | thunder | [thunder7.wav](https://freesound.org/people/nednednerb/sounds/38250/) | nednednerb | CC0 1.0 | 0–10 s |
-| `splash-524524a.mp3` | splash | [Water Splash in Lake 05.wav](https://freesound.org/people/vero.marengere/sounds/524524/) | vero.marengere | CC0 1.0 | 0.3–1.6 s |
-| `splash-524524b.mp3` | splash | [Water Splash in Lake 05.wav](https://freesound.org/people/vero.marengere/sounds/524524/) | vero.marengere | CC0 1.0 | 3.3–4.9 s |
-| `splash-524524c.mp3` | splash | [Water Splash in Lake 05.wav](https://freesound.org/people/vero.marengere/sounds/524524/) | vero.marengere | CC0 1.0 | 5.6–6.9 s |
-| `splash-524524d.mp3` | splash | [Water Splash in Lake 05.wav](https://freesound.org/people/vero.marengere/sounds/524524/) | vero.marengere | CC0 1.0 | 7.7–9.4 s |
-| `splash-524524e.mp3` | splash | [Water Splash in Lake 05.wav](https://freesound.org/people/vero.marengere/sounds/524524/) | vero.marengere | CC0 1.0 | 10.2–12.2 s |
 | `clink-573160.mp3` | clink | [wine glass clink](https://freesound.org/people/fleurescence/sounds/573160/) | fleurescence | CC0 1.0 | 0–2.04 s |
 | `gust-352421.mp3` | gust | [wind_gust.aif](https://freesound.org/people/joseph.larralde/sounds/352421/) | joseph.larralde | CC0 1.0 | 2.2–12 s |

@@ -12,6 +12,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(STORE + k, JSON.stringify(v)); } catch { /* private mode */ } },
 };
 const params = new URLSearchParams(location.search);
+let waitingToStart = false; // set below: sound starts by itself on the first interaction
 
 const engine = new AmbienceEngine();
 window.ambience = engine; // handy in the console, and used by the browser test
@@ -210,12 +211,44 @@ $('idle').addEventListener('change', (e) => { idleSeconds = +e.target.value; sto
 // ---------- controls ----------
 const vol = store.get('volume', 0.7);
 $('volume').value = vol; engine.setVolume(vol);
-$('volume').addEventListener('input', (e) => { engine.setVolume(+e.target.value); store.set('volume', +e.target.value); });
+const announceVolume = (v) => window.dispatchEvent(new CustomEvent('ambience:volume', { detail: v })); // the score follows it
+$('volume').addEventListener('input', (e) => { engine.setVolume(+e.target.value); store.set('volume', +e.target.value); announceVolume(+e.target.value); });
+
+for (const key of ['loops', 'effects']) {
+  const el = $(`${key}Volume`);
+  el.value = store.get(`${key}Volume`, engine.mix[key]);
+  engine.setMix({ [key]: +el.value });
+  el.addEventListener('input', () => { engine.setMix({ [key]: +el.value }); store.set(`${key}Volume`, +el.value); });
+}
 
 $('sound').addEventListener('click', async () => {
   await engine.setEnabled(!engine.enabled);
+  store.set('soundOn', engine.enabled); // remembered: someone who turns sound off keeps it off
+  announceSound(engine.enabled, 0);
   noteActivity();
 });
+
+// Sound is on by default. Browsers only allow audio after the reader interacts
+// with the page, so it starts on the first click, tap or key press anywhere
+// (including inside the book) and fades in over a few seconds.
+const AUTO_FADE = 6;
+// The score listens for this and comes on with the sound.
+function announceSound(on, fadeSeconds) { window.dispatchEvent(new CustomEvent('ambience:sound', { detail: { on, fadeSeconds } })); }
+waitingToStart = params.get('autosound') !== '0' && store.get('soundOn', true);
+function autoStart(e) {
+  if (!waitingToStart) return;
+  waitingToStart = false;
+  $('startHint').hidden = true;
+  // A first click on the sound button itself is handled by its own click handler.
+  if (e?.target?.closest?.('#sound') || engine.enabled) return;
+  announceSound(true, AUTO_FADE); // in the same gesture, so the score's audio is allowed to start too
+  engine.setEnabled(true, { fadeSeconds: AUTO_FADE }).then(noteActivity);
+}
+$('startHint').hidden = !waitingToStart;
+for (const ev of ['pointerdown', 'keydown', 'touchend']) document.addEventListener(ev, autoStart, { capture: true });
+rendition.on('click', autoStart);
+rendition.on('keyup', autoStart);
+rendition.on('touchstart', autoStart);
 
 $('mood').checked = store.get('moodChord', false); // off by default: the score layer covers music
 engine.setMoodEnabled($('mood').checked);
@@ -274,7 +307,7 @@ function render() {
     for (const el of document.querySelectorAll('.fill')) el.style.height = `${Math.round((layers[el.dataset.bed] || 0) * 100)}%`;
   }
   let status;
-  if (!engine.enabled) status = 'Turn sound on to hear the scene';
+  if (!engine.enabled) status = waitingToStart ? 'Tap anywhere to start the sound' : 'Turn sound on to hear the scene';
   else if (!engine.active) status = 'Paused while you are away';
   else status = `Playing · reading ${reader.para?.id || '…'} · ${pace.wpm} wpm`;
   $('status').textContent = status;

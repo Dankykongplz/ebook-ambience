@@ -127,12 +127,7 @@
      "crowd": 0,
      "room": 0.15
     },
-    "oneshots": [
-     {
-      "type": "splash",
-      "every": 8.0
-     }
-    ],
+    "oneshots": [],
     "reverb": 0.1
    }
   },
@@ -177,11 +172,6 @@
    "at": "c4-p7",
    "phrase": "a little pattering of feet",
    "sound": "footsteps"
-  },
-  {
-   "at": "c4-p15",
-   "phrase": "splash! she was up to her chin",
-   "sound": "splash"
   }
  ],
  "score": {
