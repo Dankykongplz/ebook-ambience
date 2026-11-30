@@ -44,6 +44,15 @@ main { flex: 1; display: flex; align-items: stretch; min-height: 0; min-width: 0
 .scene-nav button.on { background: var(--accent); border-color: var(--accent); }
 #wpm { width: 64px; font: inherit; }
 .status { font-size: 12.5px; color: var(--muted); min-width: 150px; text-align: right; }
+/* Keep the card one fixed-height row on wide screens: if it grows and shrinks as the scene's tags,
+   sound meters or status text change, the page area resizes and epub.js re-lays out the page. */
+@media (min-width: 761px) {
+  .card { flex-wrap: nowrap; height: 64px; }
+  .tags { flex-wrap: nowrap; overflow: hidden; }
+  .tag { white-space: nowrap; }
+  .layers { flex: none; }
+  .status { flex: 0 1 220px; min-width: 120px; }
+}
 @media (max-width: 640px) {
   .bar { gap: 6px 8px; padding: 6px 10px; }
   .bar .muted, .lbl { display: none; }

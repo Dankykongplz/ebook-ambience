@@ -105,13 +105,16 @@ function advance(silent = false) {
 }
 setInterval(advance, 200);
 
+let relayout = false; // set while the page is only being re-laid out (size change), not turned
 rendition.on('relocated', (loc) => {
+  const wasRelayout = relayout;
+  relayout = false;
   const prev = reader.page;
   const secsOnPage = (performance.now() - reader.shownAt) / 1000;
   const page = analyzePage(rendition, loc);
   if (!page) return;
   // Learn reading pace from a normal forward page turn.
-  if (prev && reader.forward && !reader.testedPage && pace.learn(prev.words, secsOnPage)) store.set('wpm', pace.wpm);
+  if (prev && !wasRelayout && reader.forward && !reader.testedPage && pace.learn(prev.words, secsOnPage)) store.set('wpm', pace.wpm);
   reader.forward = false;
   reader.testedPage = false;
 
@@ -123,12 +126,13 @@ rendition.on('relocated', (loc) => {
   if (reader.pinned === 'page') reader.pinned = null;
   reader.para?.el.classList.remove('reading');
   reader.para = null;
-  setScene(sceneById[page.sceneAtStart] || sceneBeforeChapter(page.chapter), 'auto');
+  // A re-layout keeps the scene that is playing; the reading cursor picks up from the page top.
+  if (!wasRelayout) setScene(sceneById[page.sceneAtStart] || sceneBeforeChapter(page.chapter), 'auto');
   advance();
 
   store.set(cfiKey, loc.start.cfi);
   $('toc').value = loc.start.href;
-  noteActivity();
+  if (!wasRelayout) noteActivity(); // a size change is not the reader doing something
 });
 
 // Tap a paragraph to say "I'm here"; tap an underlined cue to hear it.
@@ -201,6 +205,7 @@ new ResizeObserver(() => {
   resizeTimer = setTimeout(() => {
     const v = $('viewer'), staged = rendition.manager?._stageSize;
     if (!staged || (Math.abs(staged.width - v.clientWidth) < 2 && Math.abs(staged.height - v.clientHeight) < 2)) return;
+    relayout = true;
     rendition.resize(); // re-measures #viewer and re-displays the current spot
   }, 150);
 }).observe($('viewer'));
