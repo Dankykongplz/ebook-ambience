@@ -175,6 +175,34 @@ const onKey = (e) => {
 document.addEventListener('keyup', onKey);
 rendition.on('keyup', onKey);
 
+// Swipe left/right on the page to turn it (phones and tablets).
+let swipe = null;
+rendition.on('touchstart', (e) => {
+  const t = e.changedTouches[0];
+  swipe = { x: t.screenX, y: t.screenY, at: performance.now() };
+});
+rendition.on('touchend', (e) => {
+  if (!swipe) return;
+  const t = e.changedTouches[0];
+  const dx = t.screenX - swipe.x, dy = t.screenY - swipe.y;
+  const quick = performance.now() - swipe.at < 800;
+  swipe = null;
+  if (quick && Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) (dx < 0 ? next() : rendition.prev());
+});
+
+// epub.js only re-lays out the page on window resize. The page area also changes size when
+// the header wraps, a notice appears or a phone's toolbar slides away, so watch it directly;
+// otherwise the bottom lines of the page get cut off or run under the scene card.
+let resizeTimer = null;
+new ResizeObserver(() => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => {
+    const v = $('viewer'), staged = rendition.manager?._stageSize;
+    if (!staged || (Math.abs(staged.width - v.clientWidth) < 2 && Math.abs(staged.height - v.clientHeight) < 2)) return;
+    rendition.resize(); // re-measures #viewer and re-displays the current spot
+  }, 150);
+}).observe($('viewer'));
+
 // ---------- manual scene override ----------
 function skipScene(delta) {
   const cur = engine.scene || reader.scene;
@@ -290,9 +318,16 @@ $('settingsBtn').addEventListener('click', () => {
 $('layers').innerHTML = BED_NAMES.map((n) =>
   `<div class="layer" title="${n}"><div class="meter"><div class="fill" data-bed="${n}"></div></div>${n}</div>`).join('');
 
+// Icon + a text label that phones hide. Only touch the DOM when it changes: render() runs on
+// every pointerdown, and replacing the node under the pointer would swallow the click.
+function setLabel(btn, icon, text) {
+  const html = `${icon}<span class="lbl"> ${text}</span>`;
+  if (btn.innerHTML !== html) btn.innerHTML = html;
+}
+
 function render() {
   const s = engine.scene || reader.scene;
-  $('sound').textContent = engine.enabled ? '🔊 Sound on' : '🔇 Sound off';
+  setLabel($('sound'), engine.enabled ? '🔊' : '🔇', engine.enabled ? 'Sound on' : 'Sound off');
   $('sound').classList.toggle('on', engine.enabled);
   $('sound').classList.toggle('off', !engine.enabled);
   $('sound').setAttribute('aria-pressed', String(engine.enabled));
