@@ -66,20 +66,35 @@ controls?.insertBefore(btn, document.getElementById('settingsBtn'));
 const settings = document.getElementById('settings');
 const row = document.createElement('label');
 row.className = 'vol';
-row.innerHTML = 'Score volume <input id="scoreVolume" type="range" min="0" max="1" step="0.01" aria-label="Score volume">';
-settings?.prepend(row);
+row.innerHTML = 'Score <input id="scoreVolume" type="range" min="0" max="1" step="0.01" aria-label="Score volume">';
+(document.getElementById('mixer') || settings)?.append(row);
 const vol = row.querySelector('input');
-vol.value = store.get('volume', 0.5);
-score.setVolume(+vol.value);
-vol.addEventListener('input', () => { score.setVolume(+vol.value); store.set('volume', +vol.value); });
+vol.value = store.get('volume', 0.7);
+// The header slider is the overall volume; the score's own slider sits under it.
+let overall = 0.7;
+try { overall = JSON.parse(localStorage.getItem('ebook-ambience:volume')) ?? 0.7; } catch { /* private mode */ }
+const applyScoreVolume = () => score.setVolume(+vol.value * overall);
+applyScoreVolume();
+vol.addEventListener('input', () => { applyScoreVolume(); store.set('volume', +vol.value); });
+window.addEventListener('ambience:volume', (e) => { overall = e.detail; applyScoreVolume(); });
 
 btn.addEventListener('click', async () => {
   await score.setEnabled(!score.enabled);
+  store.set('on', score.enabled); // remembered: someone who turns the score off keeps it off
+});
+
+// The score is on by default: when the reader's sound comes on (by itself on
+// the first interaction, or from the Sound button), the score comes on with it
+// and fades in alongside, unless the reader has turned the score off before.
+window.addEventListener('ambience:sound', (e) => {
+  const { on, fadeSeconds = 0 } = e.detail || {};
+  if (on && !score.enabled && store.get('on', true)) score.setEnabled(true, { fadeSeconds: Math.max(fadeSeconds, 2) });
 });
 
 function render() {
   const s = score.status();
-  btn.textContent = s.enabled ? '🎼 Score on' : '🎼 Score off';
+  const html = `🎼<span class="lbl"> ${s.enabled ? 'Score on' : 'Score off'}</span>`;
+  if (btn.innerHTML !== html) btn.innerHTML = html; // don't replace the node under the pointer mid-click
   btn.classList.toggle('on', s.enabled); btn.classList.toggle('off', !s.enabled);
   btn.setAttribute('aria-pressed', String(s.enabled));
   const card = document.getElementById('sceneTags');

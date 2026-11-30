@@ -15,7 +15,7 @@ const st = () => page.evaluate(() => window.score.status());
 const lvl = () => page.evaluate(() => window.score.level());
 const wait = (ms) => page.waitForTimeout(ms);
 
-await page.goto(`${base}/?idle=0`);
+await page.goto(`${base}/?idle=0&autosound=0`); // the score alone; ambience would otherwise start on the first click
 await page.evaluate(() => localStorage.clear());
 await page.reload();
 await page.waitForFunction(() => window.score && document.getElementById('sceneTitle').textContent !== 'Loading…', null, { timeout: 15000 });
@@ -40,7 +40,7 @@ ok(await page.evaluate(() => document.getElementById('scoreTag')?.textContent.in
 await page.click('#scoreBtn'); await wait(4500); // let the fade and reverb tail finish
 ok((await lvl()) < 0.002, 'score off silences it');
 // Idle pause follows the reader (idle is 4 s here).
-await page.goto(`${base}/?idle=4`);
+await page.goto(`${base}/?idle=4&autosound=0`);
 await page.waitForFunction(() => window.score && document.getElementById('scoreBtn'), null, { timeout: 15000 });
 await page.click('#scoreBtn'); await wait(7000);
 ok((await st()).active === false, 'score pauses when the reader goes idle');

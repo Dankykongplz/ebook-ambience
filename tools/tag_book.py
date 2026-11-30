@@ -40,6 +40,8 @@ for stream in (sys.stdout, sys.stderr):
         pass
 
 MODEL = "claude-opus-5-5"
+# The sounds Claude can pick, with a note on each: sounds/catalog.json.
+CATALOG = json.loads((pathlib.Path(__file__).resolve().parent.parent / "sounds" / "catalog.json").read_text("utf-8"))
 PART_WORDS = 9000           # longer chapters are sent in parts of about this size
 MIN_WORDS = 60              # documents shorter than this (title pages etc.) are skipped
 PRICE_IN, PRICE_OUT = 4.00, 20.00  # USD per million tokens for claude-opus-5-5
@@ -151,20 +153,13 @@ def parts_of(paras):
 # ---------------------------------------------------------------- Claude tagging
 
 def build_models():
-    from pydantic import BaseModel, Field
+    from pydantic import BaseModel, Field, create_model
 
-    Bed = Literal["wind", "rain", "waves", "fire", "crowd", "room"]
-    OneshotType = Literal["gull", "bell", "creak", "clink", "door", "thunder", "footsteps", "splash", "gust"]
+    OneshotType = Literal[tuple(CATALOG["oneshots"])]
     Mood = Literal["calm", "wistful", "lonely", "warm", "lively", "uneasy", "tense", "solemn", "dread", "exhilarated"]
     ScoreMood = Literal["neutral", "ominous", "tense", "relief", "warm", "melancholy", "wonder", "playful"]
 
-    class Layers(BaseModel):
-        wind: float = 0
-        rain: float = 0
-        waves: float = 0
-        fire: float = 0
-        crowd: float = 0
-        room: float = 0
+    Layers = create_model("Layers", **{name: (float, 0) for name in CATALOG["beds"]})
 
     class Oneshot(BaseModel):
         type: OneshotType
@@ -213,9 +208,9 @@ soundscape. Most chapters have 1 to 3 scenes; do not split for small shifts.
 Each scene starts at a paragraph id from the text. The first scene of a chapter
 must start at its first paragraph (unless the text continues the previous scene,
 which you are told about). Choose sounds for what the characters would physically
-hear, not for metaphors. The palette is limited: pick the closest beds even for
-modern settings (a car interior is mostly `room` with some `wind`; a city street
-is `crowd` and `wind`; an office is `room` and a little `crowd`).
+hear, not for metaphors. The palette is limited: pick the closest beds and
+one-shots from the lists below, and build settings that have no bed of their own
+from the mixes listed after them.
 Bed levels are 0 to 1; keep the total of all beds under about 1.6. Use `room` for
 any indoor scene; outdoor beds are muffled automatically indoors. If a scene
 changes mid-paragraph, give the exact words where it changes as `phrase`.
@@ -231,7 +226,16 @@ changes (dread building, a moment of relief, warmth between characters), usually
 every few paragraphs to every page, not every paragraph. Moods: neutral (plain
 narration), ominous (foreboding), tense (danger or conflict now), relief (tension
 released), warm (comfort, affection), melancholy (sadness, loss), wonder (awe),
-playful (humor, lightness). The first score cue must start at the first paragraph."""
+playful (humor, lightness). The first score cue must start at the first paragraph.
+
+BEDS (continuous layers):
+""" + "\n".join(f"- {k}: {v}" for k, v in CATALOG["beds"].items()) + """
+
+ONE-SHOTS (for scene `oneshots` and for cues):
+""" + "\n".join(f"- {k}: {v}" for k, v in CATALOG["oneshots"].items() if not k.startswith("_")) + """
+
+SETTINGS WITHOUT A BED OF THEIR OWN (mix them like this):
+""" + "\n".join(f"- {k}: {v}" for k, v in CATALOG.get("mixes", {}).items())
 
 
 def tag_part(client, model, Tags, label, paras, prev_scene, prev_mood):

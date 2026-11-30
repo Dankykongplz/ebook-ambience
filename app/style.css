@@ -6,11 +6,12 @@
   :root { --bg: #1b1a18; --paper: #24221f; --ink: #e9e3d8; --muted: #9c9385; --accent: #7fb3b8; --line: #3a3631; --chip: #2f2c28; }
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
 body {
   background: var(--bg); color: var(--ink);
   font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
   display: flex; flex-direction: column;
+  height: 100vh; height: 100dvh; /* dvh: the visible area on phones, not counting the browser's toolbars */
 }
 .bar { display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
 .title { font-weight: 600; margin-right: auto; flex: 1 1 0; min-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -22,11 +23,11 @@ button, select { font: inherit; color: var(--ink); background: var(--paper); bor
 .vol { display: flex; align-items: center; gap: 4px; }
 .vol input { width: 100px; accent-color: var(--accent); }
 .bar { position: relative; }
-.settings { position: absolute; z-index: 5; top: 50px; right: 16px; left: 16px; max-width: 720px; margin-left: auto; display: flex; gap: 12px 20px; flex-wrap: wrap; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+.settings { position: absolute; z-index: 5; top: 50px; max-height: calc(100dvh - 70px); overflow-y: auto; right: 16px; left: 16px; max-width: 720px; margin-left: auto; display: flex; gap: 12px 20px; flex-wrap: wrap; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
 .settings[hidden] { display: none; }
-main { flex: 1; display: flex; align-items: stretch; min-height: 0; padding: 12px 0; }
-#viewer { flex: 1; max-width: 760px; margin: 0 auto; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
-.nav { border: none; background: none; font-size: 40px; color: var(--muted); width: 56px; }
+main { flex: 1; display: flex; align-items: stretch; min-height: 0; min-width: 0; padding: 12px 0; }
+#viewer { flex: 1; min-width: 0; max-width: 760px; margin: 0 auto; overflow: hidden; position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
+.nav { flex: none; border: none; background: none; font-size: 40px; color: var(--muted); width: 56px; padding: 0; touch-action: manipulation; }
 .nav:hover { color: var(--ink); }
 .card { display: flex; gap: 16px; align-items: center; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--paper); flex-wrap: wrap; min-height: 64px; }
 .card[hidden] { display: none; }
@@ -43,10 +44,48 @@ main { flex: 1; display: flex; align-items: stretch; min-height: 0; padding: 12p
 .scene-nav button.on { background: var(--accent); border-color: var(--accent); }
 #wpm { width: 64px; font: inherit; }
 .status { font-size: 12.5px; color: var(--muted); min-width: 150px; text-align: right; }
+/* Keep the card one fixed-height row on wide screens: if it grows and shrinks as the scene's tags,
+   sound meters or status text change, the page area resizes and epub.js re-lays out the page. */
+@media (min-width: 761px) {
+  .card { flex-wrap: nowrap; height: 64px; }
+  .tags { flex-wrap: nowrap; overflow: hidden; }
+  .tag { white-space: nowrap; }
+  .layers { flex: none; }
+  .status { flex: 0 1 220px; min-width: 120px; }
+}
 @media (max-width: 640px) {
-  .nav { width: 32px; font-size: 30px; }
-  .layers { display: none; }
-  .status { text-align: left; }
+  .bar { gap: 6px 8px; padding: 6px 10px; }
+  .bar .muted, .lbl { display: none; }
+  .title { min-width: 0; flex: 1 1 calc(100% - 70px); } /* row 1: title + open book */
+  #toc { flex: 1 1 0; min-width: 0; max-width: none; } /* row 2: chapter + sound controls */
+  .controls { gap: 6px; }
+  .vol input { width: 64px; }
+  button, select { padding: 5px 8px; }
+  .settings { left: 8px; right: 8px; top: 86px; max-height: calc(100dvh - 110px); }
+  main { padding: 6px 0; }
+  #viewer { border-radius: 4px; }
+  .nav { width: 30px; font-size: 30px; }
+  .card { gap: 4px 10px; padding: 6px 10px; min-height: 0; flex-wrap: nowrap; }
+  .card-main { flex: 1 1 auto; }
+  .scene-title { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tags { flex-wrap: nowrap; overflow: hidden; margin-top: 2px; -webkit-mask-image: linear-gradient(to right, #000 85%, transparent); mask-image: linear-gradient(to right, #000 85%, transparent); }
+  .tag { white-space: nowrap; font-size: 11.5px; }
+  .layers, .status { display: none; }
+  .start-hint { bottom: 70px; }
+}
+/* Short screens (phones held sideways, small laptop windows): give the page the height. */
+@media (max-height: 500px) {
+  .bar { padding-top: 4px; padding-bottom: 4px; gap: 8px; flex-wrap: nowrap; }
+  .bar .muted, .lbl { display: none; }
+  .title { flex: 0 1 auto; min-width: 0; }
+  #toc { flex: 1 1 0; min-width: 0; }
+  .controls { gap: 6px; }
+  .vol input { width: 70px; }
+  main { padding: 4px 0; }
+  .card { padding: 4px 10px; min-height: 0; flex-wrap: nowrap; }
+  .tags, .layers, .status { display: none; }
+  .settings { top: 44px; max-height: calc(100dvh - 54px); }
+  .start-hint { bottom: 50px; }
 }
 
 .notice { margin: 8px 16px 0; padding: 8px 12px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; background: var(--paper); font-size: 14px; cursor: pointer; }
@@ -54,3 +93,9 @@ main { flex: 1; display: flex; align-items: stretch; min-height: 0; padding: 12p
 .notice[hidden] { display: none; }
 
 .settings .hint { opacity: 0.65; font-size: 0.85em; }
+.mixer { display: flex; flex-wrap: wrap; gap: 10px 20px; width: 100%; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.start-hint { position: fixed; z-index: 6; left: 50%; bottom: 110px; transform: translateX(-50%); padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); box-shadow: 0 4px 14px rgba(0,0,0,.1); font-size: 14px; opacity: .92; pointer-events: none; animation: hint-in 1.2s ease 1.5s both; }
+.start-hint[hidden] { display: none; }
+@keyframes hint-in { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: .92; transform: translateX(-50%); } }
+.credits { color: var(--accent); align-self: center; }
+.settings .autotag { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding-top: 10px; border-top: 1px solid var(--line); }
