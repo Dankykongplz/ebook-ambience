@@ -16,9 +16,11 @@ phrases ("the door was flung open" bangs a door as you read it).
 Any static file server works. The page uses ES modules, so opening
 `index.html` straight from disk will not work.
 
-```sh
-python3 -m http.server 8000
-# open http://localhost:8000
+In PowerShell, inside the unzipped folder (the one with `index.html`):
+
+```powershell
+py -m http.server 8000
+# then open http://localhost:8000
 ```
 
 Press **Sound off** to turn sound on (browsers only allow audio after a click).
@@ -57,6 +59,41 @@ The settings (⚙) menu has:
 
 Your place, volume, and settings are remembered in the browser.
 
+## Reading your own book
+
+Press **📖 Open book** and pick a DRM-free `.epub`. The book opens in the
+reader and stays there after a refresh (it is kept in this browser only and
+never uploaded). **Settings → Back to the Moby-Dick sample** switches back.
+
+A new book has no sound tags yet, so it plays only quiet room tone. To tag it,
+run the tagger on your computer with your own Claude API key. It writes a
+`.ambience.json` file next to the book:
+
+```powershell
+py -m pip install anthropic pydantic        # once
+$env:ANTHROPIC_API_KEY = "sk-ant-..."       # your key, for this PowerShell window
+py tools\tag_book.py "C:\Books\My Book.epub" --dry-run   # chapters, word counts, rough cost
+py tools\tag_book.py "C:\Books\My Book.epub"             # writes "My Book.ambience.json"
+```
+
+Then press **📖 Open book** again and pick both the `.epub` and the
+`.ambience.json` (or just the `.ambience.json`, to add it to the book that's
+open). `--dry-run` prints a rough cost first. With Claude Opus 5.5 it is about
+40 cents per 6,000 words, so around $5 for a 90,000-word novel. `--chapters 3-10` tags part of a book (the
+numbers come from `--dry-run`).
+
+What works and what doesn't:
+
+- **DRM-free EPUBs** work: Project Gutenberg, Standard Ebooks, Calibre
+  conversions of your own files, and stores that sell DRM-free. Books with DRM
+  (most Kindle, Kobo, Apple and Google Play purchases) are refused with a
+  message, by both the reader and the tagger, because their text is encrypted.
+- The tagger reads the book's paragraphs (`<p>` elements). A book whose
+  paragraphs are all `<div>`s would get no tags.
+- The tag file remembers which copy of the book it was made from. If you
+  open it with a different copy (another edition or conversion), the reader
+  warns that sounds may be misplaced.
+
 ## How it works
 
 ```
@@ -64,8 +101,8 @@ source/melville-moby_dick.txt
         │  tools/build_epub.py
         ▼
 book/moby-dick.epub      every paragraph gets an id: c3-p12 = chapter 3, paragraph 12
-book/paragraphs.json     the same paragraphs, as input for the tagger
-        │  tools/tag_scenes.py (Claude)   or by hand
+book/paragraphs.json     the same paragraphs, as plain text
+        │  tools/tag_book.py (Claude)   or by hand
         ▼
 book/scenes.json         sidecar: scenes keyed by the paragraph where they start
         │
@@ -123,23 +160,40 @@ Cues are listed separately and play one sound when the reader reaches the phrase
 ```
 
 Paragraph ids plus a verbatim phrase keep the sidecar independent of screen size and font. They are
-also easy for an LLM to cite. The EPUB stays a normal EPUB.
+also easy for an LLM to cite. The EPUB stays a normal EPUB: the reader numbers
+paragraphs as each chapter loads (`app/library.js`, `assignParagraphIds`):
+`c<n>-p<i>` is the `i`-th `<p>` (from 0) in the `n`-th document of the book's
+reading order (from 1). `tools/tag_book.py` numbers them with the same rule,
+so the ids work for any EPUB, not only ones built by `tools/build_epub.py`.
 
-### Tagging with Claude
+### Tagging with Claude (`tools/tag_book.py`)
 
-`tools/tag_scenes.py` sends one chapter at a time to Claude with the paragraph
-ids inline. It gets back scenes (with phrase-level starts) and cues for sounds
-the text describes happening, as structured output, using the same schema as
-above with a fixed vocabulary of beds, one-shots, and moods. The result goes to
-`book/scenes.generated.json`. The checked-in `scenes.json` was tagged by hand
-in that same schema. The script validates against it, but it has not yet been
-run against the API.
+The tagger reads any DRM-free EPUB, numbers its paragraphs, and sends one
+chapter at a time (long chapters in parts of about 9,000 words) to Claude
+(`claude-opus-5-5`, adaptive thinking, medium effort) with the paragraph ids
+inline and the previous scene and mood for continuity. It gets back, as
+structured output in one call per chapter: ambience scenes (with phrase-level
+starts), cues for sounds the text describes happening, and score mood cues. Every
+answer is checked against the book: scenes, cues and moods that point at a
+paragraph that doesn't exist, or a phrase that isn't verbatim in it, are dropped.
+Title pages and other documents under 60 words are skipped. If the API fails
+partway, what was tagged so far is saved.
 
-```sh
-pip install anthropic pydantic
-export ANTHROPIC_API_KEY=...
-python3 tools/tag_scenes.py --chapters 1-13
+The tag file (`<book>.ambience.json`) combines both sidecars:
+
+```json
+{
+  "format": "ebook-ambience-tags/1",
+  "book": { "title": "…", "author": "…", "file": "My Book.epub", "sha256": "…" },
+  "scenes": [ … same as book/scenes.json … ],
+  "cues":   [ … same as book/scenes.json … ],
+  "score":  { "cues": [ … same as book/score.json … ] }
+}
 ```
+
+The checked-in `book/scenes.json` and `book/score.json` for Moby-Dick were
+tagged by hand in the same schema. The tagger has not been run against the real
+API yet; `tests/tagger_mock.py` runs it end to end with a fake client.
 
 ### Sound (`app/sound-engine.js`)
 
@@ -191,12 +245,23 @@ at the tomahawk scene, pauses when idle, and goes silent when switched off.
 
 ## Testing
 
-```sh
-npm install              # installs Playwright
-npx playwright install chromium   # skip if you already have Chromium for Playwright
-python3 -m http.server 8000 &
+```powershell
+npm install                        # installs Playwright
+npx playwright install chromium    # skip if you already have Chromium for Playwright
+py -m http.server 8000             # in a second PowerShell window
 npm test
+npm run test:score
+npm run test:own-book
 ```
+
+`npm run test:own-book` builds the tag file for a test copy of *Alice's
+Adventures in Wonderland* (`tests/fixtures/alice-test.epub`, laid out like a
+typical store EPUB 2 by `tools/make_test_epub.py`) with a fake Claude client
+(`tests/tagger_mock.py`, 7 checks, no key needed), then opens it in the reader
+(`tests/own-book.mjs`, 19 checks): paragraph ids match the tagger's, cues land
+on their phrases, scenes and score follow the tags, the book survives a
+refresh, an untagged book plays room tone, a DRM-locked EPUB is refused, and
+the Moby-Dick sample comes back.
 
 `tests/smoke.mjs` (21 checks) covers pace learning, sound starting, a scene
 change that waits until the reading cursor reaches its phrase mid-page, cues
@@ -211,6 +276,6 @@ and the off switch. The page accepts `?wpm=` and `?idle=` to speed tests up. `np
   `app/vendor/epubjs-LICENSE`
 - [JSZip](https://stuk.github.io/jszip/) 3.10.1: MIT or GPLv3,
   `app/vendor/jszip-LICENSE.md`
-- *Moby-Dick* text: public domain, from Project Gutenberg via the NLTK
-  Gutenberg corpus
+- *Moby-Dick* and *Alice's Adventures in Wonderland* (test fixture) text:
+  public domain, from Project Gutenberg via the NLTK Gutenberg corpus
 - Sounds: none. Everything is synthesized in code in this repository.

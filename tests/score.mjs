@@ -1,7 +1,7 @@
 // Browser test for the score layer: turns the score on (ambience stays off),
 // checks music plays, pages into the tomahawk scene and checks the mood
 // crossfades to tense, then checks the score's own off switch.
-// Usage: python3 -m http.server 8000, then node tests/score.mjs [http://localhost:8000]
+// Usage: py -m http.server 8000, then node tests/score.mjs [http://localhost:8000]
 import { chromium } from 'playwright';
 
 const base = process.argv[2] || 'http://localhost:8000';

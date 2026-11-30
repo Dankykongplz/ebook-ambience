@@ -1,5 +1,5 @@
 // Records a short preview of each score mood (real time, via MediaRecorder).
-// Usage: python3 -m http.server 8000, then
+// Usage: py -m http.server 8000, then
 //        node tools/record_score_samples.mjs [baseUrl] [outDir] [seconds] [mood:intensity ...]
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';

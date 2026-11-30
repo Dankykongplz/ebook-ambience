@@ -26,7 +26,7 @@ function findPhrase(p, phrase) {
 // chapter as epub.js loads it, before pagination.
 export function decorate(doc, scenesDoc) {
   const put = (paraId, phrase, makeEl) => {
-    const p = doc.getElementById(paraId);
+    const p = doc.querySelector(`p[data-pid="${paraId}"]`);
     if (!p) return null;
     const hit = phrase && findPhrase(p, phrase);
     const el = makeEl();
@@ -59,8 +59,10 @@ export function decorate(doc, scenesDoc) {
 // Describe the visible page: its word count and where each marker and
 // paragraph sits on it, in words from the top of the page.
 export function analyzePage(rendition, loc) {
+  const chapter = (loc.start.index ?? 0) + 1; // matches the "c<n>" in paragraph ids
   const startR = rendition.getRange(loc.start.cfi);
-  if (!startR) return null;
+  // A page with no text (a cover image, a blank page) has nothing to place.
+  if (!startR) return { doc: null, markers: [], paragraphs: [], sceneAtStart: null, words: 0, chapter, posOf: () => 0 };
   const doc = startR.startContainer.ownerDocument;
   const endR = rendition.getRange(loc.end.cfi);
   const page = doc.createRange();
@@ -90,14 +92,14 @@ export function analyzePage(rendition, loc) {
       ? { kind: 'scene', id: el.dataset.scene, pos: posOf(el), el }
       : { kind: 'cue', index: +el.dataset.cue, pos: posOf(el), el });
   }
-  const paragraphs = [...doc.querySelectorAll('p[id]')]
+  const paragraphs = [...doc.querySelectorAll('p[data-pid]')]
     .filter((p) => page.intersectsNode(p))
-    .map((p) => ({ id: p.id, el: p, pos: before(p) ? 0 : posOf(p) }));
+    .map((p) => ({ id: p.dataset.pid, el: p, pos: before(p) ? 0 : posOf(p) }));
 
   return {
     doc, markers, paragraphs, sceneAtStart,
     words: wordCount(page.toString()),
-    chapter: +((/ch(\d+)\.xhtml/.exec(loc.start.href) || [])[1] || 1),
+    chapter,
     posOf,
   };
 }

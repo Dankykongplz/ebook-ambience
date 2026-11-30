@@ -4,7 +4,8 @@
   "description": "Prototype ebook reader that plays scene-aware ambient sound",
   "type": "module",
   "scripts": {
-    "start": "python3 -m http.server 8000",
+    "start": "py -m http.server 8000",
+    "test:own-book": "py tests/tagger_mock.py && node tests/own-book.mjs http://localhost:8000",
     "test": "node tests/smoke.mjs http://localhost:8000",
     "samples": "node tools/record_samples.mjs http://localhost:8000 samples 15",
     "test:score": "node tests/score.mjs http://localhost:8000",

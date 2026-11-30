@@ -1,5 +1,5 @@
 // Browser smoke test for the reader.
-// Usage: python3 -m http.server 8000  (in another terminal), then
+// Usage: py -m http.server 8000  (in another terminal), then
 //        node tests/smoke.mjs [http://localhost:8000]
 import { chromium } from 'playwright';
 import { Pace } from '../app/reading.js';

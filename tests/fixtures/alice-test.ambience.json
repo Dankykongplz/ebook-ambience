@@ -1,0 +1,256 @@
+{
+ "format": "ebook-ambience-tags/1",
+ "book": {
+  "title": "Alice’s Adventures in Wonderland",
+  "author": "Lewis Carroll",
+  "file": "alice-test.epub",
+  "sha256": "80fff807caa67a2421f4a52ee614fde3aaee53a51aac02d91b42850f96e0e9ae"
+ },
+ "generatedBy": "tools/tag_book.py with claude-opus-5-5",
+ "positionKey": "c<n>-p<i>: n-th document in the EPUB's reading order (from 1), i-th <p> in it (from 0).",
+ "scenes": [
+  {
+   "id": "riverbank",
+   "start": "c3-p0",
+   "title": "A sleepy afternoon on the riverbank",
+   "setting": "Grassy riverbank",
+   "timeOfDay": "afternoon",
+   "mood": "calm",
+   "intensity": 0.15,
+   "ambience": {
+    "layers": {
+     "wind": 0.25,
+     "rain": 0,
+     "waves": 0.1,
+     "fire": 0,
+     "crowd": 0,
+     "room": 0
+    },
+    "oneshots": [
+     {
+      "type": "gull",
+      "every": 40.0
+     }
+    ],
+    "reverb": 0.1
+   }
+  },
+  {
+   "id": "rabbit-hole",
+   "start": "c3-p4",
+   "phrase": "dipped suddenly down",
+   "title": "Falling down the rabbit-hole",
+   "setting": "Deep well-like tunnel",
+   "timeOfDay": "–",
+   "mood": "uneasy",
+   "intensity": 0.45,
+   "ambience": {
+    "layers": {
+     "wind": 0.5,
+     "rain": 0,
+     "waves": 0,
+     "fire": 0,
+     "crowd": 0,
+     "room": 0.1
+    },
+    "oneshots": [
+     {
+      "type": "gust",
+      "every": 9.0
+     }
+    ],
+    "reverb": 0.1
+   }
+  },
+  {
+   "id": "hall-of-doors",
+   "start": "c3-p10",
+   "title": "The long hall of locked doors",
+   "setting": "Low hall lit by lamps",
+   "timeOfDay": "–",
+   "mood": "lonely",
+   "intensity": 0.25,
+   "ambience": {
+    "layers": {
+     "wind": 0,
+     "rain": 0,
+     "waves": 0,
+     "fire": 0,
+     "crowd": 0,
+     "room": 0.5
+    },
+    "oneshots": [
+     {
+      "type": "creak",
+      "every": 25.0
+     }
+    ],
+    "reverb": 0.45
+   }
+  },
+  {
+   "id": "hall-of-doors-2",
+   "start": "c4-p0",
+   "title": "Growing huge in the hall",
+   "setting": "Low hall lit by lamps",
+   "timeOfDay": "–",
+   "mood": "wistful",
+   "intensity": 0.35,
+   "ambience": {
+    "layers": {
+     "wind": 0,
+     "rain": 0,
+     "waves": 0,
+     "fire": 0,
+     "crowd": 0,
+     "room": 0.5
+    },
+    "oneshots": [],
+    "reverb": 0.45
+   }
+  },
+  {
+   "id": "pool-of-tears",
+   "start": "c4-p15",
+   "phrase": "splash! she was up to her chin",
+   "title": "Swimming in the pool of tears",
+   "setting": "Salt-water pool",
+   "timeOfDay": "–",
+   "mood": "lively",
+   "intensity": 0.55,
+   "ambience": {
+    "layers": {
+     "wind": 0,
+     "rain": 0,
+     "waves": 0.6,
+     "fire": 0,
+     "crowd": 0,
+     "room": 0.15
+    },
+    "oneshots": [
+     {
+      "type": "splash",
+      "every": 8.0
+     }
+    ],
+    "reverb": 0.1
+   }
+  },
+  {
+   "id": "caucus-race",
+   "start": "c5-p0",
+   "title": "The bedraggled party on the bank",
+   "setting": "Riverbank, crowd of animals",
+   "timeOfDay": "–",
+   "mood": "lively",
+   "intensity": 0.5,
+   "ambience": {
+    "layers": {
+     "wind": 0.3,
+     "rain": 0,
+     "waves": 0,
+     "fire": 0,
+     "crowd": 0.55,
+     "room": 0
+    },
+    "oneshots": [
+     {
+      "type": "gull",
+      "every": 20.0
+     },
+     {
+      "type": "footsteps",
+      "every": 15.0
+     }
+    ],
+    "reverb": 0.1
+   }
+  }
+ ],
+ "cues": [
+  {
+   "at": "c3-p13",
+   "phrase": "Alice opened the door",
+   "sound": "door"
+  },
+  {
+   "at": "c4-p7",
+   "phrase": "a little pattering of feet",
+   "sound": "footsteps"
+  },
+  {
+   "at": "c4-p15",
+   "phrase": "splash! she was up to her chin",
+   "sound": "splash"
+  }
+ ],
+ "score": {
+  "cues": [
+   {
+    "start": "c3-p0",
+    "mood": "neutral",
+    "intensity": 0.3
+   },
+   {
+    "start": "c3-p2",
+    "mood": "playful",
+    "intensity": 0.5
+   },
+   {
+    "start": "c3-p4",
+    "mood": "wonder",
+    "intensity": 0.6
+   },
+   {
+    "start": "c3-p11",
+    "mood": "melancholy",
+    "intensity": 0.4
+   },
+   {
+    "start": "c3-p16",
+    "mood": "playful",
+    "intensity": 0.55
+   },
+   {
+    "start": "c4-p0",
+    "mood": "playful",
+    "intensity": 0.6
+   },
+   {
+    "start": "c4-p5",
+    "mood": "melancholy",
+    "intensity": 0.55
+   },
+   {
+    "start": "c4-p15",
+    "mood": "tense",
+    "intensity": 0.5
+   },
+   {
+    "start": "c4-p18",
+    "mood": "playful",
+    "intensity": 0.5
+   },
+   {
+    "start": "c4-p20",
+    "mood": "tense",
+    "intensity": 0.45
+   },
+   {
+    "start": "c5-p1",
+    "mood": "playful",
+    "intensity": 0.55
+   },
+   {
+    "start": "c5-p31",
+    "mood": "melancholy",
+    "intensity": 0.4
+   },
+   {
+    "start": "c5-p46",
+    "mood": "relief",
+    "intensity": 0.3
+   }
+  ]
+ }
+}

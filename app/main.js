@@ -2,6 +2,7 @@ import { AmbienceEngine } from './sound-engine.js';
 import { parsePos } from './scenes.js';
 import { decorate, analyzePage, Pace } from './reading.js';
 import './score.js';
+import { currentBook, assignParagraphIds, openFiles, closeUserBook } from './library.js';
 
 const $ = (id) => document.getElementById(id);
 const BED_NAMES = ['wind', 'rain', 'waves', 'fire', 'crowd', 'room'];
@@ -15,18 +16,20 @@ const params = new URLSearchParams(location.search);
 const engine = new AmbienceEngine();
 window.ambience = engine; // handy in the console, and used by the browser test
 
-const scenesDoc = await fetch('book/scenes.json').then((r) => r.json());
+const scenesDoc = currentBook.scenesDoc;
 const scenes = scenesDoc.scenes;
 const cues = scenesDoc.cues || [];
 const sceneById = Object.fromEntries(scenes.map((s) => [s.id, s]));
 
-const book = ePub('book/moby-dick.epub');
+const book = ePub(currentBook.epub);
+const cfiKey = currentBook.kind === 'builtin' ? 'cfi' : `cfi:${currentBook.key}`;
 const rendition = book.renderTo('viewer', { width: '100%', height: '100%', spread: 'none', flow: 'paginated' });
 rendition.themes.default({ body: { 'font-size': '18px !important' } });
 if (matchMedia('(prefers-color-scheme: dark)').matches) {
   rendition.themes.default({ body: { color: '#e9e3d8', background: '#24221f' } });
 }
 rendition.hooks.content.register((contents) => {
+  assignParagraphIds(contents.document, contents.sectionIndex);
   decorate(contents.document, scenesDoc);
   applyDocClasses(contents.document);
 });
@@ -120,7 +123,7 @@ rendition.on('relocated', (loc) => {
   setScene(sceneById[page.sceneAtStart] || sceneBeforeChapter(page.chapter), 'auto');
   advance();
 
-  store.set('cfi', loc.start.cfi);
+  store.set(cfiKey, loc.start.cfi);
   $('toc').value = loc.start.href;
   noteActivity();
 });
@@ -131,7 +134,7 @@ rendition.on('click', (e) => {
   const page = reader.page;
   if (!page || !e.target.closest) return;
   const cueEl = e.target.closest('.cue');
-  const p = e.target.closest('p[id]');
+  const p = e.target.closest('p[data-pid]');
   if (!cueEl && !p) return;
   const target = cueEl || p;
   const pos = page.posOf(target);
@@ -274,4 +277,38 @@ function render() {
 }
 engine.onChange(render);
 
-rendition.display(store.get('cfi', undefined));
+// ---------- your own book ----------
+book.loaded.metadata.then((m) => {
+  const title = m?.title || currentBook.fileName || 'Book';
+  $('bookTitle').textContent = title;
+  document.title = `${title} · Ebook Ambience`;
+});
+$('openBook').addEventListener('click', () => $('bookFile').click());
+$('bookFile').addEventListener('change', async (e) => {
+  if (!e.target.files.length) return;
+  try {
+    await openFiles(e.target.files);
+    reloadInto();
+  } catch (err) {
+    showNotice(err.message, true);
+  }
+  e.target.value = '';
+});
+$('builtinBook').hidden = currentBook.kind === 'builtin';
+$('builtinBook').addEventListener('click', async () => { await closeUserBook(); reloadInto(); });
+function reloadInto() { // reload, keeping test params like ?wpm= but not ?book=
+  const url = new URL(location.href);
+  url.searchParams.delete('book');
+  location.href = url.href;
+}
+function showNotice(text, isError = false) {
+  $('notice').textContent = text;
+  $('notice').classList.toggle('error', isError);
+  $('notice').hidden = !text;
+}
+if (currentBook.notices.length) showNotice(currentBook.notices.join(' '));
+$('notice').addEventListener('click', () => { $('notice').hidden = true; });
+window.currentBook = currentBook; // used by the browser test
+
+book.ready.catch((err) => showNotice(`This EPUB couldn't be opened: ${err?.message || err}`, true));
+rendition.display(store.get(cfiKey, undefined)).catch(() => rendition.display());

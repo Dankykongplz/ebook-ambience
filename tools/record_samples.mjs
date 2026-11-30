@@ -1,6 +1,6 @@
 // Records short audio previews of chosen scenes (real time, via MediaRecorder)
 // so the soundscapes can be heard without opening the reader.
-// Usage: python3 -m http.server 8000, then
+// Usage: py -m http.server 8000, then
 //        node tools/record_samples.mjs [baseUrl] [outDir] [seconds] [sceneId ...]
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';

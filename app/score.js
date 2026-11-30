@@ -1,6 +1,7 @@
 // Score layer wiring. Self-contained: main.js only needs `import './score.js';`.
 //
-// - Loads book/score.json (mood cues keyed by paragraph id).
+// - Gets mood cues keyed by paragraph id from library.js (book/score.json for
+//   the built-in book, the .ambience.json tag file for your own).
 // - Listens for the reader's `reading:paragraph` event ({ detail: { id } })
 //   and hands the matching cue to the ScoreEngine.
 // - Pauses when the reader goes idle, following window.ambience's idle state.
@@ -8,6 +9,7 @@
 //   slider in the settings panel. Settings are remembered in the browser.
 
 import { ScoreEngine } from './score-engine.js';
+import { currentBook } from './library.js';
 
 const STORE = 'ebook-ambience:score:';
 const store = {
@@ -33,7 +35,7 @@ export function cueAt(cues, paraId) {
 const score = new ScoreEngine();
 window.score = score; // console and tests
 
-const cues = await fetch('book/score.json').then((r) => r.json()).then((d) => d.cues).catch(() => []);
+const cues = currentBook.scoreCues;
 let lastPara = null;
 
 export function setParagraph(id) {

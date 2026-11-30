@@ -9,7 +9,9 @@
 </head>
 <body>
 <header class="bar">
-  <div class="title">Moby-Dick <span class="muted">· Ebook Ambience</span></div>
+  <div class="title"><span id="bookTitle">Moby-Dick</span> <span class="muted">· Ebook Ambience</span></div>
+  <button id="openBook" title="Open an EPUB from your computer, plus its .ambience.json sound-tag file if you have one">📖 Open book</button>
+  <input id="bookFile" type="file" accept=".epub,.json,application/epub+zip,application/json" multiple hidden>
   <select id="toc" aria-label="Chapter"></select>
   <div class="controls">
     <button id="sound" class="sound off" aria-pressed="false" title="Turn ambient sound on or off">🔇 Sound off</button>
@@ -35,7 +37,9 @@
   <label><input id="showPos" type="checkbox" checked> Mark where I'm reading</label>
   <label>Reading speed <input id="wpm" type="number" min="100" max="600" step="10" value="230"> wpm</label>
   <label><input id="wpmAuto" type="checkbox" checked> Learn my speed from page turns</label>
+  <button id="builtinBook" hidden>Back to the Moby-Dick sample</button>
 </div>
+<div id="notice" class="notice" role="status" title="Click to dismiss" hidden></div>
 
 <main>
   <button id="prev" class="nav" aria-label="Previous page">‹</button>

@@ -13,7 +13,7 @@ body {
   display: flex; flex-direction: column;
 }
 .bar { display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
-.title { font-weight: 600; margin-right: auto; }
+.title { font-weight: 600; margin-right: auto; flex: 1 1 0; min-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .muted { color: var(--muted); font-weight: 400; }
 .controls { display: flex; align-items: center; gap: 10px; }
 button, select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; cursor: pointer; }
@@ -48,3 +48,7 @@ main { flex: 1; display: flex; align-items: stretch; min-height: 0; padding: 12p
   .layers { display: none; }
   .status { text-align: left; }
 }
+
+.notice { margin: 8px 16px 0; padding: 8px 12px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; background: var(--paper); font-size: 14px; cursor: pointer; }
+.notice.error { border-left-color: #b4553c; }
+.notice[hidden] { display: none; }
