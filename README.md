@@ -65,9 +65,15 @@ Press **📖 Open book** and pick a DRM-free `.epub`. The book opens in the
 reader and stays there after a refresh (it is kept in this browser only and
 never uploaded). **Settings → Back to the Moby-Dick sample** switches back.
 
-A new book has no sound tags yet, so it plays only quiet room tone. To tag it,
-run the tagger on your computer with your own Claude API key. It writes a
-`.ambience.json` file next to the book:
+A book opened on its own is **tagged automatically** from its words, right
+in the browser (no key, nothing uploaded): settings like "at sea" or "in a car",
+weather, sound cues such as "slammed the door", and score moods. The rules are
+in `autotag/rules.json`; see [autotag/README.md](autotag/README.md). Settings
+shows where the sounds came from, with **Auto-tag again** and **Save tags**.
+
+The automatic tags are rough. For better ones, run the Claude tagger on your
+computer with your own Claude API key. It writes a `.ambience.json` file next
+to the book, which replaces the automatic tags when you open it:
 
 ```powershell
 py -m pip install anthropic pydantic        # once
@@ -264,7 +270,12 @@ py -m http.server 8000             # in a second PowerShell window
 npm test
 npm run test:score
 npm run test:own-book
+npm run test:auto-tag
 ```
+
+`npm run test:auto-tag` (27 checks) runs the automatic tagger on Moby-Dick
+and prints its scenes next to the hand-made ones, checks fallbacks for sounds
+the engine doesn't have yet, then opens an untagged EPUB in the reader.
 
 `npm run test:own-book` builds the tag file for a test copy of *Alice's
 Adventures in Wonderland* (`tests/fixtures/alice-test.epub`, laid out like a
@@ -272,7 +283,7 @@ typical store EPUB 2 by `tools/make_test_epub.py`) with a fake Claude client
 (`tests/tagger_mock.py`, 7 checks, no key needed), then opens it in the reader
 (`tests/own-book.mjs`, 19 checks): paragraph ids match the tagger's, cues land
 on their phrases, scenes and score follow the tags, the book survives a
-refresh, an untagged book plays room tone, a DRM-locked EPUB is refused, and
+refresh, a book without tags is tagged automatically, a DRM-locked EPUB is refused, and
 the Moby-Dick sample comes back.
 
 `tests/smoke.mjs` (21 checks) covers pace learning, sound starting, a scene
