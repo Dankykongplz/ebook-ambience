@@ -2,8 +2,8 @@ import { AmbienceEngine } from './sound-engine.js';
 import { parsePos } from './scenes.js';
 import { decorate, analyzePage, Pace } from './reading.js';
 import './score.js';
-import { setupWpmTest } from './wpm-test.js';
 import { currentBook, assignParagraphIds, openFiles, closeUserBook } from './library.js';
+import { setupWpmTest } from './wpm-test.js';
 
 const $ = (id) => document.getElementById(id);
 const BED_NAMES = ['wind', 'rain', 'waves', 'fire', 'crowd', 'room'];
