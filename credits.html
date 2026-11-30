@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound credits · Ebook Ambience</title>
+<style>
+  :root { --bg: #f6f1e7; --paper: #fffdf8; --ink: #2b2620; --muted: #7d7365; --accent: #2f5d62; --line: #e2d9c8; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #1b1a18; --paper: #24221f; --ink: #e9e3d8; --muted: #9c9385; --accent: #7fb3b8; --line: #3a3631; } }
+  body { margin: 0; padding: 16px; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1000px; margin: 0 auto; }
+  a { color: var(--accent); }
+  .wrap { overflow-x: auto; }
+  table { border-collapse: collapse; font-size: 13px; background: var(--paper); }
+  th, td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+  code { font-size: 12px; }
+</style>
+</head>
+<body>
+<main id="out">Loading credits…</main>
+<script>
+// Shows sounds/CREDITS.md (the one source of truth) as a page.
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const inline = (t) => esc(t)
+  .replace(/`([^`]+)`/g, '<code>$1</code>')
+  .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+  .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" rel="noopener">$1</a>')
+  .replace(/&lt;(https?:[^>\s]+)>/g, '<a href="$1" rel="noopener">$1</a>');
+function render(md) {
+  const html = [];
+  const lines = md.split('\n');
+  for (let i = 0; i < lines.length; i++) {
+    const l = lines[i];
+    if (l.startsWith('|')) {
+      const rows = [];
+      while (i < lines.length && lines[i].startsWith('|')) rows.push(lines[i++]);
+      i--;
+      const cells = (r) => r.slice(1, -1).split('|').map((c) => c.trim());
+      const body = rows.filter((r, k) => k !== 1);
+      html.push('<div class="wrap"><table>' + body.map((r, k) =>
+        '<tr>' + cells(r).map((c) => (k ? '<td>' : '<th>') + inline(c) + (k ? '</td>' : '</th>')).join('') + '</tr>').join('') + '</table></div>');
+    } else if (/^#+ /.test(l)) {
+      const n = l.match(/^#+/)[0].length;
+      html.push(`<h${n}>${inline(l.slice(n + 1))}</h${n}>`);
+    } else if (l.trim()) {
+      let p = l;
+      while (lines[i + 1] && lines[i + 1].trim() && !/^[#|]/.test(lines[i + 1])) p += ' ' + lines[++i];
+      html.push(`<p>${inline(p)}</p>`);
+    }
+  }
+  return html.join('\n');
+}
+fetch('sounds/CREDITS.md').then((r) => r.text()).then((md) => { document.getElementById('out').innerHTML = render(md); })
+  .catch(() => { document.getElementById('out').innerHTML = '<p><a href="sounds/CREDITS.md">sounds/CREDITS.md</a></p>'; });
+</script>
+</body>
+</html>

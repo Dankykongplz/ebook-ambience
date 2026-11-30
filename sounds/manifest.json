@@ -31,6 +31,55 @@
         "fire-81801.mp3"
       ],
       "gain": 0.375
+    },
+    "city": {
+      "files": [
+        "city-44796.mp3"
+      ],
+      "gain": 0.3
+    },
+    "car": {
+      "files": [
+        "car-405285a.mp3",
+        "car-405285b.mp3"
+      ],
+      "gain": 0.35
+    },
+    "train": {
+      "files": [
+        "train-170866.mp3",
+        "train-188796.mp3"
+      ],
+      "gain": 0.35
+    },
+    "cafe": {
+      "files": [
+        "cafe-1664.mp3",
+        "cafe-453074a.mp3",
+        "cafe-453074b.mp3",
+        "cafe-82171.mp3"
+      ],
+      "gain": 0.4
+    },
+    "birds": {
+      "files": [
+        "birds-149935.mp3",
+        "birds-156826.mp3"
+      ],
+      "gain": 0.4
+    },
+    "stream": {
+      "files": [
+        "stream-324591.mp3",
+        "stream-333987.mp3"
+      ],
+      "gain": 0.45
+    },
+    "night": {
+      "files": [
+        "night-2083.mp3"
+      ],
+      "gain": 0.35
     }
   },
   "oneshots": {
@@ -92,6 +141,118 @@
         "gust-352421.mp3"
       ],
       "gain": 0.056
+    },
+    "dog": {
+      "files": [
+        "dog-118964.mp3",
+        "dog-155312.mp3",
+        "dog-180977.mp3"
+      ],
+      "gain": 0.1
+    },
+    "rooster": {
+      "files": [
+        "rooster-164859.mp3",
+        "rooster-200339.mp3",
+        "rooster-233160.mp3"
+      ],
+      "gain": 0.1
+    },
+    "crow": {
+      "files": [
+        "crow-129264.mp3",
+        "crow-75162.mp3"
+      ],
+      "gain": 0.1
+    },
+    "churchbells": {
+      "files": [
+        "churchbells-150364.mp3",
+        "churchbells-156827.mp3",
+        "churchbells-198373.mp3"
+      ],
+      "gain": 0.15
+    },
+    "clock": {
+      "files": [
+        "clock-142593.mp3",
+        "clock-42139.mp3"
+      ],
+      "gain": 0.15
+    },
+    "carhorn": {
+      "files": [
+        "carhorn-54086.mp3"
+      ],
+      "gain": 0.1
+    },
+    "knock": {
+      "files": [
+        "knock-144510.mp3",
+        "knock-256512.mp3",
+        "knock-81001.mp3"
+      ],
+      "gain": 0.14
+    },
+    "typing": {
+      "files": [
+        "typing-223099.mp3",
+        "typing-62594.mp3",
+        "typing-79711.mp3"
+      ],
+      "gain": 0.15
+    },
+    "siren": {
+      "files": [
+        "siren-70939.mp3"
+      ],
+      "gain": 0.08
+    },
+    "glass": {
+      "files": [
+        "glass-173618.mp3",
+        "glass-204777.mp3",
+        "glass-233607.mp3"
+      ],
+      "gain": 0.12
+    },
+    "cat": {
+      "files": [
+        "cat-110011.mp3",
+        "cat-177614.mp3",
+        "cat-256452.mp3"
+      ],
+      "gain": 0.1
+    },
+    "sheep": {
+      "files": [
+        "sheep-197408.mp3"
+      ],
+      "gain": 0.1
+    },
+    "hen": {
+      "files": [
+        "hen-232495.mp3"
+      ],
+      "gain": 0.1
+    },
+    "engine": {
+      "files": [
+        "engine-186962.mp3"
+      ],
+      "gain": 0.12
+    },
+    "airplane": {
+      "files": [
+        "airplane-235956.mp3"
+      ],
+      "gain": 0.1
+    },
+    "helicopter": {
+      "files": [
+        "helicopter-172649.mp3"
+      ],
+      "gain": 0.12
     }
   }
 }

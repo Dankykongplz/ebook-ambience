@@ -146,12 +146,16 @@ lasts until the next scene starts:
 - `setting`, `timeOfDay`, `mood`, `intensity` describe the scene.
 - `ambience` is the sound recipe built from those tags:
   - `layers` sets the level (0 to 1) of each looping bed: `wind`, `rain`,
-    `waves`, `fire`, `crowd`, `room`.
+    `waves`, `fire`, `crowd`, `room`, `city`, `car`, `train`, `cafe`,
+    `birds`, `stream`, `night`.
   - `oneshots` are random events with an average gap in seconds: `gull`,
-    `bell`, `creak`, `clink`, `door`, `thunder`, `footsteps`, `gust`.
+    `bell`, `creak`, `clink`, `door`, `thunder`, `footsteps`, `gust`, `knock`,
+    `clock`, `typing`, `glass`, `carhorn`, `siren`, `engine`, `airplane`,
+    `helicopter`, `churchbells`, `dog`, `cat`, `rooster`, `crow`, `sheep`, `hen`.
+    `sounds/catalog.json` says what each one is for (the tagger reads it).
   - `reverb` runs from 0 (open air) to about 0.7 (the chapel).
-  - Indoors is inferred when `room` is above 0. Wind, rain, and waves are then
-    muffled, as if heard through walls. Set `indoors` to override this.
+  - Indoors is inferred when `room` is above 0. Outdoor beds (wind, rain,
+    waves, city, birds, stream, night) are then muffled, as if heard through walls. Set `indoors` to override this.
 
 Cues are listed separately and play one sound when the reader reaches the phrase:
 
@@ -199,10 +203,9 @@ API yet; `tests/tagger_mock.py` runs it end to end with a fake client.
 
 Every sound has a version **synthesized live with the Web Audio API**
 (filtered noise, oscillators, envelopes). On top of that, **recorded sounds**
-from Freesound (all CC0) in `sounds/` replace the synthesized beds and
-one-shots once they load: wind, rain, waves, fire, crowd, gulls, ship's bell,
-creaks, footsteps, door, thunder, glass clink and gusts. `room` is
-still synthesized. Anything whose file fails to load keeps its synthesized
+(almost all CC0, from Freesound and SoundBible) in `sounds/` replace the
+synthesized beds and one-shots once they load. `room` is still synthesized.
+Animals, engines and aircraft exist only as recordings. Anything whose file fails to load keeps its synthesized
 version, and ⚙ Settings → "Recorded sounds" switches back to synthesized for
 comparison. `sounds/README.md` explains the manifest and how to swap a file;
 `sounds/CREDITS.md` lists every source and license.
@@ -290,6 +293,7 @@ and the off switch. The page accepts `?wpm=` and `?idle=` to speed tests up. `np
   `app/vendor/jszip-LICENSE.md`
 - *Moby-Dick* and *Alice's Adventures in Wonderland* (test fixture) text:
   public domain, from Project Gutenberg via the NLTK Gutenberg corpus
-- Recorded ambience sounds in `sounds/`: CC0 recordings from Freesound, listed
-  with authors and links in `sounds/CREDITS.md`. Everything else is synthesized
+- Recorded ambience sounds in `sounds/`: CC0 and public-domain recordings plus
+  two CC BY ones (credited in the app under ⚙ Settings → Sound credits), listed
+  with authors, licenses and links in `sounds/CREDITS.md`. Everything else is synthesized
   in code in this repository.

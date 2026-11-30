@@ -18,11 +18,13 @@ Where each file came from, and its license, is in [CREDITS.md](CREDITS.md).
 ```
 
 - **beds** are the continuous layers a scene mixes: `wind`, `rain`, `waves`,
-  `fire`, `crowd`, `room`. Each pass of a file overlaps the next by 3 seconds
+  `fire`, `crowd`, `room`, `city`, `car`, `train`, `cafe`, `birds`, `stream`, `night`. Each pass of a file overlaps the next by 3 seconds
   with a crossfade, so recordings don't need to be seamless loops. With
   several files the bed alternates between them. 20 to 60 seconds each is plenty.
 - **oneshots** are the short events scenes and phrase cues fire: `gull`, `bell`,
-  `creak`, `clink`, `door`, `thunder`, `footsteps`, `gust`. Each time
+  `creak`, `clink`, `door`, `thunder`, `footsteps`, `gust`, `knock`, `clock`,
+  `typing`, `glass`, `carhorn`, `siren`, `engine`, `airplane`, `helicopter`,
+  `churchbells`, `dog`, `cat`, `rooster`, `crow`, `sheep`, `hen`. Each time
   one plays, a different file from the list is picked (never the same one twice
   in a row) with a slight random pitch change.
 - **gain** scales that sound's volume (1 = as recorded). The current values
@@ -30,7 +32,10 @@ Where each file came from, and its license, is in [CREDITS.md](CREDITS.md).
   levels the scenes were tagged with. Listeners can also adjust background
   loops, effects, score and overall volume in ⚙ Settings.
 - Any bed or one-shot left out of the manifest stays synthesized (`room` is,
-  for now).
+  for now). Animals, `engine`, `airplane` and `helicopter` have no synthesized
+  version, so without a file they stay silent.
+- New files are normalized to about -20 LUFS before their gain is set, so a
+  gain of 0.3 for a bed or 0.1 to 0.2 for a one-shot matches the rest.
 
 ## Adding or swapping a sound
 
@@ -39,3 +44,10 @@ Where each file came from, and its license, is in [CREDITS.md](CREDITS.md).
 2. Trim it, keep it small (MP3 or M4A around 96 kbps works everywhere; Safari
    can't play OGG on older devices), and put it in this folder.
 3. Add its file name to `manifest.json`, then reload the reader.
+
+## Adding a new kind of sound
+
+1. Add its name to `BEDS` or `ONESHOTS` in `app/sound-engine.js` (and a
+   synthesized stand-in there if you like).
+2. Describe it in `catalog.json`, so the book tagger knows when to use it.
+3. Add its files to `manifest.json` and credit them in `CREDITS.md`.

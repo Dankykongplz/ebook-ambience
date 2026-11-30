@@ -1,14 +1,20 @@
 # Sound credits and licenses
 
-Every recorded sound in this folder comes from [Freesound](https://freesound.org) and is released under
-**Creative Commons 0 (CC0 1.0, public domain dedication)**: <https://creativecommons.org/publicdomain/zero/1.0/>.
-CC0 needs no attribution, but we credit the recordists anyway. No CC-BY or non-commercial (CC-BY-NC) sounds are used.
+Almost every recorded sound in this folder is released under **Creative Commons 0** (CC0 1.0, public
+domain dedication, <https://creativecommons.org/publicdomain/zero/1.0/>) or is in the public domain.
+CC0 needs no attribution, but we credit the recordists anyway.
 
-Licenses were checked on each sound's Freesound page on 2026-11-30. The files were made from Freesound's
-high-quality MP3 previews, then trimmed, level-matched and re-encoded (96 kbps MP3). Times below are the
-part of the original recording each file was cut from.
+Two recordings are under **Creative Commons Attribution** (CC BY), which allows redistribution and
+commercial use as long as the author is credited. They are marked **CC BY** below, and the app links to
+this page from ⚙ Settings → Sound credits. No non-commercial (CC BY-NC) or share-alike sounds are used.
 
-If you add a sound under CC-BY, list it here with the author and license, and show the credit somewhere in the app.
+Licenses were checked on each sound's Freesound page on 2026-11-30. The files were trimmed,
+level-matched and re-encoded (96 kbps MP3); times are the part of the original each file was cut from.
+If you add a CC BY sound, list it here with the author and license (the in-app credits page shows this file).
+
+## Sea and harbour set (first batch)
+
+The files in this table were made from Freesound's high-quality MP3 previews.
 
 | File | Used for | Source (Freesound) | Author | License | Cut from |
 |---|---|---|---|---|---|
@@ -37,3 +43,60 @@ If you add a sound under CC-BY, list it here with the author and license, and sh
 | `thunder-38250.mp3` | thunder | [thunder7.wav](https://freesound.org/people/nednednerb/sounds/38250/) | nednednerb | CC0 1.0 | 0–10 s |
 | `clink-573160.mp3` | clink | [wine glass clink](https://freesound.org/people/fleurescence/sounds/573160/) | fleurescence | CC0 1.0 | 0–2.04 s |
 | `gust-352421.mp3` | gust | [wind_gust.aif](https://freesound.org/people/joseph.larralde/sounds/352421/) | joseph.larralde | CC0 1.0 | 2.2–12 s |
+
+## More places, vehicles, animals and household sounds (second batch)
+
+These came from the free sound collections in other open-source apps and datasets, which bundle
+Freesound and SoundBible recordings with per-file credits: [Blanket](https://github.com/rafaelmardojai/blanket),
+[Noice](https://github.com/ashutoshgngwr/noice), [Ambie](https://github.com/jenius-apps/ambie) and the
+[ESC-50](https://github.com/karolpiczak/ESC-50) dataset (only clips whose own license is CC0). The license
+of every file was re-checked on its original page, and anything deleted from Freesound or not CC0/CC BY was left out.
+
+| File | Used for | Original | Author | License | Taken from | Cut from |
+|---|---|---|---|---|---|---|
+| `city-44796.mp3` | city | [NYC_street leve02l.wav](https://freesound.org/people/gezortenplotz/sounds/44796/) | gezortenplotz | **CC BY 3.0** (<https://creativecommons.org/licenses/by/3.0/>) | Blanket (edited by Porrumentzio) | whole file, 0–24.6 s |
+| `car-405285a.mp3` | car | [electric car - bmw i3 - driving - M+S 48k24b.WAV](https://freesound.org/people/tferrino/sounds/405285/) | tferrino | CC0 1.0 | Noice | excerpt, 27 s |
+| `car-405285b.mp3` | car | [electric car - bmw i3 - driving - M+S 48k24b.WAV](https://freesound.org/people/tferrino/sounds/405285/) | tferrino | CC0 1.0 | Noice | excerpt, 24 s |
+| `train-170866.mp3` | train | [Train Wheels Ride outside Thailand](https://freesound.org/people/YOH/sounds/170866/) | YOH | **CC BY 4.0** (<https://creativecommons.org/licenses/by/4.0/>) | Noice | 40 s from its 1:54 excerpt, starting at 20 s |
+| `train-188796.mp3` | train | [On a train in Ukraine, going to Chernobyl](https://freesound.org/people/felix.blume/sounds/188796/) + [On a train, through the window, going from Slavutich to Chernobyl](https://freesound.org/people/felix.blume/sounds/188945/) | felix.blume | CC0 1.0 | ESC-50 | two 5 s clips joined with a crossfade |
+| `cafe-453074a.mp3` | cafe | [Coffee Shop and Cafe Sounds (370973__waweee__coffee-shop-ambience_remastered.mp3)](https://freesound.org/people/C_Rogers/sounds/453074/) | C_Rogers | CC0 1.0 | Ambie | 30–70 s |
+| `cafe-453074b.mp3` | cafe | [Coffee Shop and Cafe Sounds](https://freesound.org/people/C_Rogers/sounds/453074/) | C_Rogers | CC0 1.0 | Ambie | 150–190 s |
+| `cafe-82171.mp3` | cafe | [Quiet Chat.wav](https://freesound.org/people/tfsound/sounds/82171/) | tfsound | CC0 1.0 | Noice | excerpt, 27 s |
+| `cafe-1664.mp3` | cafe | [Restaurant Ambiance](https://soundbible.com/1664-Restaurant-Ambiance.html) (SoundBible) | stephan | Public domain | Blanket | whole file |
+| `birds-156826.mp3` | birds | [WoodThrushinMorningShawneeForestMay272012.wav](https://freesound.org/people/kvgarlic/sounds/156826/) | kvgarlic | CC0 1.0 | Blanket | 10–50 s of the edited loop |
+| `birds-149935.mp3` | birds | [AMB_Ext_Residential_Day_Stereo_002.wav](https://freesound.org/people/conleec/sounds/149935/) | conleec | CC0 1.0 | Noice | excerpt, 22 s |
+| `stream-333987.mp3` | stream | [stream2.wav](https://freesound.org/people/gluckose/sounds/333987/) | gluckose | CC0 1.0 | Blanket | 20–60 s |
+| `stream-324591.mp3` | stream | [Burbling Brook](https://freesound.org/people/hargissssound/sounds/324591/) | hargissssound | CC0 1.0 | Ambie | excerpt, 25 s |
+| `night-2083.mp3` | night | [Crickets Chirping At Night](https://soundbible.com/2083-Crickets-Chirping-At-Night.html) (SoundBible) | Lisa Redfern | Public domain | Blanket | 0–40 s |
+| `dog-118964.mp3` | dog | [Dog Bark 4.wav](https://freesound.org/people/esperri/sounds/118964/) | esperri | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `dog-180977.mp3` | dog | [Barking Dog](https://freesound.org/people/SuperStudioBR/sounds/180977/) | SuperStudioBR | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `dog-155312.mp3` | dog | [Dog Barking](https://freesound.org/people/Jace/sounds/155312/) | Jace | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `rooster-200339.mp3` | rooster | [Rooster crow](https://freesound.org/people/jsbarrett/sounds/200339/) | jsbarrett | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `rooster-164859.mp3` | rooster | [rooster.wav](https://freesound.org/people/bob58/sounds/164859/) | bob58 | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `rooster-233160.mp3` | rooster | [Rooster - Crow 2 - 96kHz.wav](https://freesound.org/people/JarredGibb/sounds/233160/) | JarredGibb | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `crow-75162.mp3` | crow | [crow.wav](https://freesound.org/people/nigelcoop/sounds/75162/) | nigelcoop | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `crow-129264.mp3` | crow | [Black Bird/Crow](https://freesound.org/people/Alastair_Pursloe/sounds/129264/) | Alastair_Pursloe | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `churchbells-150364.mp3` | churchbells | [Church Bells.wav](https://freesound.org/people/sarson/sounds/150364/) | sarson | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `churchbells-156827.mp3` | churchbells | [BRNO Petrov bells.mp3](https://freesound.org/people/JAN69/sounds/156827/) | JAN69 | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `churchbells-198373.mp3` | churchbells | [church's bells from tower's church](https://freesound.org/people/organicmanpl/sounds/198373/) | organicmanpl | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `clock-42139.mp3` | clock | [Old Scots Clock - Ticking.wav](https://freesound.org/people/fauxpress/sounds/42139/) | fauxpress | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `clock-142593.mp3` | clock | [Ticking.aif](https://freesound.org/people/timgormly/sounds/142593/) | timgormly | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `carhorn-54086.mp3` | carhorn | [horn.wav](https://freesound.org/people/guitarguy1985/sounds/54086/) | guitarguy1985 | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `knock-144510.mp3` | knock | [Door Knock - with urgency.wav](https://freesound.org/people/FreqMan/sounds/144510/) | FreqMan | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `knock-81001.mp3` | knock | [Knock on door.mp3](https://freesound.org/people/payattention/sounds/81001/) | payattention | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `knock-256512.mp3` | knock | [Knock on the door 2](https://freesound.org/people/HunteR4708/sounds/256512/) | HunteR4708 | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `typing-62594.mp3` | typing | [Keyboard.wav](https://freesound.org/people/bsumusictech/sounds/62594/) | bsumusictech | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `typing-223099.mp3` | typing | [Keyboard type and mouse click.WAV](https://freesound.org/people/beansqueso31/sounds/223099/) | beansqueso31 | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `typing-79711.mp3` | typing | [typing_soft.wav](https://freesound.org/people/beckmen/sounds/79711/) | beckmen | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `siren-70939.mp3` | siren | [police3.wav](https://freesound.org/people/guitarguy1985/sounds/70939/) | guitarguy1985 | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `glass-204777.mp3` | glass | [Breaking Glass](https://freesound.org/people/ngruber/sounds/204777/) | ngruber | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `glass-233607.mp3` | glass | [Breaking Glass #1.wav](https://freesound.org/people/Agaxly/sounds/233607/) | Agaxly | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `glass-173618.mp3` | glass | [027.wav](https://freesound.org/people/gevaroy/sounds/173618/) | gevaroy | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `cat-110011.mp3` | cat | [cat meow](https://freesound.org/people/tuberatanka/sounds/110011/) | tuberatanka | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `cat-256452.mp3` | cat | [Cat meow](https://freesound.org/people/philsapphire/sounds/256452/) | philsapphire | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `cat-177614.mp3` | cat | [02 Cat Miauing](https://freesound.org/people/aminut/sounds/177614/) | aminut | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `sheep-197408.mp3` | sheep | [A herd of sheep are bleating, some dogs are barking and the horses are neighing... in a field in patagonia](https://freesound.org/people/felix.blume/sounds/197408/) | felix.blume | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `hen-232495.mp3` | hen | [Polish hen cackling.wav](https://freesound.org/people/tom_woysky/sounds/232495/) | tom_woysky | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `engine-186962.mp3` | engine | [engine2_up.wav](https://freesound.org/people/ReadeOnly/sounds/186962/) | ReadeOnly | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `airplane-235956.mp3` | airplane | [Airliner Flyby.wav](https://freesound.org/people/mffm/sounds/235956/) | mffm | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `helicopter-172649.mp3` | helicopter | [Small Helicopter Takes Off](https://freesound.org/people/senorstudy/sounds/172649/) | senorstudy | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
