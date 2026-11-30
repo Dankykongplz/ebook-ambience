@@ -7,6 +7,13 @@
 // tools/tag_book.py (`<book>.ambience.json`). It holds the same scenes, cues and
 // score moods as book/scenes.json and book/score.json, keyed by paragraph ids
 // that assignParagraphIds() below gives the book's paragraphs as they load.
+//
+// A book opened without a tag file is tagged automatically from its words
+// (app/auto-tag.js, rules in autotag/rules.json). Those automatic tags are kept
+// with the book and redone when the rules change; a real tag file replaces them.
+
+import { autoTag, readEpubParagraphs, engineSounds, RULES_URL } from './auto-tag.js';
+import { AmbienceEngine } from './sound-engine.js';
 
 const DB_NAME = 'ebook-ambience';
 const OS = 'books';
@@ -107,12 +114,56 @@ export async function openFiles(files) {
 
 export const closeUserBook = () => idbDel('current');
 
+async function loadRules() {
+  const res = await fetch(RULES_URL);
+  if (!res.ok) throw new Error(`${RULES_URL}: HTTP ${res.status}`);
+  return res.json();
+}
+
+// Tag an EPUB from its text. `buf` is the EPUB file; returns a tag file.
+export async function autoTagEpub(buf, { name, sha } = {}) {
+  const [rules, text] = await Promise.all([loadRules(), readEpubParagraphs(buf)]);
+  return autoTag(text.chapters, rules, {
+    available: engineSounds(AmbienceEngine),
+    book: { title: text.title, author: text.author, file: name, sha256: sha },
+  });
+}
+
+// Throw away the current book's tags and tag it automatically again.
+export async function retagCurrent() {
+  const saved = await idbGet('current');
+  if (!saved) throw new Error('Open a book first.');
+  saved.sidecar = await autoTagEpub(saved.epub, { name: saved.name, sha: saved.sha });
+  saved.sidecarName = null;
+  await idbPut('current', saved);
+}
+
+// Automatic tags are redone when autotag/rules.json gets a new version, so new
+// sounds and better rules reach books that are already open.
+async function ensureTags(saved, notices) {
+  const side = saved.sidecar;
+  if (side && !side.auto) return;
+  let rules;
+  try { rules = await loadRules(); } catch { return; }
+  if (side?.auto && side.auto.rulesVersion === rules.version) return;
+  try {
+    saved.sidecar = await autoTagEpub(saved.epub, { name: saved.name, sha: saved.sha });
+    saved.sidecarName = null;
+    await idbPut('current', saved).catch(() => {});
+    const n = saved.sidecar;
+    notices.push(`Sounds for this book were picked automatically from its words (${n.scenes.length} scenes, ${n.cues.length} sound cues). They're rough; for finer tags, run tools/tag_book.py and open the .ambience.json it writes.`);
+  } catch (err) {
+    console.warn('[auto-tag] could not tag this book', err);
+  }
+}
+
 async function load() {
   const params = new URLSearchParams(location.search);
   const saved = params.get('book') === 'builtin' ? null : await idbGet('current').catch(() => null);
   if (saved) {
-    const side = saved.sidecar;
     const notices = [];
+    await ensureTags(saved, notices);
+    const side = saved.sidecar;
     if (!side) {
       notices.push('This book has no sound tags yet, so only quiet room tone plays. Run tools/tag_book.py on it, then use “Open book” to add the .ambience.json file it writes.');
     } else if (side.book?.sha256 && side.book.sha256 !== saved.sha) {
@@ -126,14 +177,21 @@ async function load() {
       scenesDoc: side ? { scenes: side.scenes.length ? side.scenes : [UNTAGGED_SCENE], cues: side.cues || [] } : { scenes: [UNTAGGED_SCENE], cues: [] },
       scoreCues: side?.score?.cues || [],
       tagged: !!side,
+      autoTagged: !!side?.auto,
+      sidecar: side,
       notices,
     };
+  }
+  if (params.get('tags') === 'auto') { // compare the automatic tagger with the hand-made Moby-Dick tags
+    const buf = await fetch('book/moby-dick.epub').then((r) => r.arrayBuffer());
+    const side = await autoTagEpub(buf, { name: 'moby-dick.epub' });
+    return { kind: 'builtin', key: 'moby', epub: 'book/moby-dick.epub', scenesDoc: { scenes: side.scenes, cues: side.cues }, scoreCues: side.score.cues, tagged: true, autoTagged: true, sidecar: side, notices: ['Showing automatic tags for Moby-Dick instead of the hand-made ones.'] };
   }
   const [scenesDoc, score] = await Promise.all([
     fetch('book/scenes.json').then((r) => r.json()),
     fetch('book/score.json').then((r) => r.json()).catch(() => ({ cues: [] })),
   ]);
-  return { kind: 'builtin', key: 'moby', epub: 'book/moby-dick.epub', scenesDoc, scoreCues: score.cues || [], tagged: true, notices: [] };
+  return { kind: 'builtin', key: 'moby', epub: 'book/moby-dick.epub', scenesDoc, scoreCues: score.cues || [], tagged: true, autoTagged: false, notices: [] };
 }
 
 export const currentBook = await load();

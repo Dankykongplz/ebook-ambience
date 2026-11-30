@@ -1,0 +1,276 @@
+{
+  "_comment": "Keyword rules the reader uses to tag a book with sounds automatically. See autotag/README.md. Bump 'version' after editing so books tagged with older rules are re-tagged when they next open.",
+  "version": 1,
+
+  "fallbacks": {
+    "_comment": "Sounds the rules may name before the sound engine has them. When a sound is missing, its level is shared out to these (multiplied), or the sound is dropped if the list is empty. Once the engine gains the sound, re-tagging uses the real one.",
+    "beds": {
+      "road":    { "wind": 0.6, "room": 0.3 },
+      "engine":  { "room": 0.5 },
+      "train":   { "wind": 0.5, "room": 0.3 },
+      "traffic": { "crowd": 0.6, "wind": 0.2 },
+      "birds":   { "wind": 0.4 },
+      "forest":  { "wind": 0.8 },
+      "river":   { "waves": 0.5 },
+      "night":   { "wind": 0.4 }
+    },
+    "oneshots": {
+      "knock": "door",
+      "horn": null,
+      "dog": null,
+      "horse": "footsteps",
+      "clock": "bell",
+      "owl": null,
+      "glass": "clink"
+    }
+  },
+
+  "default": {
+    "id": "quiet",
+    "title": "Quiet narration",
+    "layers": { "room": 0.25 },
+    "oneshots": [],
+    "reverb": 0.1
+  },
+
+  "settings": [
+    {
+      "id": "sea",
+      "title": "At sea",
+      "words": ["deck", "decks", "sail", "sails", "mast", "masts", "helm", "stern", "hull", "rigging", "overboard", "aboard", "ocean", "waves", "voyage", "crew", "sailor*", "mariner*", "bulwark*", "forecastle", "hatchway", "cabin-boy", "whale*", "harpoon*", "oar", "oars", "spray", "boat", "boats", "ship", "ships", "schooner", "brig", "sea", "seas"],
+      "strong": ["at sea", "on deck", "the open sea", "set sail", "under sail", "the ship", "the boat"],
+      "layers": { "waves": 0.6, "wind": 0.35 },
+      "oneshots": [{ "type": "creak", "every": 16 }, { "type": "gull", "every": 35 }],
+      "reverb": 0.05
+    },
+    {
+      "id": "shore",
+      "title": "By the water",
+      "words": ["harbor", "harbour", "pier", "piers", "wharf", "wharves", "quay", "dock", "docks", "beach", "shore", "seaside", "waterfront", "jetty", "coast", "sand", "surf", "lighthouse", "port"],
+      "strong": ["the beach", "the shore", "the harbour", "the harbor", "the pier"],
+      "layers": { "waves": 0.45, "wind": 0.25 },
+      "oneshots": [{ "type": "gull", "every": 25 }],
+      "reverb": 0.05
+    },
+    {
+      "id": "river",
+      "title": "By a river",
+      "words": ["river", "riverbank", "stream", "brook", "creek", "lake", "pond", "canal", "bank of the"],
+      "strong": ["the river", "the stream", "the lake", "on the bank", "the river-bank"],
+      "layers": { "river": 0.45, "wind": 0.2, "birds": 0.2 },
+      "oneshots": [],
+      "reverb": 0.05
+    },
+    {
+      "id": "car",
+      "title": "In a car",
+      "words": ["car", "cars", "drove", "driving", "driver", "windshield", "windscreen", "dashboard", "steering", "highway", "freeway", "motorway", "backseat", "back seat", "seatbelt", "seat belt", "headlights", "taxi", "cab", "truck", "van", "jeep"],
+      "strong": ["in the car", "the car", "behind the wheel", "pulled over", "the highway"],
+      "layers": { "road": 0.5, "engine": 0.25, "wind": 0.2 },
+      "oneshots": [],
+      "reverb": 0.02,
+      "indoors": false
+    },
+    {
+      "id": "train",
+      "title": "On a train",
+      "words": ["train", "railway", "railroad", "locomotive", "compartment", "carriage", "platform", "station", "conductor", "tracks"],
+      "strong": ["the train", "on the train"],
+      "layers": { "train": 0.5, "room": 0.2 },
+      "oneshots": [],
+      "reverb": 0.05
+    },
+    {
+      "id": "street",
+      "title": "In town",
+      "words": ["street", "streets", "town", "city", "market", "square", "shop", "shops", "alley", "lane", "pavement", "sidewalk", "crowd", "crowds", "passers-by", "pedestrian*", "corner", "avenue", "broadway", "traffic"],
+      "strong": ["the street", "the streets", "the market", "the town", "the city"],
+      "layers": { "crowd": 0.4, "traffic": 0.15, "wind": 0.15 },
+      "oneshots": [{ "type": "footsteps", "every": 20 }],
+      "reverb": 0.1
+    },
+    {
+      "id": "tavern",
+      "title": "Inn or tavern",
+      "words": ["inn", "tavern", "pub", "bar", "bar-room", "saloon", "landlord", "landlady", "barkeeper", "bartender", "ale", "beer", "grog", "whisky", "whiskey", "rum", "gin", "drinking", "tankard", "mugs"],
+      "strong": ["the inn", "the tavern", "the bar", "the pub", "a drink"],
+      "layers": { "crowd": 0.4, "room": 0.3, "fire": 0.15 },
+      "oneshots": [{ "type": "clink", "every": 12 }],
+      "reverb": 0.2,
+      "indoors": true
+    },
+    {
+      "id": "hearth",
+      "title": "By the fire",
+      "words": ["fireplace", "hearth", "fireside", "embers", "blaze", "blazing", "logs", "stove", "chimney", "campfire", "bonfire", "flames", "crackling"],
+      "strong": ["the fire", "by the fire", "the fireplace", "the hearth"],
+      "layers": { "fire": 0.6, "room": 0.3 },
+      "oneshots": [],
+      "reverb": 0.15,
+      "indoors": true
+    },
+    {
+      "id": "church",
+      "title": "Church or chapel",
+      "words": ["church", "chapel", "cathedral", "pulpit", "pew", "pews", "sermon", "congregation", "altar", "preacher", "priest", "hymn", "worshippers", "organ", "vicar", "minister"],
+      "strong": ["the church", "the chapel", "the pulpit"],
+      "layers": { "room": 0.45, "wind": 0.1 },
+      "oneshots": [{ "type": "creak", "every": 45 }],
+      "reverb": 0.5,
+      "indoors": true
+    },
+    {
+      "id": "indoors",
+      "title": "Indoors",
+      "words": ["room", "bedroom", "parlour", "parlor", "kitchen", "chamber", "bed", "hall", "hallway", "corridor", "stairs", "staircase", "upstairs", "downstairs", "window", "table", "chair", "sofa", "couch", "ceiling", "floor", "wall", "walls", "attic", "cellar", "office", "library", "apartment", "flat", "lamp", "candle"],
+      "strong": ["the room", "his room", "her room", "their room", "my room", "the house"],
+      "layers": { "room": 0.45 },
+      "oneshots": [{ "type": "creak", "every": 40 }],
+      "reverb": 0.15,
+      "indoors": true
+    },
+    {
+      "id": "forest",
+      "title": "In the woods",
+      "words": ["forest", "woods", "wood", "trees", "tree", "branches", "leaves", "undergrowth", "thicket", "pines", "oak", "oaks", "clearing", "moss", "fern", "ferns", "glade"],
+      "strong": ["the forest", "the woods", "the trees"],
+      "layers": { "forest": 0.4, "birds": 0.3, "wind": 0.2 },
+      "oneshots": [{ "type": "gust", "every": 30 }],
+      "reverb": 0.08
+    },
+    {
+      "id": "outdoors",
+      "title": "Out in the open",
+      "words": ["field", "fields", "meadow", "meadows", "hill", "hills", "garden", "gardens", "grass", "lawn", "path", "road", "valley", "moor", "moors", "countryside", "farm", "orchard", "sky", "sun", "outside", "walked", "plain", "plains", "desert", "daisy*", "daisies", "flowers", "hedge", "hedges"],
+      "strong": ["the garden", "the field", "the fields", "the road", "the hill", "the open air"],
+      "layers": { "wind": 0.35, "birds": 0.25 },
+      "oneshots": [{ "type": "gust", "every": 40 }],
+      "reverb": 0.05
+    },
+    {
+      "id": "underground",
+      "title": "Underground",
+      "words": ["cave", "cavern", "tunnel", "tunnels", "dungeon", "crypt", "vault", "mine", "shaft", "well", "sewer", "underground", "burrow"],
+      "strong": ["the cave", "the tunnel", "the dungeon", "down the hole", "rabbit-hole"],
+      "layers": { "room": 0.2, "wind": 0.2 },
+      "oneshots": [{ "type": "gust", "every": 20 }],
+      "reverb": 0.6,
+      "indoors": true
+    }
+  ],
+
+  "weather": [
+    {
+      "id": "storm",
+      "title": "storm",
+      "words": ["storm", "storms", "stormy", "thunder", "lightning", "tempest", "gale", "gales", "hurricane", "squall", "typhoon"],
+      "layers": { "rain": 0.6, "wind": 0.6 },
+      "oneshots": [{ "type": "thunder", "every": 25 }],
+      "intensity": 0.7
+    },
+    {
+      "id": "rain",
+      "title": "rain",
+      "words": ["rain", "raining", "rained", "rainy", "drizzle", "drizzling", "downpour", "showers", "umbrella", "raindrops", "puddle*", "soaked", "drenched", "sleet"],
+      "layers": { "rain": 0.5 }
+    },
+    {
+      "id": "wind",
+      "title": "windy",
+      "words": ["wind", "winds", "windy", "breeze", "gust", "gusts", "blustery", "howling", "blew", "blowing"],
+      "layers": { "wind": 0.45 },
+      "oneshots": [{ "type": "gust", "every": 15 }]
+    },
+    {
+      "id": "snow",
+      "title": "snow",
+      "words": ["snow", "snowing", "snowed", "snowflakes", "frost", "frozen", "icy", "blizzard", "sleet", "winter"],
+      "layers": { "wind": 0.35 }
+    }
+  ],
+
+  "timeOfDay": {
+    "night": ["night", "midnight", "nightfall", "moonlight", "moon", "stars", "darkness", "candle*", "lantern", "asleep", "slept"],
+    "morning": ["morning", "dawn", "daybreak", "sunrise", "breakfast"],
+    "afternoon": ["afternoon", "noon", "midday", "lunch", "dinner"],
+    "evening": ["evening", "dusk", "sunset", "twilight", "supper"]
+  },
+
+  "cues": [
+    {
+      "sound": "door",
+      "patterns": [
+        "(?:opened|shut|closed|slammed|banged|unlocked|locked|pushed|kicked) (?:open )?(?:the |a |his |her |their |my |our )?(?:\\w+ )?door",
+        "door (?:opened|closed|shut|slammed|banged|creaked|swung|burst)",
+        "door was (?:opened|flung|thrown|shut)"
+      ]
+    },
+    {
+      "sound": "knock",
+      "patterns": ["knock(?:ed|ing)? (?:at|on) (?:the |a |his |her |my )?(?:\\w+ )?door", "a (?:loud |soft |sharp |gentle )?knock", "rapped (?:at|on) the door"]
+    },
+    {
+      "sound": "footsteps",
+      "patterns": ["foot-?steps", "footfalls?", "(?:heard|hear|hearing) (?:\\w+ ){0,2}steps", "steps (?:on|in|along|upon) the (?:stairs|floor|gravel|pavement|deck)", "tramp(?:ed|ing) (?:up|down|along|across)"]
+    },
+    {
+      "sound": "bell",
+      "patterns": ["bells? (?:rang|tolled|chimed|was ringing|began to ring)", "(?:rang|tolled|ringing|tolling|toll|chime) (?:of )?(?:the |a )?(?:\\w+ )?bells?", "church[- ]bells?"]
+    },
+    {
+      "sound": "clock",
+      "patterns": ["clock (?:struck|strikes|chimed|ticked)", "struck (?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|midnight)"]
+    },
+    {
+      "sound": "thunder",
+      "patterns": ["(?:clap|peal|crash|roll|rumble) of thunder", "thunder(?:ed|clap|bolt)?"]
+    },
+    {
+      "sound": "creak",
+      "patterns": ["creak(?:ed|ing|s)?", "groan(?:ed|ing)? (?:of|under) the (?:timbers|boards|floor|planks)"]
+    },
+    {
+      "sound": "clink",
+      "patterns": ["clink(?:ed|ing)?", "glasses (?:clinked|rattled|chinked)", "raised (?:his|her|their|my|our) glass", "clatter of (?:cups|plates|glasses|dishes)"]
+    },
+    {
+      "sound": "gull",
+      "patterns": ["(?:sea-?)?gulls?", "sea-fowl", "albatross"]
+    },
+    {
+      "sound": "gust",
+      "patterns": ["gusts? of wind", "the wind (?:howled|roared|rose|whistled|moaned|shrieked|picked up)", "(?:sudden|fierce) gust"]
+    },
+    {
+      "sound": "horn",
+      "patterns": ["honk(?:ed|ing)?", "(?:car )?horns? (?:blared|sounded|honked|beeped)", "blared (?:the |its |his |her )?horn"]
+    },
+    {
+      "sound": "dog",
+      "patterns": ["dogs? bark(?:ed|ing)?", "bark(?:ed|ing) (?:of|from) (?:a |the )?dogs?", "(?:howl|howled|howling) of (?:a |the )?dogs?"]
+    },
+    {
+      "sound": "horse",
+      "patterns": ["hoof-?beats", "(?:clatter|clip-clop|sound) of (?:\\w+ )?hoofs?", "(?:clatter|clip-clop|sound) of (?:\\w+ )?hooves", "galloped"]
+    },
+    {
+      "sound": "owl",
+      "patterns": ["owls? (?:hooted|hooting|called)", "hoot of an owl"]
+    }
+  ],
+  "cueSpacing": { "sameSound": 6, "anySound": 2 },
+
+  "moods": {
+    "ominous": ["dread", "doom", "omen", "ominous", "sinister", "foreboding", "grim", "ghastly", "ghost*", "dead", "death", "corpse", "grave", "coffin", "funeral", "shadow*", "dark", "darkness", "gloom*", "eerie", "uncanny", "unearthly", "horror", "horrible", "hideous", "monstrous", "devil*", "evil", "cursed", "wicked", "strange", "warning"],
+    "tense": ["danger*", "fear*", "afraid", "terror", "terrified", "panic*", "scream*", "shout*", "yell*", "fight*", "fought", "struggle*", "attack*", "chase*", "fled", "flee*", "ran", "running", "rushed", "hurried", "desperate*", "trembl*", "shaking", "gun", "guns", "pistol", "knife", "blood", "bleeding", "kill*", "wound*", "angry", "anger", "rage", "furious", "threat*", "alarm*", "quick!", "help!", "suddenly"],
+    "relief": ["relief", "relieved", "safe", "safely", "safety", "rescued", "saved", "at last", "calm", "calmed", "peace", "peaceful", "rest", "rested", "sighed", "smiled", "breathe", "breathed", "over now", "thank god", "thank heaven"],
+    "warm": ["friend", "friends", "friendship", "love", "loved", "loving", "dear", "darling", "kind", "kindly", "kindness", "gentle", "gently", "embrace*", "hug*", "kiss*", "tender*", "warm", "warmth", "cosy", "cozy", "comfort*", "home", "together", "affection*", "fond", "fondly", "laughed together", "bosom"],
+    "melancholy": ["sad", "sadly", "sadness", "sorrow*", "grief", "griev*", "mourn*", "weep*", "wept", "tears", "lonely", "loneliness", "alone", "lost", "loss", "miss", "missed", "regret*", "melanchol*", "despair", "hopeless", "forlorn", "empty", "farewell", "goodbye", "good-bye", "never again", "sighed", "drizzly", "damp", "november"],
+    "wonder": ["wonder*", "marvel*", "magnificent", "glorious", "awe", "awful", "sublime", "vast", "immense", "infinite", "beautiful", "beauty", "majestic", "splendid", "dazzl*", "astonish*", "amaz*", "miracle", "enchant*", "magic*", "dream*", "stars", "horizon", "endless"],
+    "playful": ["laugh*", "giggl*", "grin*", "joke*", "jest*", "funny", "comical", "queer", "curious", "curiouser", "silly", "nonsense", "teas*", "merry", "merrily", "cheerful*", "mischie*", "chuckl*", "droll", "absurd", "ridiculous", "danced", "dancing", "skipped", "fun"]
+  },
+  "moodToChord": {
+    "neutral": "calm", "ominous": "dread", "tense": "tense", "relief": "calm", "warm": "warm",
+    "melancholy": "lonely", "wonder": "exhilarated", "playful": "lively"
+  }
+}
