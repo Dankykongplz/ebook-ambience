@@ -54,27 +54,3 @@ main { flex: 1; display: flex; align-items: stretch; min-height: 0; padding: 12p
 .notice[hidden] { display: none; }
 
 .settings .hint { opacity: 0.65; font-size: 0.85em; }
-
-/* Reading speed test */
-.wpm-test { width: min(640px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 20px 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); box-shadow: 0 12px 40px rgba(0,0,0,.25); }
-.wpm-test[open] { display: flex; flex-direction: column; }
-.wpm-test::backdrop { background: rgba(0,0,0,.45); }
-.wpm-test h2 { margin: 0 32px 10px 0; font-size: 19px; }
-.wpm-test h3 { margin: 0 0 8px; font-size: 16px; color: var(--muted); font-weight: 600; }
-.wpm-test section { display: flex; flex-direction: column; min-height: 0; }
-.wpm-test section[hidden] { display: none; }
-.wpm-test .close { position: absolute; top: 12px; right: 12px; border: none; background: none; font-size: 18px; color: var(--muted); }
-.wpm-test .passage { overflow-y: auto; min-height: 0; font: 18px/1.6 Georgia, "Times New Roman", serif; padding-right: 4px; }
-.wpm-test .passage p { margin: 0 0 1em; }
-.wpm-test .actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 14px; }
-.wpm-test .primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.wpm-test .primary:disabled { opacity: .5; cursor: default; }
-.wpm-test .choices { display: flex; flex-direction: column; gap: 8px; }
-.wpm-test .choices button { text-align: left; padding: 10px 14px; }
-.wpm-test .question { font-weight: 600; }
-.wpm-test .result { font-size: 18px; margin: 0 0 6px; }
-.wpm-test .result b { color: var(--accent); }
-.wpm-test ul.hint { margin: 0 0 10px; padding-left: 18px; color: var(--muted); font-size: 13.5px; }
-.wpm-test .hint { color: var(--muted); }
-.wpm-test .note { border-left: 3px solid #b4553c; padding: 4px 10px; margin: 0 0 10px; font-size: 14px; }
-.wpm-test .note[hidden] { display: none; }
