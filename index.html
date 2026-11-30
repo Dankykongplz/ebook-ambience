@@ -31,6 +31,10 @@
     without reading
   </label>
   <label><input id="debug" type="checkbox" checked> Show scene card</label>
+  <label><input id="showCues" type="checkbox" checked> Underline sound cues</label>
+  <label><input id="showPos" type="checkbox" checked> Mark where I'm reading</label>
+  <label>Reading speed <input id="wpm" type="number" min="100" max="600" step="10" value="230"> wpm</label>
+  <label><input id="wpmAuto" type="checkbox" checked> Learn my speed from page turns</label>
 </div>
 
 <main>
@@ -40,6 +44,11 @@
 </main>
 
 <footer id="card" class="card">
+  <div class="scene-nav" role="group" aria-label="Scene override">
+    <button id="scenePrev" title="Previous scene's sound">⏮</button>
+    <button id="sceneHold" aria-pressed="false" title="Hold this scene's sound">📌</button>
+    <button id="sceneNext" title="Next scene's sound">⏭</button>
+  </div>
   <div class="card-main">
     <div id="sceneTitle" class="scene-title">Loading…</div>
     <div id="sceneTags" class="tags"></div>

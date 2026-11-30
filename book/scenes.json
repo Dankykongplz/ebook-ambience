@@ -1,7 +1,7 @@
 {
   "book": "Moby-Dick (Chapters 1-13)",
   "version": 1,
-  "positionKey": "Each scene starts at a paragraph id (c<chapter>-p<index>) and runs until the next scene starts.",
+  "positionKey": "Each scene starts at a paragraph id (c<chapter>-p<index>), optionally at a phrase inside it, and runs until the next scene starts. Cues fire a one-shot sound when the reader reaches their phrase.",
   "generatedBy": "Hand-tagged by Claude for the prototype, using the same schema tools/tag_scenes.py asks the API for.",
   "scenes": [
     {
@@ -13,8 +13,21 @@
       "mood": "wistful",
       "intensity": 0.3,
       "ambience": {
-        "layers": { "waves": 0.45, "wind": 0.2, "crowd": 0.12 },
-        "oneshots": [ { "type": "gull", "every": 9 }, { "type": "bell", "every": 40 } ],
+        "layers": {
+          "waves": 0.45,
+          "wind": 0.2,
+          "crowd": 0.12
+        },
+        "oneshots": [
+          {
+            "type": "gull",
+            "every": 9
+          },
+          {
+            "type": "bell",
+            "every": 40
+          }
+        ],
         "reverb": 0.15
       }
     },
@@ -27,8 +40,20 @@
       "mood": "lonely",
       "intensity": 0.5,
       "ambience": {
-        "layers": { "wind": 0.75, "waves": 0.12 },
-        "oneshots": [ { "type": "footsteps", "every": 14 }, { "type": "creak", "every": 18 } ],
+        "layers": {
+          "wind": 0.75,
+          "waves": 0.12
+        },
+        "oneshots": [
+          {
+            "type": "footsteps",
+            "every": 14
+          },
+          {
+            "type": "creak",
+            "every": 18
+          }
+        ],
         "reverb": 0.25
       }
     },
@@ -41,8 +66,22 @@
       "mood": "uneasy",
       "intensity": 0.4,
       "ambience": {
-        "layers": { "fire": 0.45, "crowd": 0.25, "wind": 0.3, "room": 0.3 },
-        "oneshots": [ { "type": "creak", "every": 15 }, { "type": "clink", "every": 12 } ],
+        "layers": {
+          "fire": 0.45,
+          "crowd": 0.25,
+          "wind": 0.3,
+          "room": 0.3
+        },
+        "oneshots": [
+          {
+            "type": "creak",
+            "every": 15
+          },
+          {
+            "type": "clink",
+            "every": 12
+          }
+        ],
         "reverb": 0.2
       }
     },
@@ -55,10 +94,29 @@
       "mood": "lively",
       "intensity": 0.75,
       "ambience": {
-        "layers": { "crowd": 0.8, "fire": 0.4, "wind": 0.2, "room": 0.2 },
-        "oneshots": [ { "type": "clink", "every": 4 }, { "type": "door", "every": 30 }, { "type": "footsteps", "every": 10 } ],
+        "layers": {
+          "crowd": 0.8,
+          "fire": 0.4,
+          "wind": 0.2,
+          "room": 0.2
+        },
+        "oneshots": [
+          {
+            "type": "clink",
+            "every": 4
+          },
+          {
+            "type": "door",
+            "every": 30
+          },
+          {
+            "type": "footsteps",
+            "every": 10
+          }
+        ],
         "reverb": 0.2
-      }
+      },
+      "phrase": "Presently a rioting noise"
     },
     {
       "id": "waiting-for-harpooneer",
@@ -69,8 +127,17 @@
       "mood": "uneasy",
       "intensity": 0.3,
       "ambience": {
-        "layers": { "fire": 0.25, "room": 0.4, "wind": 0.35 },
-        "oneshots": [ { "type": "creak", "every": 20 } ],
+        "layers": {
+          "fire": 0.25,
+          "room": 0.4,
+          "wind": 0.35
+        },
+        "oneshots": [
+          {
+            "type": "creak",
+            "every": 20
+          }
+        ],
         "reverb": 0.2
       }
     },
@@ -83,24 +150,45 @@
       "mood": "uneasy",
       "intensity": 0.3,
       "ambience": {
-        "layers": { "room": 0.45, "wind": 0.3 },
-        "oneshots": [ { "type": "creak", "every": 25 } ],
+        "layers": {
+          "room": 0.45,
+          "wind": 0.3
+        },
+        "oneshots": [
+          {
+            "type": "creak",
+            "every": 25
+          }
+        ],
         "reverb": 0.1
       }
     },
     {
       "id": "queequeg-enters",
-      "start": "c3-p54",
+      "start": "c3-p53",
       "title": "The harpooneer comes to bed",
       "setting": "Dark bedroom by candle and pipe smoke",
       "timeOfDay": "midnight",
       "mood": "tense",
       "intensity": 0.75,
       "ambience": {
-        "layers": { "room": 0.4, "wind": 0.35 },
-        "oneshots": [ { "type": "creak", "every": 9 }, { "type": "footsteps", "every": 20 } ],
+        "layers": {
+          "room": 0.4,
+          "wind": 0.35
+        },
+        "oneshots": [
+          {
+            "type": "creak",
+            "every": 9
+          },
+          {
+            "type": "footsteps",
+            "every": 20
+          }
+        ],
         "reverb": 0.1
-      }
+      },
+      "phrase": "when I heard a heavy footfall"
     },
     {
       "id": "never-slept-better",
@@ -111,7 +199,10 @@
       "mood": "warm",
       "intensity": 0.2,
       "ambience": {
-        "layers": { "room": 0.35, "wind": 0.2 },
+        "layers": {
+          "room": 0.35,
+          "wind": 0.2
+        },
         "oneshots": [],
         "reverb": 0.1
       }
@@ -125,8 +216,21 @@
       "mood": "calm",
       "intensity": 0.2,
       "ambience": {
-        "layers": { "room": 0.35, "wind": 0.1, "crowd": 0.05 },
-        "oneshots": [ { "type": "footsteps", "every": 30 }, { "type": "bell", "every": 60 } ],
+        "layers": {
+          "room": 0.35,
+          "wind": 0.1,
+          "crowd": 0.05
+        },
+        "oneshots": [
+          {
+            "type": "footsteps",
+            "every": 30
+          },
+          {
+            "type": "bell",
+            "every": 60
+          }
+        ],
         "reverb": 0.1
       }
     },
@@ -139,8 +243,17 @@
       "mood": "calm",
       "intensity": 0.3,
       "ambience": {
-        "layers": { "crowd": 0.2, "fire": 0.3, "room": 0.3 },
-        "oneshots": [ { "type": "clink", "every": 5 } ],
+        "layers": {
+          "crowd": 0.2,
+          "fire": 0.3,
+          "room": 0.3
+        },
+        "oneshots": [
+          {
+            "type": "clink",
+            "every": 5
+          }
+        ],
         "reverb": 0.15
       }
     },
@@ -153,8 +266,25 @@
       "mood": "lively",
       "intensity": 0.45,
       "ambience": {
-        "layers": { "crowd": 0.45, "waves": 0.25, "wind": 0.2 },
-        "oneshots": [ { "type": "gull", "every": 8 }, { "type": "footsteps", "every": 6 }, { "type": "bell", "every": 45 } ],
+        "layers": {
+          "crowd": 0.45,
+          "waves": 0.25,
+          "wind": 0.2
+        },
+        "oneshots": [
+          {
+            "type": "gull",
+            "every": 8
+          },
+          {
+            "type": "footsteps",
+            "every": 6
+          },
+          {
+            "type": "bell",
+            "every": 45
+          }
+        ],
         "reverb": 0.1
       }
     },
@@ -167,8 +297,17 @@
       "mood": "solemn",
       "intensity": 0.5,
       "ambience": {
-        "layers": { "wind": 0.5, "rain": 0.45, "room": 0.3 },
-        "oneshots": [ { "type": "creak", "every": 25 } ],
+        "layers": {
+          "wind": 0.5,
+          "rain": 0.45,
+          "room": 0.3
+        },
+        "oneshots": [
+          {
+            "type": "creak",
+            "every": 25
+          }
+        ],
         "reverb": 0.65
       }
     },
@@ -181,24 +320,51 @@
       "mood": "solemn",
       "intensity": 0.45,
       "ambience": {
-        "layers": { "wind": 0.45, "rain": 0.4, "room": 0.3 },
-        "oneshots": [ { "type": "door", "every": 90 }, { "type": "creak", "every": 15 } ],
+        "layers": {
+          "wind": 0.45,
+          "rain": 0.4,
+          "room": 0.3
+        },
+        "oneshots": [
+          {
+            "type": "door",
+            "every": 90
+          },
+          {
+            "type": "creak",
+            "every": 15
+          }
+        ],
         "reverb": 0.65
       }
     },
     {
       "id": "jonah-storm",
-      "start": "c9-p14",
+      "start": "c9-p16",
       "title": "The sermon: Jonah's ship in the storm",
       "setting": "Chapel, as the sermon conjures a ship in a tempest",
       "timeOfDay": "morning",
       "mood": "dread",
       "intensity": 0.9,
       "ambience": {
-        "layers": { "wind": 0.85, "rain": 0.6, "waves": 0.55 },
-        "oneshots": [ { "type": "thunder", "every": 18 }, { "type": "creak", "every": 7 } ],
+        "layers": {
+          "wind": 0.85,
+          "rain": 0.6,
+          "waves": 0.55
+        },
+        "oneshots": [
+          {
+            "type": "thunder",
+            "every": 18
+          },
+          {
+            "type": "creak",
+            "every": 7
+          }
+        ],
         "reverb": 0.55
-      }
+      },
+      "phrase": "A dreadful storm comes on"
     },
     {
       "id": "sermon-close",
@@ -209,7 +375,11 @@
       "mood": "solemn",
       "intensity": 0.35,
       "ambience": {
-        "layers": { "wind": 0.4, "rain": 0.3, "room": 0.3 },
+        "layers": {
+          "wind": 0.4,
+          "rain": 0.3,
+          "room": 0.3
+        },
         "oneshots": [],
         "reverb": 0.7
       }
@@ -223,8 +393,17 @@
       "mood": "warm",
       "intensity": 0.3,
       "ambience": {
-        "layers": { "fire": 0.6, "wind": 0.35, "room": 0.2 },
-        "oneshots": [ { "type": "creak", "every": 30 } ],
+        "layers": {
+          "fire": 0.6,
+          "wind": 0.35,
+          "room": 0.2
+        },
+        "oneshots": [
+          {
+            "type": "creak",
+            "every": 30
+          }
+        ],
         "reverb": 0.1
       }
     },
@@ -237,7 +416,10 @@
       "mood": "warm",
       "intensity": 0.2,
       "ambience": {
-        "layers": { "room": 0.4, "wind": 0.25 },
+        "layers": {
+          "room": 0.4,
+          "wind": 0.25
+        },
         "oneshots": [],
         "reverb": 0.1
       }
@@ -251,8 +433,21 @@
       "mood": "lively",
       "intensity": 0.4,
       "ambience": {
-        "layers": { "crowd": 0.3, "waves": 0.3, "wind": 0.2 },
-        "oneshots": [ { "type": "gull", "every": 8 }, { "type": "footsteps", "every": 5 } ],
+        "layers": {
+          "crowd": 0.3,
+          "waves": 0.3,
+          "wind": 0.2
+        },
+        "oneshots": [
+          {
+            "type": "gull",
+            "every": 8
+          },
+          {
+            "type": "footsteps",
+            "every": 5
+          }
+        ],
         "reverb": 0.1
       }
     },
@@ -265,8 +460,20 @@
       "mood": "exhilarated",
       "intensity": 0.6,
       "ambience": {
-        "layers": { "waves": 0.7, "wind": 0.5 },
-        "oneshots": [ { "type": "gull", "every": 10 }, { "type": "creak", "every": 6 } ],
+        "layers": {
+          "waves": 0.7,
+          "wind": 0.5
+        },
+        "oneshots": [
+          {
+            "type": "gull",
+            "every": 10
+          },
+          {
+            "type": "creak",
+            "every": 6
+          }
+        ],
         "reverb": 0.05
       }
     },
@@ -279,10 +486,105 @@
       "mood": "tense",
       "intensity": 0.9,
       "ambience": {
-        "layers": { "waves": 0.85, "wind": 0.8 },
-        "oneshots": [ { "type": "creak", "every": 3 }, { "type": "footsteps", "every": 5 } ],
+        "layers": {
+          "waves": 0.85,
+          "wind": 0.8
+        },
+        "oneshots": [
+          {
+            "type": "creak",
+            "every": 3
+          },
+          {
+            "type": "footsteps",
+            "every": 5
+          }
+        ],
         "reverb": 0.05
-      }
+      },
+      "phrase": "The prodigious strain"
+    }
+  ],
+  "cues": [
+    {
+      "at": "c2-p4",
+      "phrase": "opened a second, interior door",
+      "sound": "door"
+    },
+    {
+      "at": "c2-p6",
+      "phrase": "heard a forlorn creaking in the air",
+      "sound": "creak"
+    },
+    {
+      "at": "c3-p19",
+      "phrase": "A tramping of sea boots",
+      "sound": "footsteps"
+    },
+    {
+      "at": "c3-p19",
+      "phrase": "the door was flung open",
+      "sound": "door"
+    },
+    {
+      "at": "c3-p53",
+      "phrase": "heavy footfall in the passage",
+      "sound": "footsteps"
+    },
+    {
+      "at": "c5-p4",
+      "phrase": "flinging open a door",
+      "sound": "door"
+    },
+    {
+      "at": "c7-p1",
+      "phrase": "the shrieks of the storm",
+      "sound": "gust"
+    },
+    {
+      "at": "c8-p0",
+      "phrase": "the storm-pelted door flew back",
+      "sound": "door"
+    },
+    {
+      "at": "c9-p3",
+      "phrase": "the continual tolling of a bell",
+      "sound": "bell"
+    },
+    {
+      "at": "c9-p16",
+      "phrase": "clattering overboard",
+      "sound": "splash"
+    },
+    {
+      "at": "c9-p16",
+      "phrase": "the wind is shrieking",
+      "sound": "gust"
+    },
+    {
+      "at": "c9-p16",
+      "phrase": "every plank thunders",
+      "sound": "thunder"
+    },
+    {
+      "at": "c9-p20",
+      "phrase": "the thunders that rolled away",
+      "sound": "thunder"
+    },
+    {
+      "at": "c13-p5",
+      "phrase": "tossed the quick foam from her bows",
+      "sound": "splash"
+    },
+    {
+      "at": "c13-p13",
+      "phrase": "parted the weather-sheet",
+      "sound": "creak"
+    },
+    {
+      "at": "c13-p13",
+      "phrase": "was swept overboard",
+      "sound": "splash"
     }
   ]
 }

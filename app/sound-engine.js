@@ -6,8 +6,9 @@
 //
 //   1. Beds: continuous loops (wind, rain, waves, fire, crowd, room tone).
 //      All beds run all the time; a scene only sets each bed's level.
-//   2. One-shots: short events fired at random (gull, bell, creak, clink,
-//      door, thunder, footsteps), each with an average interval.
+//   2. One-shots: short events (gull, bell, creak, clink, door, thunder,
+//      footsteps, splash, gust). A scene fires them at random intervals, and
+//      phrase cues fire them when the reader reaches a sentence.
 //   3. Mood: a quiet sustained chord picked from the scene's mood.
 //
 // Moving to a new scene glides every level to its new value (about 4 seconds),
@@ -78,6 +79,7 @@ export class AmbienceEngine {
     this.pad = null;
     this.listeners = new Set();
     this.lastEvent = null;
+    this.cueHistory = []; // cue sounds played, newest last
   }
 
   onChange(fn) { this.listeners.add(fn); }
@@ -447,19 +449,30 @@ export class AmbienceEngine {
 
   oneshotOut(panRange = 0.8, gainValue = 1) {
     const ctx = this.ctx;
-    const g = ctx.createGain(); g.gain.value = gainValue * (0.6 + 0.6 * (this.scene?.intensity ?? 0.5));
+    const g = ctx.createGain();
+    g.gain.value = gainValue * (0.6 + 0.6 * (this.scene?.intensity ?? 0.5)) * (this.cueBoost ? 1.6 : 1);
     const p = ctx.createStereoPanner(); p.pan.value = rand(-panRange, panRange);
     g.connect(p).connect(this.sceneBus);
     setTimeout(() => { g.disconnect(); p.disconnect(); }, 12000);
     return g;
   }
 
-  playOneshot(type, when) {
+  playOneshot(type, when, cue = false) {
     const fn = this.oneshots[type];
     if (!fn) return;
+    this.cueBoost = cue; // phrase cues are a little louder than background one-shots
     fn.call(this, when);
-    this.lastEvent = { type, at: Date.now() };
+    this.cueBoost = false;
+    this.lastEvent = { type, at: Date.now(), cue };
+    if (cue) this.cueHistory.push(type);
     this.emit();
+  }
+
+  // Play a cue right now (used for phrase cues and taps). Returns false if muted.
+  playCue(type) {
+    if (!this.ctx || !this.enabled || !this.active || this.ctx.state !== 'running') return false;
+    this.playOneshot(type, this.ctx.currentTime + 0.02, true);
+    return true;
   }
 
   oneshots = {
@@ -543,6 +556,26 @@ export class AmbienceEngine {
       while (t < when + dur * 0.7) { g.gain.linearRampToValueAtTime(rand(0.4, 1), t); t += rand(0.3, 0.9); }
       g.gain.linearRampToValueAtTime(0, when + dur);
       src.connect(lp).connect(g).connect(out); src.stop(when + dur + 0.1);
+    },
+    splash(when) {
+      const ctx = this.ctx, out = this.oneshotOut(0.5, 0.7);
+      const src = ctx.createBufferSource(); src.buffer = this.noise.pink;
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.7;
+      bp.frequency.setValueAtTime(2500, when); bp.frequency.exponentialRampToValueAtTime(500, when + 1.2);
+      const g = ctx.createGain(); g.gain.value = 0; g.gain.setValueAtTime(0, when);
+      g.gain.linearRampToValueAtTime(1.4, when + 0.04); g.gain.exponentialRampToValueAtTime(0.001, when + 1.4);
+      src.connect(bp).connect(g).connect(out); src.start(when, rand(0, 6), 1.5);
+      this.click(out, when, 0.15, 150, 0.8); // the body hitting the water
+    },
+    gust(when) {
+      const ctx = this.ctx, out = this.oneshotOut(0.7, 0.8);
+      const src = ctx.createBufferSource(); src.buffer = this.noise.pink;
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 4;
+      bp.frequency.setValueAtTime(500, when); bp.frequency.linearRampToValueAtTime(1100, when + 1.2);
+      bp.frequency.linearRampToValueAtTime(600, when + 3);
+      const g = ctx.createGain(); g.gain.value = 0; g.gain.setValueAtTime(0, when);
+      g.gain.linearRampToValueAtTime(1, when + 1); g.gain.linearRampToValueAtTime(0, when + 3);
+      src.connect(bp).connect(g).connect(out); src.start(when, rand(0, 4), 3.1);
     },
     footsteps(when) {
       const out = this.oneshotOut(0.9, 0.5);

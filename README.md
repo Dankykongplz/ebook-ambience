@@ -8,7 +8,8 @@ storm, thunder and waves roll in. Turning the page into a new scene crossfades
 the sound over a few seconds.
 
 The book is the first 13 chapters of *Moby-Dick* (public domain, Project
-Gutenberg text), tagged into 20 scenes.
+Gutenberg text), tagged into 20 scenes with 16 sound cues pinned to exact
+phrases ("the door was flung open" bangs a door as you read it).
 
 ## Run it
 
@@ -22,14 +23,37 @@ python3 -m http.server 8000
 
 Press **Sound off** to turn sound on (browsers only allow audio after a click).
 Turn pages with the arrows, the arrow keys, or the space bar. The chapter menu
-jumps around the book. The settings (⚙) menu has:
+jumps around the book.
+
+### How sound follows your reading
+
+A page has no scroll position, so the reader **estimates where your eyes are**:
+a reading cursor starts at the top of each new page (after a 1.5 s glance) and
+moves down at your reading speed. Scene changes and sound cues are pinned to
+phrases in the text and play when the cursor reaches them, so a scene that
+begins halfway down the page starts halfway down the page.
+
+- **Reading speed is learned.** Each normal forward page turn updates your
+  words-per-minute (skims and long breaks are ignored). You can also set it by
+  hand in settings.
+- **Tap a paragraph** to tell the reader "I'm here". The cursor jumps there
+  and the sound catches up (or rewinds) to that point.
+- **Tap an underlined phrase** to play its sound right away.
+- **⏮ ⏭** in the scene card play the previous or next scene's sound until you
+  turn the page. **📌** holds the current scene's sound until you release it.
+- A faint bar in the margin marks the paragraph the reader thinks you are on
+  (turn off with "Mark where I'm reading").
+
+The settings (⚙) menu has:
 
 - **Mood music layer:** a quiet sustained chord that follows the scene's mood.
 - **Pause sound after…:** fades out and suspends audio when you stop reading
   (no page turns, clicks, or keys) for 30 s to 5 min, or never. Switching
   tabs also pauses. The next page turn resumes.
 - **Show scene card:** the strip at the bottom showing the current scene's
-  tags and bed levels. It is handy for checking the tagging.
+  tags, bed levels, and override buttons.
+- **Underline sound cues**, **Mark where I'm reading**, and **Reading speed**
+  (with "Learn my speed from page turns").
 
 Your place, volume, and settings are remembered in the browser.
 
@@ -46,19 +70,29 @@ book/paragraphs.json     the same paragraphs, as input for the tagger
 book/scenes.json         sidecar: scenes keyed by the paragraph where they start
         │
         ▼
-index.html + app/        epub.js renders the book; on every page turn the reader finds
-                         the first paragraph on the page, looks up its scene, and hands
-                         the scene to the sound engine
+index.html + app/        epub.js renders the book. As each chapter loads, scene starts and
+                         cues become marker elements in its HTML (app/reading.js). On each
+                         page, a reading cursor advances at the reader's pace and fires
+                         every marker it passes (app/main.js) into the sound engine.
+```
+
+Other code can follow the reader without touching `main.js`:
+
+```js
+window.addEventListener('reading:paragraph', (e) => e.detail.id);   // "c3-p19", when the cursor moves to a new paragraph
+window.addEventListener('reading:scene', (e) => e.detail.scene);    // scene object now playing (auto or manual)
 ```
 
 ### Scene sidecar (`book/scenes.json`)
 
-Each scene starts at a paragraph and lasts until the next scene starts:
+Each scene starts at a paragraph (optionally at a `phrase` inside it) and
+lasts until the next scene starts:
 
 ```json
 {
   "id": "grampus-crew",
   "start": "c3-p18",
+  "phrase": "Presently a rioting noise",
   "title": "The Grampus's crew storms the bar",
   "setting": "Crowded, rowdy bar room",
   "timeOfDay": "night",
@@ -77,18 +111,25 @@ Each scene starts at a paragraph and lasts until the next scene starts:
   - `layers` sets the level (0 to 1) of each looping bed: `wind`, `rain`,
     `waves`, `fire`, `crowd`, `room`.
   - `oneshots` are random events with an average gap in seconds: `gull`,
-    `bell`, `creak`, `clink`, `door`, `thunder`, `footsteps`.
+    `bell`, `creak`, `clink`, `door`, `thunder`, `footsteps`, `splash`, `gust`.
   - `reverb` runs from 0 (open air) to about 0.7 (the chapel).
   - Indoors is inferred when `room` is above 0. Wind, rain, and waves are then
     muffled, as if heard through walls. Set `indoors` to override this.
 
-Paragraph ids keep the sidecar independent of screen size and font. They are
+Cues are listed separately and play one sound when the reader reaches the phrase:
+
+```json
+"cues": [ { "at": "c3-p19", "phrase": "the door was flung open", "sound": "door" } ]
+```
+
+Paragraph ids plus a verbatim phrase keep the sidecar independent of screen size and font. They are
 also easy for an LLM to cite. The EPUB stays a normal EPUB.
 
 ### Tagging with Claude
 
 `tools/tag_scenes.py` sends one chapter at a time to Claude with the paragraph
-ids inline. It gets back scenes as structured output, using the same schema as
+ids inline. It gets back scenes (with phrase-level starts) and cues for sounds
+the text describes happening, as structured output, using the same schema as
 above with a fixed vocabulary of beds, one-shots, and moods. The result goes to
 `book/scenes.generated.json`. The checked-in `scenes.json` was tagged by hand
 in that same schema. The script validates against it, but it has not yet been
@@ -128,11 +169,11 @@ python3 -m http.server 8000 &
 npm test
 ```
 
-`tests/smoke.mjs` loads the reader and turns sound on. It checks that audio is
-playing, pages from chapter 3 into the bar-room scene, and checks that the
-crowd bed rose and waves faded. It also checks that sound pauses and suspends
-after an idle timeout, resumes on a page turn, and goes silent when switched
-off. `npm run samples` records 15-second previews of a few scenes into
+`tests/smoke.mjs` (21 checks) covers pace learning, sound starting, a scene
+change that waits until the reading cursor reaches its phrase mid-page, cues
+firing in text order, tapping a paragraph to move back, tapping a cue, the
+skip and hold buttons, the `reading:paragraph` event, idle pause and resume,
+and the off switch. The page accepts `?wpm=` and `?idle=` to speed tests up. `npm run samples` records 15-second previews of a few scenes into
 `samples/`.
 
 ## Third-party code and content

@@ -1,56 +1,100 @@
-// Browser smoke test: loads the reader, turns sound on, pages into new scenes,
-// and checks that audio is produced, layers crossfade, and idle pause works.
+// Browser smoke test for the reader.
 // Usage: python3 -m http.server 8000  (in another terminal), then
 //        node tests/smoke.mjs [http://localhost:8000]
 import { chromium } from 'playwright';
+import { Pace } from '../app/reading.js';
 
 const base = process.argv[2] || 'http://localhost:8000';
-const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
-const page = await browser.newPage({ viewport: { width: 1100, height: 800 } });
-const errors = [];
-page.on('pageerror', (e) => errors.push(String(e)));
-// epub.js registers an unload handler inside its iframe; Chromium logs that as a policy violation. Harmless.
-page.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('unload is not allowed')) errors.push(m.text()); });
-
 const ok = (cond, msg) => { console.log(`${cond ? 'PASS' : 'FAIL'}  ${msg}`); if (!cond) process.exitCode = 1; };
-const status = () => page.evaluate(() => window.ambience.status());
-const level = () => page.evaluate(() => window.ambience.level());
-const wait = (ms) => page.waitForTimeout(ms);
 
-await page.goto(`${base}/?idle=4`);
-await page.waitForFunction(() => document.getElementById('sceneTitle').textContent !== 'Loading…', null, { timeout: 15000 });
-ok((await status()).scene?.id === 'manhattan-waterfront', 'opens on the first scene');
+// --- reading pace (pure logic) ---
+const pace = new Pace(230);
+ok(!pace.learn(300, 5), 'pace ignores a skimmed page');
+ok(pace.learn(300, 60) && pace.wpm > 230, `pace learns from a normal page turn (now ${pace.wpm} wpm)`);
 
-await page.click('#sound');
-await wait(3000);
-const l1 = await level();
-ok((await status()).state === 'running' && l1 > 0.005, `sound plays after turning on (rms ${l1.toFixed(4)})`);
-
-// Jump to chapter 3 and page forward until the Grampus crew arrives.
-await page.selectOption('#toc', 'ch03.xhtml');
-await wait(1500);
-ok((await status()).scene?.id === 'spouter-inn-entry', 'chapter 3 starts in the Spouter-Inn scene');
-const seen = new Set();
-for (let i = 0; i < 40 && (await status()).scene?.id !== 'grampus-crew'; i++) {
-  await page.click('#next'); await wait(250); seen.add((await status()).scene?.id);
+const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
+const errors = [];
+async function open(query) {
+  const page = await browser.newPage({ viewport: { width: 1100, height: 800 } });
+  page.on('pageerror', (e) => errors.push(String(e)));
+  // epub.js registers an unload handler inside its iframe; Chromium logs that as a policy violation. Harmless.
+  page.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('unload is not allowed')) errors.push(m.text()); });
+  await page.goto(`${base}/?${query}`);
+  await page.waitForFunction(() => window.reader?.page, null, { timeout: 15000 });
+  return page;
 }
-const s = await status();
-ok(s.scene?.id === 'grampus-crew', `paging forward reaches the rowdy bar scene (saw ${[...seen].join(', ')})`);
-ok(s.levels.crowd === 0.8 && s.levels.waves === 0, 'crowd bed raised and waves faded out');
+const wait = (page, ms) => page.waitForTimeout(ms);
+const scene = (page) => page.evaluate(() => window.ambience.scene?.id);
 
-// Pause when reading stops (idle is 4 s in this test).
-await wait(6500);
-const idle = await status();
-ok(idle.active === false, 'sound pauses after the idle timeout');
-await wait(4500);
-ok((await status()).state === 'suspended', 'audio context is suspended while idle');
-await page.click('#next'); await wait(1500);
-ok((await status()).active === true && (await status()).state === 'running', 'turning the page resumes sound');
+// --- phrase-level triggering ---
+let page = await open('idle=0&wpm=100');
+ok(await scene(page) === 'manhattan-waterfront', 'opens on the first scene');
+await page.evaluate(() => { window.__paras = []; window.addEventListener('reading:paragraph', (e) => window.__paras.push(e.detail.id)); });
+await page.click('#sound'); await wait(page, 2500);
+const rms = await page.evaluate(() => window.ambience.level());
+ok(rms > 0.005, `sound plays after turning on (rms ${rms.toFixed(4)})`);
 
-// Off toggle.
-await page.click('#sound'); await wait(2500);
-ok((await level()) < 0.002, 'turning sound off silences output');
+// Open the page where the Grampus's crew arrives mid-page.
+await page.evaluate(() => window.rendition.display('ch03.xhtml#c3-p17'));
+await page.waitForFunction(() => window.reader.page?.markers.some((m) => m.id === 'grampus-crew'));
+const marker = await page.evaluate(() => window.reader.page.markers.find((m) => m.id === 'grampus-crew').pos);
+ok(marker > 0, `the Grampus scene starts ${marker} words down the page`);
+await wait(page, 2500);
+ok(await scene(page) === 'spouter-inn-entry', 'before the reader gets there, the old scene keeps playing');
+await page.evaluate(() => { window.reader.pace.wpm = 30000; });
+await page.waitForFunction(() => window.ambience.scene?.id === 'grampus-crew', null, { timeout: 5000 }).catch(() => {});
+ok(await scene(page) === 'grampus-crew', 'scene switches when the reading cursor reaches the phrase');
+const paras = await page.evaluate(() => window.__paras);
+ok(paras.includes('c3-p18'), `reading:paragraph events follow the cursor (${paras.slice(-3).join(', ')})`);
 
+// Tap an earlier paragraph: back to the earlier scene.
+await page.evaluate(() => { window.reader.pace.wpm = 100; });
+const frame = page.frameLocator('#viewer iframe');
+await frame.locator('#c3-p17').click({ position: { x: 20, y: 5 } });
+await wait(page, 400);
+ok(await scene(page) === 'spouter-inn-entry', 'tapping an earlier paragraph moves the reading position back');
+
+// Next page: the crew bursts in. Cues fire only when the cursor reaches them.
+await page.click('#next'); await wait(page, 1500);
+ok(await scene(page) === 'grampus-crew', 'next page starts in the Grampus scene');
+const cueCount = await page.evaluate(() => window.reader.page.markers.filter((m) => m.kind === 'cue').length);
+await page.evaluate(() => { window.ambience.cueHistory = []; });
+await wait(page, 1000);
+ok(cueCount >= 2 && (await page.evaluate(() => window.ambience.cueHistory.length)) === 0, `${cueCount} cues on the page wait for the reader`);
+await page.evaluate(() => { window.reader.pace.wpm = 30000; });
+await wait(page, 1500);
+const fired = await page.evaluate(() => window.ambience.cueHistory);
+ok(fired.join() === 'footsteps,door', `the cues fire in text order when reached (${fired.join(', ')})`);
+
+// Tap an underlined cue to hear it again.
+await page.evaluate(() => { window.reader.pace.wpm = 100; window.ambience.cueHistory = []; });
+await frame.locator('.cue').first().click();
+await wait(page, 300);
+const tapped = await page.evaluate(() => window.ambience.cueHistory);
+ok(tapped.join() === 'footsteps', `tapping an underlined cue plays it (${tapped.join(', ')})`);
+
+// Manual override.
+await page.click('#sceneNext');
+ok(await scene(page) === 'waiting-for-harpooneer', 'next-scene button skips ahead');
+await page.click('#sceneHold');
+await page.click('#next'); await wait(page, 1500);
+ok(await scene(page) === 'waiting-for-harpooneer', 'held scene survives a page turn');
+await page.click('#sceneHold'); await wait(page, 300);
+ok(await page.evaluate(() => window.reader.pinned) === null, 'releasing hold hands control back to the reading position');
 await page.screenshot({ path: process.env.SCREENSHOT || 'tests/screenshot.png' });
+await page.close();
+
+// --- idle pause and on/off ---
+page = await open('idle=4&wpm=230');
+await page.click('#sound'); await wait(page, 1000);
+await wait(page, 5500);
+ok((await page.evaluate(() => window.ambience.active)) === false, 'sound pauses after the idle timeout');
+await wait(page, 4500);
+ok((await page.evaluate(() => window.ambience.ctx.state)) === 'suspended', 'audio is suspended while idle');
+await page.click('#next'); await wait(page, 1500);
+ok(await page.evaluate(() => window.ambience.active && window.ambience.ctx.state === 'running'), 'turning the page resumes sound');
+await page.click('#sound'); await wait(page, 4000);
+ok((await page.evaluate(() => window.ambience.level())) < 0.002, 'turning sound off silences output');
+
 ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
 await browser.close();

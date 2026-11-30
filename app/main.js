@@ -1,5 +1,6 @@
 import { AmbienceEngine } from './sound-engine.js';
-import { parsePos, sceneAt } from './scenes.js';
+import { parsePos } from './scenes.js';
+import { decorate, analyzePage, Pace } from './reading.js';
 
 const $ = (id) => document.getElementById(id);
 const BED_NAMES = ['wind', 'rain', 'waves', 'fire', 'crowd', 'room'];
@@ -8,12 +9,15 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(STORE + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem(STORE + k, JSON.stringify(v)); } catch { /* private mode */ } },
 };
+const params = new URLSearchParams(location.search);
 
 const engine = new AmbienceEngine();
 window.ambience = engine; // handy in the console, and used by the browser test
 
 const scenesDoc = await fetch('book/scenes.json').then((r) => r.json());
 const scenes = scenesDoc.scenes;
+const cues = scenesDoc.cues || [];
+const sceneById = Object.fromEntries(scenes.map((s) => [s.id, s]));
 
 const book = ePub('book/moby-dick.epub');
 const rendition = book.renderTo('viewer', { width: '100%', height: '100%', spread: 'none', flow: 'paginated' });
@@ -21,44 +25,130 @@ rendition.themes.default({ body: { 'font-size': '18px !important' } });
 if (matchMedia('(prefers-color-scheme: dark)').matches) {
   rendition.themes.default({ body: { color: '#e9e3d8', background: '#24221f' } });
 }
+rendition.hooks.content.register((contents) => {
+  decorate(contents.document, scenesDoc);
+  applyDocClasses(contents.document);
+});
 
-// ---------- position -> scene ----------
-// Map the first visible character of the page to its paragraph id (c3-p12).
-function paragraphAt(cfi) {
-  try {
-    const range = rendition.getRange(cfi);
-    if (!range) return null;
-    let el = range.startContainer;
-    if (el.nodeType !== 1) el = el.parentElement;
-    let p = el.closest('p[id]') || el.ownerDocument.querySelector('p[id]');
-    if (p && el.closest('p[id]')) {
-      // If the page opens mid-paragraph (the tail of the previous page), the
-      // reader is really on the next paragraph, so use that one.
-      const head = el.ownerDocument.createRange();
-      head.setStart(p, 0); head.setEnd(range.startContainer, range.startOffset);
-      const next = p.nextElementSibling;
-      if (head.toString().trim().length > 0 && next && next.matches('p[id]')) p = next;
-    }
-    return p ? p.id : null;
-  } catch { return null; }
+// ---------- reading cursor ----------
+const pace = new Pace(+(params.get('wpm') || store.get('wpm', 230)));
+pace.fixed = params.has('wpm') || store.get('wpmFixed', false);
+const START_DELAY = 1.5; // seconds to take in a new page before reading starts
+
+const reader = {
+  page: null,        // analyzePage() result for the visible page
+  shownAt: 0,        // when the cursor started on this page (ms)
+  anchor: 0,         // cursor position (words) at shownAt
+  delay: START_DELAY,
+  fired: new Set(),  // markers already triggered on this page
+  scene: null,       // scene the cursor is in
+  pinned: null,      // null | 'page' (manual skip until next page turn) | 'hold'
+  para: null,
+};
+window.reader = reader; // used by the browser test
+reader.pace = pace;
+window.rendition = rendition;
+
+function cursorWords(now = performance.now()) {
+  const secs = Math.max(0, (now - reader.shownAt) / 1000 - reader.delay);
+  return Math.min(reader.page?.words ?? 0, reader.anchor + (secs / 60) * pace.wpm);
 }
 
-let current = { para: null, scene: null };
-rendition.on('relocated', (loc) => {
-  const para = paragraphAt(loc.start.cfi) || chapterStartFromHref(loc.start.href);
-  const scene = sceneAt(scenes, para);
-  current = { para, scene };
+function sceneBeforeChapter(ch) {
+  let found = scenes[0];
+  for (const s of scenes) if (parsePos(s.start)[0] < ch) found = s;
+  return found;
+}
+
+// Other modules can follow along without touching this file:
+//   window.addEventListener('reading:paragraph', (e) => e.detail.id)   // "c3-p19"
+//   window.addEventListener('reading:scene', (e) => e.detail.scene)    // scene object now playing
+const announce = (name, detail) => window.dispatchEvent(new CustomEvent(name, { detail }));
+
+function setScene(scene, source) {
+  reader.scene = scene;
+  if (reader.pinned && source !== 'manual') return;
+  const changed = engine.scene?.id !== scene?.id;
   engine.setScene(scene);
+  if (changed) announce('reading:scene', { scene, source });
+  render();
+}
+
+// Fire every scene marker and cue the cursor has passed. With `silent`, cues
+// are only marked as done (used when jumping forward with a tap).
+function advance(silent = false) {
+  const page = reader.page;
+  if (!page) return;
+  const at = cursorWords();
+  for (const m of page.markers) {
+    if (m.pos > at || reader.fired.has(m.el)) continue;
+    reader.fired.add(m.el);
+    if (m.kind === 'scene') setScene(sceneById[m.id], 'auto');
+    else if (!silent) engine.playCue(cues[m.index].sound);
+  }
+  // paragraph under the cursor, for display
+  let para = page.paragraphs[0];
+  for (const p of page.paragraphs) if (p.pos <= at) para = p;
+  if (para && para !== reader.para) {
+    reader.para?.el.classList.remove('reading');
+    para.el.classList.add('reading');
+    reader.para = para;
+    announce('reading:paragraph', { id: para.id, sceneId: (engine.scene || reader.scene)?.id });
+    render();
+  }
+}
+setInterval(advance, 200);
+
+rendition.on('relocated', (loc) => {
+  const prev = reader.page;
+  const secsOnPage = (performance.now() - reader.shownAt) / 1000;
+  const page = analyzePage(rendition, loc);
+  if (!page) return;
+  // Learn reading pace from a normal forward page turn.
+  if (prev && reader.forward && pace.learn(prev.words, secsOnPage)) store.set('wpm', pace.wpm);
+  reader.forward = false;
+
+  reader.page = page;
+  reader.shownAt = performance.now();
+  reader.anchor = 0;
+  reader.delay = START_DELAY;
+  reader.fired = new Set();
+  if (reader.pinned === 'page') reader.pinned = null;
+  reader.para?.el.classList.remove('reading');
+  reader.para = null;
+  setScene(sceneById[page.sceneAtStart] || sceneBeforeChapter(page.chapter), 'auto');
+  advance();
+
   store.set('cfi', loc.start.cfi);
   $('toc').value = loc.start.href;
   noteActivity();
-  render();
 });
 
-function chapterStartFromHref(href) {
-  const m = /ch(\d+)\.xhtml/.exec(href || '');
-  return m ? `c${+m[1]}-p0` : 'c1-p0';
-}
+// Tap a paragraph to say "I'm here"; tap an underlined cue to hear it.
+rendition.on('click', (e) => {
+  noteActivity();
+  const page = reader.page;
+  if (!page || !e.target.closest) return;
+  const cueEl = e.target.closest('.cue');
+  const p = e.target.closest('p[id]');
+  if (!cueEl && !p) return;
+  const target = cueEl || p;
+  const pos = page.posOf(target);
+  reader.anchor = pos;
+  reader.shownAt = performance.now();
+  reader.delay = 0;
+  // Re-arm everything after the tap point; settle everything before it.
+  for (const m of page.markers) if (m.pos > pos) reader.fired.delete(m.el);
+  let scene = sceneById[page.sceneAtStart] || sceneBeforeChapter(page.chapter);
+  for (const m of page.markers) if (m.kind === 'scene' && m.pos <= pos) scene = sceneById[m.id];
+  if (reader.pinned === 'page') reader.pinned = null;
+  setScene(scene, 'auto');
+  if (cueEl) {
+    reader.fired.add(cueEl);
+    engine.playCue(cues[+cueEl.dataset.cue].sound);
+  }
+  advance(true);
+});
 
 // ---------- navigation ----------
 book.loaded.navigation.then((nav) => {
@@ -68,19 +158,35 @@ book.loaded.navigation.then((nav) => {
     $('toc').appendChild(o);
   }
 });
+const next = () => { reader.forward = true; rendition.next(); };
 $('toc').addEventListener('change', (e) => rendition.display(e.target.value));
 $('prev').addEventListener('click', () => rendition.prev());
-$('next').addEventListener('click', () => rendition.next());
+$('next').addEventListener('click', next);
 const onKey = (e) => {
   if (e.key === 'ArrowLeft') rendition.prev();
-  if (e.key === 'ArrowRight' || e.key === ' ') rendition.next();
+  if (e.key === 'ArrowRight' || e.key === ' ') next();
   noteActivity();
 };
 document.addEventListener('keyup', onKey);
 rendition.on('keyup', onKey);
 
+// ---------- manual scene override ----------
+function skipScene(delta) {
+  const cur = engine.scene || reader.scene;
+  const i = Math.max(0, Math.min(scenes.length - 1, scenes.indexOf(cur) + delta));
+  if (reader.pinned !== 'hold') reader.pinned = 'page';
+  setScene(scenes[i], 'manual');
+}
+$('scenePrev').addEventListener('click', () => skipScene(-1));
+$('sceneNext').addEventListener('click', () => skipScene(1));
+$('sceneHold').addEventListener('click', () => {
+  if (reader.pinned === 'hold') { reader.pinned = null; setScene(reader.scene, 'auto'); }
+  else reader.pinned = 'hold';
+  render();
+});
+
 // ---------- pause when reading stops ----------
-const urlIdle = new URLSearchParams(location.search).get('idle'); // e.g. ?idle=3 for testing
+const urlIdle = params.get('idle'); // e.g. ?idle=3 for testing
 let idleSeconds = urlIdle !== null ? +urlIdle : +store.get('idle', 180);
 if ([...$('idle').options].some((o) => o.value === String(idleSeconds))) $('idle').value = String(idleSeconds);
 let idleTimer = null;
@@ -91,7 +197,6 @@ function noteActivity() {
   render();
 }
 for (const ev of ['pointerdown', 'wheel', 'touchstart']) document.addEventListener(ev, noteActivity, { passive: true });
-rendition.on('click', noteActivity);
 rendition.on('touchstart', noteActivity);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) engine.setActive(false); else noteActivity();
@@ -116,6 +221,24 @@ $('debug').checked = store.get('debug', true);
 $('card').hidden = !$('debug').checked;
 $('debug').addEventListener('change', (e) => { $('card').hidden = !e.target.checked; store.set('debug', e.target.checked); });
 
+$('showCues').checked = store.get('showCues', true);
+$('showPos').checked = store.get('showPos', true);
+function applyDocClasses(doc) {
+  doc.body.classList.toggle('show-cues', $('showCues').checked);
+  doc.body.classList.toggle('show-pos', $('showPos').checked);
+}
+const applyAll = () => rendition.getContents().forEach((c) => applyDocClasses(c.document));
+$('showCues').addEventListener('change', (e) => { store.set('showCues', e.target.checked); applyAll(); });
+$('showPos').addEventListener('change', (e) => { store.set('showPos', e.target.checked); applyAll(); });
+
+$('wpm').value = pace.wpm;
+$('wpmAuto').checked = !pace.fixed;
+$('wpm').addEventListener('change', (e) => {
+  pace.wpm = Math.min(600, Math.max(100, +e.target.value || 230));
+  store.set('wpm', pace.wpm);
+});
+$('wpmAuto').addEventListener('change', (e) => { pace.fixed = !e.target.checked; store.set('wpmFixed', pace.fixed); });
+
 $('settingsBtn').addEventListener('click', () => {
   const open = $('settings').hidden;
   $('settings').hidden = !open;
@@ -127,14 +250,16 @@ $('layers').innerHTML = BED_NAMES.map((n) =>
   `<div class="layer" title="${n}"><div class="meter"><div class="fill" data-bed="${n}"></div></div>${n}</div>`).join('');
 
 function render() {
-  const s = current.scene;
-  const st = engine.status();
+  const s = engine.scene || reader.scene;
   $('sound').textContent = engine.enabled ? '🔊 Sound on' : '🔇 Sound off';
   $('sound').classList.toggle('on', engine.enabled);
   $('sound').classList.toggle('off', !engine.enabled);
   $('sound').setAttribute('aria-pressed', String(engine.enabled));
+  $('sceneHold').classList.toggle('on', reader.pinned === 'hold');
+  $('sceneHold').setAttribute('aria-pressed', String(reader.pinned === 'hold'));
+  if (document.activeElement !== $('wpm')) $('wpm').value = pace.wpm;
   if (s) {
-    $('sceneTitle').textContent = s.title;
+    $('sceneTitle').textContent = s.title + (reader.pinned ? (reader.pinned === 'hold' ? ' · held' : ' · picked by you') : '');
     $('sceneTags').innerHTML = [s.setting, s.timeOfDay, s.mood, `intensity ${Math.round(s.intensity * 100)}%`]
       .map((t) => `<span class="tag">${t}</span>`).join('');
     const layers = s.ambience?.layers || {};
@@ -143,7 +268,7 @@ function render() {
   let status;
   if (!engine.enabled) status = 'Turn sound on to hear the scene';
   else if (!engine.active) status = 'Paused while you are away';
-  else status = `Playing · at ${current.para || '…'}`;
+  else status = `Playing · reading ${reader.para?.id || '…'} · ${pace.wpm} wpm`;
   $('status').textContent = status;
 }
 engine.onChange(render);

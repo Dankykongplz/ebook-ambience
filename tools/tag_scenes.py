@@ -27,7 +27,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 MODEL = "claude-opus-5-5"
 
 Bed = Literal["wind", "rain", "waves", "fire", "crowd", "room"]
-OneshotType = Literal["gull", "bell", "creak", "clink", "door", "thunder", "footsteps"]
+OneshotType = Literal["gull", "bell", "creak", "clink", "door", "thunder", "footsteps", "splash", "gust"]
 Mood = Literal["calm", "wistful", "lonely", "warm", "lively", "uneasy", "tense", "solemn", "dread", "exhilarated"]
 
 
@@ -55,6 +55,7 @@ class Ambience(BaseModel):
 class Scene(BaseModel):
     id: str = Field(description="short kebab-case slug")
     start: str = Field(description="paragraph id where the scene begins, e.g. c3-p18")
+    phrase: Optional[str] = Field(None, description="exact words in that paragraph where the scene begins, if not at its start")
     title: str
     setting: str
     timeOfDay: str
@@ -63,8 +64,15 @@ class Scene(BaseModel):
     ambience: Ambience
 
 
+class Cue(BaseModel):
+    at: str = Field(description="paragraph id")
+    phrase: str = Field(description="exact words (3-8) in that paragraph; the sound plays as the reader reaches them")
+    sound: OneshotType
+
+
 class ChapterScenes(BaseModel):
     scenes: list[Scene]
+    cues: list[Cue]
 
 
 SYSTEM = """You design ambient soundscapes for an ebook reader.
@@ -77,7 +85,11 @@ Choose sounds for what the narrator would physically hear, not for metaphors,
 except when a passage vividly narrates a scene (for example, a sermon describing
 a storm at sea) and the reader would enjoy hearing it.
 Bed levels are 0 to 1; keep the total of all beds under about 1.6.
-Use `room` for any indoor scene; outdoor beds are muffled automatically indoors."""
+Use `room` for any indoor scene; outdoor beds are muffled automatically indoors.
+If a scene changes mid-paragraph, give the exact words where it changes as `phrase`.
+Add cues for sounds the text explicitly describes happening (a door flung open,
+thunder, a splash), copying 3 to 8 words verbatim from the paragraph. Skip sounds
+that are only mentioned, remembered, or metaphorical."""
 
 
 def chapter_ranges(spec):
@@ -101,7 +113,7 @@ def tag_chapter(client, chapter, paras, previous):
     )
     if response.stop_reason == "refusal":
         raise RuntimeError(f"chapter {chapter}: request was declined")
-    return response.parsed_output.scenes
+    return response.parsed_output
 
 
 def main():
@@ -110,16 +122,22 @@ def main():
     args = ap.parse_args()
     paragraphs = json.loads((ROOT / "book" / "paragraphs.json").read_text())
     client = anthropic.Anthropic()
-    scenes, previous = [], None
+    scenes, cues, previous = [], [], None
     for ch in chapter_ranges(args.chapters):
         paras = [p for p in paragraphs if p["chapter"] == ch]
         if not paras:
             continue
-        found = tag_chapter(client, ch, paras, previous)
-        ids = {p["id"] for p in paras}
-        found = [s for s in found if s.start in ids]  # drop any invented positions
-        print(f"chapter {ch}: {len(found)} scene(s): " + ", ".join(s.title for s in found))
+        result = tag_chapter(client, ch, paras, previous)
+        text = {p["id"]: p["text"] for p in paras}
+        # drop invented positions and phrases that aren't verbatim in the text
+        found = [s for s in result.scenes if s.start in text]
+        for s in found:
+            if s.phrase and s.phrase not in text[s.start]:
+                s.phrase = None
+        chapter_cues = [c for c in result.cues if c.at in text and c.phrase in text[c.at]]
+        print(f"chapter {ch}: {len(found)} scene(s), {len(chapter_cues)} cue(s): " + ", ".join(s.title for s in found))
         scenes += found
+        cues += chapter_cues
         previous = found[-1] if found else previous
     out = ROOT / "book" / "scenes.generated.json"
     out.write_text(json.dumps({
@@ -127,6 +145,7 @@ def main():
         "version": 1,
         "generatedBy": f"tools/tag_scenes.py with {MODEL}",
         "scenes": [s.model_dump(exclude_none=True) for s in scenes],
+        "cues": [c.model_dump() for c in cues],
     }, indent=2))
     print(f"wrote {out}")
 
