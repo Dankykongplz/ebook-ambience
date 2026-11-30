@@ -64,8 +64,7 @@ ok((await title()).startsWith('Alice'), 'refusing it leaves the current book ope
 
 // --- the same book without tags, then adding the tag file on its own ---
 await pick('alice-test.epub');
-ok(await scene() === 'untagged', 'an untagged book plays quiet room tone');
-ok(/no sound tags/i.test(await page.locator('#notice').textContent()), 'and says how to tag it');
+ok(await page.evaluate(() => window.currentBook.autoTagged), 'a book without a tag file is tagged automatically (see tests/auto-tag.mjs)');
 await pick('alice-test.ambience.json');
 ok(await page.evaluate(() => window.currentBook.tagged), 'picking just the tag file adds it to the open book');
 

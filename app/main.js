@@ -2,6 +2,7 @@ import { AmbienceEngine, BEDS } from './sound-engine.js';
 import { parsePos } from './scenes.js';
 import { decorate, analyzePage, Pace } from './reading.js';
 import './score.js';
+import './auto-tag-ui.js';
 import { currentBook, assignParagraphIds, openFiles, closeUserBook } from './library.js';
 
 const $ = (id) => document.getElementById(id);
