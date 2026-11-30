@@ -18,7 +18,8 @@ Where each file came from, and its license, is in [CREDITS.md](CREDITS.md).
 ```
 
 - **beds** are the continuous layers a scene mixes: `wind`, `rain`, `waves`,
-  `fire`, `crowd`, `room`, `city`, `car`, `train`, `cafe`, `birds`, `stream`, `night`. Each pass of a file overlaps the next by 3 seconds
+  `fire`, `crowd`, `room`, `city`, `car`, `train`, `cafe`, `birds`, `stream`, `night`,
+  `campfire`, `jungle`, `waterfall`, `insects`, `underwater`, `machinery`. Each pass of a file overlaps the next by 3 seconds
   with a crossfade, so recordings don't need to be seamless loops. With
   several files the bed alternates between them. 20 to 60 seconds each is plenty.
 - **oneshots** are the short events scenes and phrase cues fire: `gull`, `bell`,
@@ -26,7 +27,8 @@ Where each file came from, and its license, is in [CREDITS.md](CREDITS.md).
   `typing`, `glass`, `carhorn`, `siren`, `engine`, `airplane`, `helicopter`,
   `churchbells`, `dog`, `cat`, `rooster`, `crow`, `sheep`, `hen`, `swords`, `sworddraw`,
   `armor`, `anvil`, `chop`, `coins`, `pages`, `hooves`, `horse`, `owl`, `sheets`,
-  `breathing`, `snoring`, `heartbeat`. Each time
+  `breathing`, `snoring`, `heartbeat`, `drips`, `frog`, `beeps`, `laser`, `metaldoor`,
+    `monitor`. Each time
   one plays, a different file from the list is picked (never the same one twice
   in a row) with a slight random pitch change.
 - **gain** scales that sound's volume (1 = as recorded). The current values

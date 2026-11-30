@@ -142,3 +142,34 @@ anvil, chop and sheet files are short sequences layered from several Kenney one-
 | `breathing-205526.mp3` | breathing | [Breathing.mp3](https://freesound.org/people/movethemoon/sounds/205526/) | movethemoon | CC0 1.0 | ESC-50 | a 5 s clip |
 | `snoring-151557.mp3` | snoring | [Snoring](https://freesound.org/people/Erik%20Pritzens/sounds/151557/) | Erik Pritzens | CC0 1.0 | ESC-50 | a 5 s clip |
 | `heartbeat-216219.mp3` | heartbeat | [Heartbeat_02.wav](https://freesound.org/people/RSilveira_88/sounds/216219/) | RSilveira_88 | **CC BY 4.0** (<https://creativecommons.org/licenses/by/4.0/>) | Noice | excerpt, 14.7 s |
+
+## Sci-fi, campfire, nature and building sounds (fourth batch)
+
+Same sources as above (Kenney's CC0 *Digital Audio* pack added). Licenses re-checked on each Freesound page; a
+fireplace, a bee swarm, a frog and a parking-garage drip were left out because their pages couldn't be read or the
+clip was too quiet. The hospital `monitor` beep is synthesized in code. Buildings such as hospitals, libraries,
+churches, prisons and attics are mixed from these and the earlier sounds (see `mixes` in `catalog.json`).
+
+| File | Used for | Original | Author | License | Taken from | Made from |
+|---|---|---|---|---|---|---|
+| `machinery-337447.mp3` | machinery | [Compressor_Motor.WAV](https://freesound.org/people/ivolipa/sounds/337447/) | ivolipa | CC0 1.0 | Luanti sounds mod | its 5 s loop repeated 5 times |
+| `insects-554120.mp3` | insects | [cicada](https://freesound.org/people/beau_rl/sounds/554120/) | beau_rl | CC0 1.0 | Luanti sounds mod | its loop repeated 7 times |
+| `insects-321591.mp3` | insects | [Japanese Cicada](https://freesound.org/people/macdaddyno1/sounds/321591/) | macdaddyno1 | CC0 1.0 | Luanti sounds mod | its loop repeated 6 times |
+| `campfire-181563.mp3` | campfire | [Fire Crackling 01.wav](https://freesound.org/people/kingsrow/sounds/181563/) + [Fire_Loop.wav](https://freesound.org/people/ReadeOnly/sounds/186924/) | kingsrow, ReadeOnly | CC0 1.0 | ESC-50 | two 5 s clips joined with a crossfade |
+| `jungle-457447a.mp3` | jungle | [Rain Sound and Rainforest.mp3](https://freesound.org/people/INNORECORDS/sounds/457447/) | INNORECORDS | CC0 1.0 | Ambie | 20–60 s |
+| `jungle-457447b.mp3` | jungle | [Rain Sound and Rainforest.mp3](https://freesound.org/people/INNORECORDS/sounds/457447/) | INNORECORDS | CC0 1.0 | Ambie | 140–180 s |
+| `waterfall-376202.mp3` | waterfall | [River in Icelandic nature (ambience, 5 minutes)](https://freesound.org/people/askeseverin/sounds/376202/) | askeseverin | CC0 1.0 | Ambie | its 15 s excerpt |
+| `underwater-393819.mp3` | underwater | [Underwater Ambience](https://freesound.org/people/Kinoton/sounds/393819/) | Kinoton | CC0 1.0 | Ambie | its 23.5 s excerpt |
+| `drips-166326.mp3` | drips | [Water_dripping_echoing.wav](https://freesound.org/people/Adam_N/sounds/166326/) | Adam_N (account since deleted) | CC0 1.0 | ESC-50 | a 5 s clip |
+| `drips-139748.mp3` | drips | [water dripping 1](https://freesound.org/people/hybu/sounds/139748/) | hybu | CC0 1.0 | ESC-50 | a 5 s clip |
+| `frog-187201.mp3` | frog | [file0306_pond_frog_bird_3.wav](https://freesound.org/people/maphill/sounds/187201/) | maphill | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+| `beeps-kenney-tone1.mp3` | beeps | [Digital Audio](https://kenney.nl/assets/digital-audio) tone1 | Kenney | CC0 1.0 | Kenney packs | whole file |
+| `beeps-kenney-twoTone1.mp3` | beeps | [Digital Audio](https://kenney.nl/assets/digital-audio) twoTone1 | Kenney | CC0 1.0 | Kenney packs | whole file |
+| `beeps-kenney-threeTone1.mp3` | beeps | [Digital Audio](https://kenney.nl/assets/digital-audio) threeTone1 | Kenney | CC0 1.0 | Kenney packs | whole file |
+| `beeps-kenney-pepSound1.mp3` | beeps | [Digital Audio](https://kenney.nl/assets/digital-audio) pepSound1 | Kenney | CC0 1.0 | Kenney packs | whole file |
+| `laser-kenney-laser1.mp3` | laser | [Digital Audio](https://kenney.nl/assets/digital-audio) laser1 | Kenney | CC0 1.0 | Kenney packs | whole file |
+| `laser-kenney-laser4.mp3` | laser | [Digital Audio](https://kenney.nl/assets/digital-audio) laser4 | Kenney | CC0 1.0 | Kenney packs | whole file |
+| `laser-kenney-zap1.mp3` | laser | [Digital Audio](https://kenney.nl/assets/digital-audio) zap1 | Kenney | CC0 1.0 | Kenney packs | whole file |
+| `laser-kenney-phaserUp1.mp3` | laser | [Digital Audio](https://kenney.nl/assets/digital-audio) phaserUp1 | Kenney | CC0 1.0 | Kenney packs | whole file |
+| `metaldoor-kenneya.mp3` | metaldoor | [RPG Audio](https://kenney.nl/assets/rpg-audio) metalLatch + [Impact Sounds](https://kenney.nl/assets/impact-sounds) impactMetal/impactPlate | Kenney | CC0 1.0 | Kenney packs | a latch and heavy metal impacts layered into a clang |
+| `metaldoor-kenneyb.mp3` | metaldoor | [RPG Audio](https://kenney.nl/assets/rpg-audio) metalLatch + [Impact Sounds](https://kenney.nl/assets/impact-sounds) impactMetal/impactPlate | Kenney | CC0 1.0 | Kenney packs | a latch and heavy metal impacts layered into a clang |

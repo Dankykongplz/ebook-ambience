@@ -43,14 +43,17 @@ const MOOD_CHORDS = {
 // Every bed and one-shot a scene can use. sounds/catalog.json describes each
 // one for the book tagger; keep the two lists in step.
 export const BEDS = ['wind', 'rain', 'waves', 'fire', 'crowd', 'room',
-  'city', 'car', 'train', 'cafe', 'birds', 'stream', 'night'];
+  'city', 'car', 'train', 'cafe', 'birds', 'stream', 'night',
+  'campfire', 'jungle', 'waterfall', 'insects', 'underwater', 'machinery'];
 // Outdoor beds are muffled when a scene is indoors.
-const OUTDOOR_BEDS = new Set(['wind', 'rain', 'waves', 'city', 'birds', 'stream', 'night']);
+const OUTDOOR_BEDS = new Set(['wind', 'rain', 'waves', 'city', 'birds', 'stream', 'night',
+  'campfire', 'jungle', 'waterfall', 'insects']);
 export const ONESHOTS = ['gull', 'bell', 'creak', 'clink', 'door', 'thunder', 'footsteps', 'gust',
   'knock', 'clock', 'typing', 'glass', 'carhorn', 'siren', 'engine', 'airplane', 'helicopter',
   'churchbells', 'dog', 'cat', 'rooster', 'crow', 'sheep', 'hen',
   'swords', 'sworddraw', 'armor', 'anvil', 'chop', 'coins', 'pages', 'hooves', 'horse', 'owl',
-  'sheets', 'breathing', 'snoring', 'heartbeat'];
+  'sheets', 'breathing', 'snoring', 'heartbeat',
+  'drips', 'frog', 'beeps', 'laser', 'metaldoor', 'monitor'];
 
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -148,7 +151,11 @@ export class AmbienceEngine {
       wind: this.makeWind, rain: this.makeRain, waves: this.makeWaves, fire: this.makeFire,
       crowd: this.makeCrowd, room: this.makeRoom, city: this.makeCity, car: this.makeCar,
       train: this.makeTrain, cafe: this.makeCafe, birds: this.makeBirds, stream: this.makeStream,
-      night: this.makeNight,
+      night: this.makeNight, campfire: this.makeFire, jungle: this.makeBirds,
+      waterfall: () => this.makeNoiseBed('white', 'lowpass', 1800, 0.5, 0.5),
+      insects: () => this.makeNoiseBed('white', 'bandpass', 5500, 4, 0.25),
+      underwater: () => this.makeNoiseBed('brown', 'lowpass', 300, 0.7, 0.9),
+      machinery: () => this.makeHum(),
     };
     this.beds = {};
     for (const name of BEDS) {
@@ -563,6 +570,31 @@ export class AmbienceEngine {
   // ---- synthesized stand-ins for the newer beds. Recordings normally replace
   // these; they only need to suggest the place if a file fails to load.
 
+  // A steady filtered noise, for beds that only need a rough stand-in.
+  makeNoiseBed(kind, type, freq, q, gain) {
+    const ctx = this.ctx;
+    return this.bed((out) => {
+      const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+      const g = ctx.createGain(); g.gain.value = gain;
+      this.noiseSource(kind).connect(f).connect(g).connect(out);
+    });
+  }
+
+  // Electrical and machine hum: mains harmonics over a low rumble.
+  makeHum() {
+    const ctx = this.ctx;
+    return this.bed((out) => {
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 180;
+      const g = ctx.createGain(); g.gain.value = 0.5;
+      this.noiseSource('brown').connect(lp).connect(g).connect(out);
+      for (const [f, a] of [[60, 0.05], [120, 0.04], [180, 0.015]]) {
+        const o = ctx.createOscillator(); o.frequency.value = f;
+        const og = ctx.createGain(); og.gain.value = a;
+        o.connect(og).connect(out); o.start();
+      }
+    });
+  }
+
   // Distant traffic: low rumble with cars swelling past now and then.
   makeCity() {
     const ctx = this.ctx;
@@ -938,6 +970,18 @@ export class AmbienceEngine {
       const g = ctx.createGain(); g.gain.setValueAtTime(0, when);
       g.gain.linearRampToValueAtTime(1, when + 1.5); g.gain.linearRampToValueAtTime(0, when + 4.8);
       o.connect(g).connect(out); o.start(when); o.stop(when + 5);
+    },
+    // A patient monitor: four short sine beeps, one a second.
+    monitor(when) {
+      const ctx = this.ctx, out = this.oneshotOut(0.2, 0.05);
+      for (let i = 0; i < 4; i++) {
+        const t = when + i * 0.95;
+        const o = ctx.createOscillator(); o.frequency.value = 960;
+        const g = ctx.createGain(); g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(0.6, t + 0.005); g.gain.setValueAtTime(0.6, t + 0.12);
+        g.gain.linearRampToValueAtTime(0, t + 0.14);
+        o.connect(g).connect(out); o.start(t); o.stop(t + 0.16);
+      }
     },
     churchbells(when) {
       const ctx = this.ctx, out = this.oneshotOut(0.5, 0.08);

@@ -153,17 +153,19 @@ lasts until the next scene starts:
 - `ambience` is the sound recipe built from those tags:
   - `layers` sets the level (0 to 1) of each looping bed: `wind`, `rain`,
     `waves`, `fire`, `crowd`, `room`, `city`, `car`, `train`, `cafe`,
-    `birds`, `stream`, `night`.
+    `birds`, `stream`, `night`, `campfire`, `jungle`, `waterfall`, `insects`,
+    `underwater`, `machinery`.
   - `oneshots` are random events with an average gap in seconds: `gull`,
     `bell`, `creak`, `clink`, `door`, `thunder`, `footsteps`, `gust`, `knock`,
     `clock`, `typing`, `glass`, `carhorn`, `siren`, `engine`, `airplane`,
     `helicopter`, `churchbells`, `dog`, `cat`, `rooster`, `crow`, `sheep`, `hen`, `swords`,
     `sworddraw`, `armor`, `anvil`, `chop`, `coins`, `pages`, `hooves`, `horse`, `owl`,
-    `sheets`, `breathing`, `snoring`, `heartbeat`.
+    `sheets`, `breathing`, `snoring`, `heartbeat`, `drips`, `frog`, `beeps`, `laser`, `metaldoor`,
+    `monitor`.
     `sounds/catalog.json` says what each one is for (the tagger reads it).
   - `reverb` runs from 0 (open air) to about 0.7 (the chapel).
   - Indoors is inferred when `room` is above 0. Outdoor beds (wind, rain,
-    waves, city, birds, stream, night) are then muffled, as if heard through walls. Set `indoors` to override this.
+    waves, city, birds, stream, night, campfire, jungle, waterfall, insects) are then muffled, as if heard through walls. Set `indoors` to override this.
 
 Cues are listed separately and play one sound when the reader reaches the phrase:
 
