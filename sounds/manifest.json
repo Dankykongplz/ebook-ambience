@@ -5,32 +5,32 @@
       "files": [
         "wind-210220.mp3"
       ],
-      "gain": 0.375
+      "gain": 0.281
     },
     "crowd": {
       "files": [
         "crowd-651364.mp3",
         "crowd-326313.mp3"
       ],
-      "gain": 0.35
+      "gain": 0.262
     },
     "waves": {
       "files": [
         "waves-342876.mp3"
       ],
-      "gain": 0.55
+      "gain": 0.413
     },
     "rain": {
       "files": [
         "rain-856405.mp3"
       ],
-      "gain": 0.65
+      "gain": 0.488
     },
     "fire": {
       "files": [
         "fire-81801.mp3"
       ],
-      "gain": 0.5
+      "gain": 0.375
     }
   },
   "oneshots": {
@@ -41,13 +41,13 @@
         "gull-510917c.mp3",
         "gull-263786.mp3"
       ],
-      "gain": 0.075
+      "gain": 0.056
     },
     "bell": {
       "files": [
         "bell-665100.mp3"
       ],
-      "gain": 0.2
+      "gain": 0.15
     },
     "creak": {
       "files": [
@@ -58,7 +58,7 @@
         "creak-397620e.mp3",
         "creak-456814.mp3"
       ],
-      "gain": 0.09
+      "gain": 0.068
     },
     "footsteps": {
       "files": [
@@ -66,20 +66,20 @@
         "footsteps-613849a.mp3",
         "footsteps-613849b.mp3"
       ],
-      "gain": 0.4
+      "gain": 0.3
     },
     "door": {
       "files": [
         "door-814857.mp3"
       ],
-      "gain": 0.35
+      "gain": 0.262
     },
     "thunder": {
       "files": [
         "thunder-683420.mp3",
         "thunder-38250.mp3"
       ],
-      "gain": 0.22
+      "gain": 0.165
     },
     "splash": {
       "files": [
@@ -89,19 +89,19 @@
         "splash-524524d.mp3",
         "splash-524524e.mp3"
       ],
-      "gain": 0.4
+      "gain": 0.3
     },
     "clink": {
       "files": [
         "clink-573160.mp3"
       ],
-      "gain": 0.15
+      "gain": 0.112
     },
     "gust": {
       "files": [
         "gust-352421.mp3"
       ],
-      "gain": 0.075
+      "gain": 0.056
     }
   }
 }

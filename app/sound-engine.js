@@ -238,9 +238,11 @@ export class AmbienceEngine {
   }
 
   // ---------- public controls ----------
-  async setEnabled(on) {
+  // fadeSeconds: a slow fade-in (used when sound starts by itself on opening the app).
+  async setEnabled(on, { fadeSeconds = 0 } = {}) {
     this.enabled = on;
     if (on) await this.init();
+    this.fadeTau = on && fadeSeconds ? fadeSeconds / 3 : null; // ~95% of full volume after fadeSeconds
     this.updateMaster();
   }
   setVolume(v) { this.volume = v; this.updateMaster(); }
@@ -268,7 +270,8 @@ export class AmbienceEngine {
     const t = this.ctx.currentTime;
     if (playing && this.ctx.state === 'suspended') await this.ctx.resume();
     this.master.gain.cancelScheduledValues(t);
-    this.master.gain.setTargetAtTime(playing ? this.volume : 0, t, playing ? 0.6 : 0.8);
+    this.master.gain.setTargetAtTime(playing ? this.volume : 0, t, playing ? (this.fadeTau ?? 0.6) : 0.8);
+    this.fadeTau = null;
     clearTimeout(this.suspendTimer);
     if (!playing) this.suspendTimer = setTimeout(() => {
       if (!(this.enabled && this.active)) this.ctx.suspend();

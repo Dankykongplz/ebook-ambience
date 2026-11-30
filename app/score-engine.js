@@ -119,9 +119,10 @@ export class ScoreEngine {
   }
 
   // ---------- public controls ----------
-  async setEnabled(on) {
+  async setEnabled(on, { fadeSeconds = 0 } = {}) {
     this.enabled = on;
     if (on) await this.init();
+    this.fadeTau = on && fadeSeconds ? fadeSeconds / 3 : null;
     this.updateMaster();
   }
   setVolume(v) { this.volume = v; this.updateMaster(); }
@@ -168,7 +169,8 @@ export class ScoreEngine {
     const t = this.ctx.currentTime;
     if (playing && this.ctx.state === 'suspended') await this.ctx.resume();
     this.master.gain.cancelScheduledValues(t);
-    this.master.gain.setTargetAtTime(playing ? this.volume : 0, t, playing ? 0.8 : 1);
+    this.master.gain.setTargetAtTime(playing ? this.volume : 0, t, playing ? (this.fadeTau ?? 0.8) : 1);
+    this.fadeTau = null;
     clearTimeout(this.suspendTimer);
     if (!playing) this.suspendTimer = setTimeout(() => {
       if (!(this.enabled && this.active)) this.ctx.suspend();

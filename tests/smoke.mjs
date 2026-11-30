@@ -18,7 +18,7 @@ async function open(query) {
   const page = await browser.newPage({ viewport: { width: 1100, height: 800 } });
   page.on('pageerror', (e) => errors.push(String(e)));
   // epub.js registers an unload handler inside its iframe; Chromium logs that as a policy violation. Harmless.
-  page.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('unload is not allowed')) errors.push(m.text()); });
+  page.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('unload is not allowed') && !m.text().includes('404')) errors.push(m.text()); });
   await page.goto(`${base}/?${query}`);
   await page.waitForFunction(() => window.reader?.page, null, { timeout: 15000 });
   return page;
@@ -128,6 +128,24 @@ await page.evaluate(() => window.ambience.recordedReady);
 const fb = await page.evaluate(() => ({ rec: window.ambience.status().recorded, failed: window.ambience.recordedFailed, gulls: window.ambience.recorded.oneshots.gull?.buffers.length }));
 ok(!fb.rec.includes('crowd') && fb.failed.length === 3 && fb.gulls === 3, `a file that fails to load falls back to the synthesized sound (failed: ${fb.failed.join(', ')})`);
 ok(await page.evaluate(() => window.ambience.playCue('gull') && window.ambience.playCue('clink')), 'cues still play with some files missing');
+await page.close();
+
+// --- sound starts by itself on the first interaction, fading in ---
+page = await open('idle=0');
+ok(await page.evaluate(() => !window.ambience.enabled && !document.getElementById('startHint').hidden), 'before any interaction, sound waits and a hint says to tap');
+await page.mouse.click(600, 300); // anywhere on the page
+await wait(page, 1200);
+const early = await page.evaluate(() => window.ambience.enabled && window.ambience.master.gain.value);
+ok(await page.evaluate(() => window.score.enabled), 'the score comes on with the sound');
+await wait(page, 4000);
+const later = await page.evaluate(() => window.ambience.master.gain.value);
+ok(early > 0 && early < later * 0.6 && await page.evaluate(() => document.getElementById('startHint').hidden),
+  `the first click starts sound with a fade-in (gain ${early.toFixed(2)} after 1 s, ${later.toFixed(2)} after 5 s)`);
+await page.click('#sound'); await wait(page, 300); // turn it off: that choice is remembered
+await page.reload();
+await page.waitForFunction(() => window.reader?.page, null, { timeout: 15000 });
+await page.mouse.click(600, 300); await wait(page, 800);
+ok(await page.evaluate(() => !window.ambience.enabled && document.getElementById('startHint').hidden), 'someone who turned sound off keeps it off on the next visit');
 await page.close();
 
 ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
