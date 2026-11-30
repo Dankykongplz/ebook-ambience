@@ -52,7 +52,11 @@ re-tagged with the new rules the next time they open.
 The rules already use the sounds from the "more sounds" work: beds `car`,
 `train`, `city`, `cafe`, `birds`, `stream`, `night` and one-shots `knock`,
 `clock`, `glass`, `churchbells`, `carhorn`, `siren`, `engine`, `airplane`,
-`helicopter`, `typing`, `dog`, `cat`, `rooster`, `crow`, `sheep`, `hen`.
+`helicopter`, `typing`, `dog`, `cat`, `rooster`, `crow`, `sheep`, `hen`, and
+the medieval/bedroom set (`swords`, `sworddraw`, `armor`, `anvil`, `chop`,
+`coins`, `pages`, `hooves`, `horse`, `owl`, `sheets`, `breathing`, `snoring`,
+`heartbeat`), with castle hall, battlefield, smithy and bedroom settings built
+from the mixes in `sounds/catalog.json`.
 Until the engine has a sound, its entry in `fallbacks` stands in for it (a car
 scene plays wind and room tone; a `carhorn` cue is skipped).
 

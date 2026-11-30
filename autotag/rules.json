@@ -1,6 +1,6 @@
 {
   "_comment": "Keyword rules the reader uses to tag a book with sounds automatically. See autotag/README.md. Bump 'version' after editing so books tagged with older rules are re-tagged when they next open.",
-  "version": 2,
+  "version": 3,
   "fallbacks": {
     "_comment": "Sounds the rules may name before the sound engine has them. When a sound is missing, its level is shared out to these (multiplied), or the sound is dropped if the list is empty. Once the engine gains the sound, re-tagging uses the real one.",
     "beds": {
@@ -48,7 +48,19 @@
       "sheep": null,
       "hen": null,
       "owl": null,
-      "horse": "footsteps"
+      "horse": "footsteps",
+      "swords": null,
+      "sworddraw": null,
+      "armor": "footsteps",
+      "anvil": "clink",
+      "chop": null,
+      "coins": "clink",
+      "pages": null,
+      "hooves": "footsteps",
+      "sheets": null,
+      "breathing": null,
+      "snoring": null,
+      "heartbeat": null
     }
   },
   "default": {
@@ -289,7 +301,15 @@
         "corner",
         "avenue",
         "broadway",
-        "traffic"
+        "traffic",
+        "merchant",
+        "merchants",
+        "stall",
+        "stalls",
+        "vendor",
+        "vendors",
+        "bazaar",
+        "fair"
       ],
       "strong": [
         "the street",
@@ -356,6 +376,10 @@
         {
           "type": "clink",
           "every": 12
+        },
+        {
+          "type": "coins",
+          "every": 40
         },
         {
           "type": "glass",
@@ -574,16 +598,201 @@
       "reverb": 0.05
     },
     {
+      "id": "castle",
+      "title": "Castle hall",
+      "words": [
+        "castle",
+        "keep",
+        "throne",
+        "great hall",
+        "banquet",
+        "feast",
+        "lord",
+        "lords",
+        "knight",
+        "knights",
+        "king",
+        "queen",
+        "courtiers",
+        "tapestry",
+        "tapestries",
+        "torches",
+        "battlements",
+        "ramparts",
+        "drawbridge",
+        "fortress",
+        "citadel"
+      ],
+      "strong": [
+        "the great hall",
+        "the castle",
+        "the throne room",
+        "the hall"
+      ],
+      "layers": {
+        "room": 0.4,
+        "fire": 0.3
+      },
+      "oneshots": [
+        {
+          "type": "footsteps",
+          "every": 25
+        },
+        {
+          "type": "armor",
+          "every": 40
+        }
+      ],
+      "reverb": 0.5,
+      "indoors": true
+    },
+    {
+      "id": "battle",
+      "title": "Battlefield",
+      "words": [
+        "battle",
+        "battlefield",
+        "army",
+        "armies",
+        "soldiers",
+        "troops",
+        "charge",
+        "cavalry",
+        "infantry",
+        "swords",
+        "spears",
+        "shields",
+        "arrows",
+        "archers",
+        "warriors",
+        "enemy",
+        "siege",
+        "ranks",
+        "slain",
+        "clash",
+        "war"
+      ],
+      "strong": [
+        "the battle",
+        "into battle",
+        "the enemy",
+        "the charge"
+      ],
+      "layers": {
+        "wind": 0.35,
+        "crowd": 0.4
+      },
+      "oneshots": [
+        {
+          "type": "swords",
+          "every": 8
+        },
+        {
+          "type": "armor",
+          "every": 15
+        },
+        {
+          "type": "hooves",
+          "every": 25
+        },
+        {
+          "type": "horse",
+          "every": 40
+        }
+      ],
+      "reverb": 0.05
+    },
+    {
+      "id": "smithy",
+      "title": "Smithy",
+      "words": [
+        "smithy",
+        "forge",
+        "blacksmith",
+        "smith",
+        "anvil",
+        "bellows",
+        "hammer",
+        "hammering",
+        "horseshoe",
+        "molten",
+        "ingot"
+      ],
+      "strong": [
+        "the forge",
+        "the smithy",
+        "the anvil"
+      ],
+      "layers": {
+        "fire": 0.55,
+        "room": 0.3
+      },
+      "oneshots": [
+        {
+          "type": "anvil",
+          "every": 6
+        }
+      ],
+      "reverb": 0.15,
+      "indoors": true
+    },
+    {
+      "id": "bedroom",
+      "title": "Bedroom",
+      "words": [
+        "bedroom",
+        "bed",
+        "bedside",
+        "pillow",
+        "pillows",
+        "blanket",
+        "blankets",
+        "sheets",
+        "covers",
+        "bedchamber",
+        "nightgown",
+        "pyjamas",
+        "pajamas",
+        "asleep",
+        "sleeping",
+        "slept",
+        "dozed",
+        "mattress"
+      ],
+      "strong": [
+        "in bed",
+        "the bed",
+        "her bed",
+        "his bed",
+        "my bed",
+        "went to bed",
+        "the bedroom"
+      ],
+      "layers": {
+        "room": 0.4
+      },
+      "oneshots": [
+        {
+          "type": "clock",
+          "every": 45
+        },
+        {
+          "type": "sheets",
+          "every": 60
+        }
+      ],
+      "reverb": 0.1,
+      "indoors": true
+    },
+    {
       "id": "indoors",
       "title": "Indoors",
       "words": [
         "room",
-        "bedroom",
         "parlour",
         "parlor",
         "kitchen",
         "chamber",
-        "bed",
         "hall",
         "hallway",
         "corridor",
@@ -1017,10 +1226,9 @@
     {
       "sound": "horse",
       "patterns": [
-        "hoof-?beats",
-        "(?:clatter|clip-clop|sound) of (?:\\w+ )?hoofs?",
-        "(?:clatter|clip-clop|sound) of (?:\\w+ )?hooves",
-        "galloped"
+        "(?:the |a )?horses? (?:neighed|whinnied|snorted)",
+        "neigh(?:ed|ing)",
+        "whinn(?:y|ied|ying)"
       ]
     },
     {
@@ -1112,6 +1320,111 @@
       "patterns": [
         "glass (?:shattered|smashed|broke)",
         "shatter(?:ed|ing) (?:of )?glass"
+      ]
+    },
+    {
+      "sound": "hooves",
+      "patterns": [
+        "hoof-?beats",
+        "(?:clatter|clip-clop|thunder|sound|drumming) of (?:\\w+ )?(?:hoofs?|hooves)",
+        "galloped",
+        "(?:rode|riding) (?:hard|fast|up|off|away)"
+      ]
+    },
+    {
+      "sound": "sworddraw",
+      "patterns": [
+        "drew (?:his|her|their|my|a) (?:sword|blade|dagger)",
+        "(?:sword|blade) (?:was drawn|hissed from|rang free)",
+        "unsheathed"
+      ]
+    },
+    {
+      "sound": "swords",
+      "patterns": [
+        "(?:clash|ring|clang) of (?:steel|swords|blades)",
+        "swords? (?:clashed|rang|met)",
+        "blades? (?:clashed|met)",
+        "parried",
+        "crossed swords"
+      ]
+    },
+    {
+      "sound": "armor",
+      "patterns": [
+        "(?:clank|clink|jingle|rattle) of (?:armou?r|mail)",
+        "armou?r (?:clanked|rattled|clattered)",
+        "in (?:full )?armou?r"
+      ]
+    },
+    {
+      "sound": "anvil",
+      "patterns": [
+        "(?:ring|clang) of (?:the )?(?:hammer|anvil)",
+        "hammer (?:rang|struck) (?:on )?(?:the )?anvil",
+        "struck the anvil"
+      ]
+    },
+    {
+      "sound": "chop",
+      "patterns": [
+        "chopp(?:ed|ing) (?:wood|logs|firewood)",
+        "(?:swung|swinging) (?:the |an |his |her )?axe",
+        "split (?:the )?logs?"
+      ]
+    },
+    {
+      "sound": "coins",
+      "patterns": [
+        "coins? (?:clinked|jingled|rattled|chinked)",
+        "(?:jingle|clink|chink) of coins?",
+        "(?:counted|tossed|dropped) (?:out )?(?:the |a |some |few )?(?:coins?|gold pieces|silver)",
+        "(?:purse|pouch) of (?:coins|gold|silver)"
+      ]
+    },
+    {
+      "sound": "pages",
+      "patterns": [
+        "turn(?:ed|ing) (?:the |a |over the )?pages?",
+        "leafed through",
+        "flipp(?:ed|ing) through (?:the |a |his |her )?(?:book|pages|notebook)",
+        "rustl(?:e|ed|ing) of pages"
+      ]
+    },
+    {
+      "sound": "owl",
+      "patterns": [
+        "owls? (?:hooted|hooting|called|screeched)",
+        "hoot(?:ing)? of (?:an |the )?owls?"
+      ]
+    },
+    {
+      "sound": "sheets",
+      "patterns": [
+        "(?:pulled|drew|threw|kicked) (?:back |off |up )?(?:the |her |his )?(?:covers|sheets|blankets?|quilt)",
+        "rustl(?:e|ed|ing) of (?:the )?sheets"
+      ]
+    },
+    {
+      "sound": "snoring",
+      "patterns": [
+        "snor(?:e|ed|ing|es)"
+      ]
+    },
+    {
+      "sound": "breathing",
+      "patterns": [
+        "(?:heavy|ragged|slow|steady|soft) breathing",
+        "breath(?:ed|ing) (?:heavily|hard|deeply|slowly)",
+        "(?:heard|hear) (?:\\w+ )?breathing"
+      ]
+    },
+    {
+      "sound": "heartbeat",
+      "patterns": [
+        "heart (?:pounded|was pounding|hammered|was hammering|thudded|thumped|raced|was racing)",
+        "(?:pounding|hammering|thudding) (?:of )?(?:his |her |my )?heart",
+        "heartbeat"
       ]
     }
   ],
