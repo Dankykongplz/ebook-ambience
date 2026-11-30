@@ -14,6 +14,7 @@ const page = await browser.newPage();
 await page.goto(`${base}/?idle=0`);
 await page.waitForFunction(() => window.ambience && document.getElementById('sceneTitle').textContent !== 'Loading…');
 await page.click('#sound');
+await page.evaluate(() => window.ambience.recordedReady); // recorded sounds, if any, finish loading
 
 for (const id of sceneIds) {
   const b64 = await page.evaluate(async ({ id, secs }) => {

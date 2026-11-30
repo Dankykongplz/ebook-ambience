@@ -221,6 +221,10 @@ $('mood').checked = store.get('moodChord', false); // off by default: the score 
 engine.setMoodEnabled($('mood').checked);
 $('mood').addEventListener('change', (e) => { engine.setMoodEnabled(e.target.checked); store.set('moodChord', e.target.checked); });
 
+$('recorded').checked = store.get('recorded', true);
+engine.setUseRecorded($('recorded').checked);
+$('recorded').addEventListener('change', (e) => { engine.setUseRecorded(e.target.checked); store.set('recorded', e.target.checked); });
+
 $('debug').checked = store.get('debug', true);
 $('card').hidden = !$('debug').checked;
 $('debug').addEventListener('change', (e) => { $('card').hidden = !e.target.checked; store.set('debug', e.target.checked); });
@@ -274,6 +278,11 @@ function render() {
   else if (!engine.active) status = 'Paused while you are away';
   else status = `Playing · reading ${reader.para?.id || '…'} · ${pace.wpm} wpm`;
   $('status').textContent = status;
+  const rec = engine.recorded;
+  const nRec = Object.keys(rec.beds).length + Object.keys(rec.oneshots).length;
+  $('recordedInfo').textContent = !engine.ctx ? '' : nRec
+    ? `(${nRec} loaded${engine.recordedFailed.length ? `, ${engine.recordedFailed.length} files failed` : ''})`
+    : '(none loaded, using synthesized)';
 }
 engine.onChange(render);
 

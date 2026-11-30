@@ -1,0 +1,107 @@
+{
+  "_comment": "Recorded sounds that replace the synthesized ones. See README.md and CREDITS.md in this folder.",
+  "beds": {
+    "wind": {
+      "files": [
+        "wind-210220.mp3"
+      ],
+      "gain": 0.75
+    },
+    "crowd": {
+      "files": [
+        "crowd-651364.mp3",
+        "crowd-326313.mp3"
+      ],
+      "gain": 0.7
+    },
+    "waves": {
+      "files": [
+        "waves-342876.mp3"
+      ],
+      "gain": 1.1
+    },
+    "rain": {
+      "files": [
+        "rain-856405.mp3"
+      ],
+      "gain": 1.3
+    },
+    "fire": {
+      "files": [
+        "fire-81801.mp3"
+      ],
+      "gain": 1.0
+    }
+  },
+  "oneshots": {
+    "gull": {
+      "files": [
+        "gull-510917a.mp3",
+        "gull-510917b.mp3",
+        "gull-510917c.mp3",
+        "gull-263786.mp3"
+      ],
+      "gain": 0.15
+    },
+    "bell": {
+      "files": [
+        "bell-665100.mp3"
+      ],
+      "gain": 0.4
+    },
+    "creak": {
+      "files": [
+        "creak-397620a.mp3",
+        "creak-397620b.mp3",
+        "creak-397620c.mp3",
+        "creak-397620d.mp3",
+        "creak-397620e.mp3",
+        "creak-456814.mp3"
+      ],
+      "gain": 0.18
+    },
+    "footsteps": {
+      "files": [
+        "footsteps-119914.mp3",
+        "footsteps-613849a.mp3",
+        "footsteps-613849b.mp3"
+      ],
+      "gain": 0.8
+    },
+    "door": {
+      "files": [
+        "door-814857.mp3"
+      ],
+      "gain": 0.7
+    },
+    "thunder": {
+      "files": [
+        "thunder-683420.mp3",
+        "thunder-38250.mp3"
+      ],
+      "gain": 0.6
+    },
+    "splash": {
+      "files": [
+        "splash-524524a.mp3",
+        "splash-524524b.mp3",
+        "splash-524524c.mp3",
+        "splash-524524d.mp3",
+        "splash-524524e.mp3"
+      ],
+      "gain": 0.8
+    },
+    "clink": {
+      "files": [
+        "clink-573160.mp3"
+      ],
+      "gain": 0.3
+    },
+    "gust": {
+      "files": [
+        "gust-352421.mp3"
+      ],
+      "gain": 0.15
+    }
+  }
+}

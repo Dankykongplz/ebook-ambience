@@ -96,5 +96,29 @@ ok(await page.evaluate(() => window.ambience.active && window.ambience.ctx.state
 await page.click('#sound'); await wait(page, 4000);
 ok((await page.evaluate(() => window.ambience.level())) < 0.002, 'turning sound off silences output');
 
+// --- recorded sounds, with synthesized fallback ---
+page = await open('idle=0&wpm=230');
+await page.click('#sound');
+await page.evaluate(() => window.ambience.recordedReady);
+const rec = await page.evaluate(() => window.ambience.status().recorded);
+ok(['wind', 'crowd', 'waves', 'rain', 'fire', 'gull', 'bell', 'creak', 'footsteps', 'door', 'thunder', 'splash'].every((n) => rec.includes(n)),
+  `recorded sounds load from sounds/manifest.json (${rec.join(', ')})`);
+await wait(page, 2500);
+ok(await page.evaluate(() => window.ambience.beds.waves.recordedOn && window.ambience.level() > 0.005), 'the scene plays its recorded beds');
+await page.close();
+
+page = await browser.newPage();
+page.on('pageerror', (e) => errors.push(String(e)));
+// Both crowd files and one gull file arrive broken: crowd falls back to synthesized, gull keeps its other files.
+await page.route(/sounds\/(crowd-.*|gull-263786)\.mp3$/, (r) => r.fulfill({ status: 200, contentType: 'audio/mpeg', body: 'not audio' }));
+await page.goto(`${base}/?idle=0`);
+await page.waitForFunction(() => window.reader?.page, null, { timeout: 15000 });
+await page.click('#sound');
+await page.evaluate(() => window.ambience.recordedReady);
+const fb = await page.evaluate(() => ({ rec: window.ambience.status().recorded, failed: window.ambience.recordedFailed, gulls: window.ambience.recorded.oneshots.gull?.buffers.length }));
+ok(!fb.rec.includes('crowd') && fb.failed.length === 3 && fb.gulls === 3, `a file that fails to load falls back to the synthesized sound (failed: ${fb.failed.join(', ')})`);
+ok(await page.evaluate(() => window.ambience.playCue('gull') && window.ambience.playCue('clink')), 'cues still play with some files missing');
+await page.close();
+
 ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
 await browser.close();

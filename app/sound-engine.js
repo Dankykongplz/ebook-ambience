@@ -1,8 +1,10 @@
 // Ambient sound engine.
 //
-// Every sound is synthesized live with the Web Audio API (filtered noise,
-// oscillators and envelopes), so there are no audio files and no licensing to
-// track. The engine has three kinds of layers:
+// Every sound has a synthesized version built live with the Web Audio API
+// (filtered noise, oscillators and envelopes). Recorded sounds listed in
+// sounds/manifest.json replace them once they load; any bed or one-shot whose
+// file is missing or fails to decode keeps its synthesized version. The engine
+// has three kinds of layers:
 //
 //   1. Beds: continuous loops (wind, rain, waves, fire, crowd, room tone).
 //      All beds run all the time; a scene only sets each bed's level.
@@ -16,6 +18,13 @@
 
 const FADE_TAU = 1.4;        // seconds; setTargetAtTime time constant for bed crossfades
 const MOOD_FADE = 6;         // seconds for the mood chord crossfade
+const SAMPLE_MANIFEST = 'sounds/manifest.json';
+const LOOP_XFADE = 3;        // seconds of overlap when a recorded bed loops back around
+const SWAP_TAU = 0.6;        // time constant for switching between recorded and synthesized
+
+// Equal-power fade curves for crossfading recorded loops.
+const FADE_IN = Float32Array.from({ length: 64 }, (_, i) => Math.sin((i / 63) * Math.PI / 2));
+const FADE_OUT = Float32Array.from(FADE_IN).reverse();
 
 const MOOD_CHORDS = {
   calm:        { notes: [130.8, 196.0, 261.6, 293.7], wave: 'triangle', cutoff: 900 },
@@ -80,6 +89,10 @@ export class AmbienceEngine {
     this.listeners = new Set();
     this.lastEvent = null;
     this.cueHistory = []; // cue sounds played, newest last
+    this.useRecorded = true;
+    this.recorded = { beds: {}, oneshots: {} }; // name -> { buffers, gain }
+    this.recordedFailed = [];                   // files that would not load or decode
+    this.recordedReady = Promise.resolve();
   }
 
   onChange(fn) { this.listeners.add(fn); }
@@ -121,6 +134,100 @@ export class AmbienceEngine {
 
     this.timer = setInterval(() => this.tick(), 100);
     if (this.scene) this.applyScene(this.scene, true);
+    // Synthesized beds play straight away; recorded ones crossfade in as they arrive.
+    this.recordedReady = this.loadRecorded();
+  }
+
+  // ---------- recorded sounds ----------
+  async loadRecorded(url = SAMPLE_MANIFEST) {
+    let manifest;
+    try {
+      const res = await fetch(url);
+      if (!res.ok) return;
+      manifest = await res.json();
+    } catch { return; } // no manifest: everything stays synthesized
+    const base = new URL(url, location.href);
+    const decode = async (file) => {
+      try {
+        const res = await fetch(new URL(file, base));
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return await this.ctx.decodeAudioData(await res.arrayBuffer());
+      } catch (err) {
+        console.warn(`[ambience] ${file} failed to load, using the synthesized sound`, err);
+        this.recordedFailed.push(file);
+        return null;
+      }
+    };
+    const load = async (entry) => {
+      const files = typeof entry === 'string' ? [entry] : Array.isArray(entry) ? entry : entry.files || [];
+      const buffers = (await Promise.all(files.map(decode))).filter(Boolean);
+      return buffers.length ? { buffers, gain: entry.gain ?? 1 } : null;
+    };
+    await Promise.all([
+      ...Object.entries(manifest.beds || {}).map(async ([name, entry]) => {
+        const rec = this.beds[name] && await load(entry);
+        if (rec) { this.recorded.beds[name] = rec; this.attachRecordedBed(name, rec); }
+      }),
+      ...Object.entries(manifest.oneshots || {}).map(async ([name, entry]) => {
+        const rec = this.oneshots[name] && await load(entry);
+        if (rec) this.recorded.oneshots[name] = rec;
+      }),
+    ]);
+    this.emit();
+  }
+
+  attachRecordedBed(name, rec) {
+    const bed = this.beds[name];
+    const out = this.ctx.createGain(); out.gain.value = 0;
+    out.connect(bed.level);
+    bed.loop = { ...rec, out, nextAt: 0, last: null };
+    this.swapBed(bed, this.useRecorded);
+  }
+
+  swapBed(bed, recorded) {
+    if (!bed.loop) return;
+    const t = this.ctx.currentTime;
+    bed.recordedOn = recorded;
+    bed.synth.gain.setTargetAtTime(recorded ? 0 : 1, t, SWAP_TAU);
+    bed.loop.out.gain.setTargetAtTime(recorded ? bed.loop.gain : 0, t, SWAP_TAU);
+  }
+
+  setUseRecorded(on) {
+    this.useRecorded = on;
+    if (this.ctx) for (const bed of Object.values(this.beds)) this.swapBed(bed, on);
+    this.emit();
+  }
+
+  // Keeps a recorded bed going: each pass of the file overlaps the next by a
+  // few seconds with an equal-power crossfade, so any recording loops without
+  // a seam, and a bed with several files alternates between them.
+  loopTick(bed, t) {
+    const L = bed.loop;
+    if (bed.target === 0 || t + 0.5 < L.nextAt) return;
+    const choices = L.buffers.length > 1 ? L.buffers.filter((b) => b !== L.last) : L.buffers;
+    const buf = pick(choices); L.last = buf;
+    const fresh = t - L.nextAt > 0.5;          // starting (again) after a silence
+    const start = Math.max(t + 0.05, L.nextAt);
+    const offset = fresh ? rand(0, buf.duration * 0.6) : 0;
+    const dur = buf.duration - offset;
+    const xf = Math.min(LOOP_XFADE, dur / 3);
+    const src = this.ctx.createBufferSource(); src.buffer = buf;
+    const g = this.ctx.createGain(); g.gain.value = 0;
+    g.gain.setValueCurveAtTime(FADE_IN, start, xf);
+    g.gain.setValueCurveAtTime(FADE_OUT, start + dur - xf, xf);
+    src.connect(g).connect(L.out);
+    src.onended = () => g.disconnect();
+    src.start(start, offset); src.stop(start + dur);
+    L.nextAt = start + dur - xf;
+  }
+
+  playRecorded(rec, when) {
+    const out = this.oneshotOut(0.6, rec.gain);
+    const choices = rec.buffers.length > 1 ? rec.buffers.filter((b) => b !== rec.last) : rec.buffers;
+    const buf = pick(choices); rec.last = buf;
+    const src = this.ctx.createBufferSource(); src.buffer = buf;
+    src.playbackRate.value = rand(0.95, 1.05); // small pitch drift so repeats don't sound copied
+    src.connect(out); src.start(when);
   }
 
   // ---------- public controls ----------
@@ -167,6 +274,8 @@ export class AmbienceEngine {
       state: this.ctx ? this.ctx.state : 'not started',
       scene: s, lastEvent: this.lastEvent,
       levels: Object.fromEntries(Object.keys(this.beds).map((k) => [k, this.beds[k].target || 0])),
+      useRecorded: this.useRecorded,
+      recorded: [...Object.keys(this.recorded.beds), ...Object.keys(this.recorded.oneshots)],
     };
   }
 
@@ -216,7 +325,10 @@ export class AmbienceEngine {
   tick() {
     if (!this.ctx || this.ctx.state !== 'running') return;
     const t = this.ctx.currentTime;
-    for (const bed of Object.values(this.beds)) bed.tick && bed.tick(t);
+    for (const bed of Object.values(this.beds)) {
+      if (bed.recordedOn) this.loopTick(bed, t);
+      else if (bed.tick) bed.tick(t);
+    }
     for (const o of this.oneshotPlan) {
       if (t >= o.next) {
         this.playOneshot(o.type, t + 0.05);
@@ -234,11 +346,13 @@ export class AmbienceEngine {
     return src;
   }
 
+  // A bed's synthesized graph feeds `synth`; a recorded loop, once loaded,
+  // feeds `level` beside it and the two swap with a short crossfade.
   bed(build) {
     const level = this.ctx.createGain(); level.gain.value = 0;
-    const out = level;
-    const extra = build(level) || {};
-    return { level, out, target: 0, ...extra };
+    const synth = this.ctx.createGain(); synth.connect(level);
+    const extra = build(synth) || {};
+    return { level, out: level, synth, target: 0, ...extra };
   }
 
   makeWind() {
@@ -461,7 +575,8 @@ export class AmbienceEngine {
     const fn = this.oneshots[type];
     if (!fn) return;
     this.cueBoost = cue; // phrase cues are a little louder than background one-shots
-    fn.call(this, when);
+    const rec = this.useRecorded && this.recorded.oneshots[type];
+    if (rec) this.playRecorded(rec, when); else fn.call(this, when);
     this.cueBoost = false;
     this.lastEvent = { type, at: Date.now(), cue };
     if (cue) this.cueHistory.push(type);

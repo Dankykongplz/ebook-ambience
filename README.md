@@ -197,10 +197,22 @@ API yet; `tests/tagger_mock.py` runs it end to end with a fake client.
 
 ### Sound (`app/sound-engine.js`)
 
-All audio is **synthesized live with the Web Audio API**. Filtered noise,
-oscillators, and envelopes make every sound, so there are no audio files and
-no licenses to track. Each bed runs continuously, and a scene only moves the
-bed levels. That makes crossfades smooth and cheap.
+Every sound has a version **synthesized live with the Web Audio API**
+(filtered noise, oscillators, envelopes). On top of that, **recorded sounds**
+from Freesound (all CC0) in `sounds/` replace the synthesized beds and
+one-shots once they load: wind, rain, waves, fire, crowd, gulls, ship's bell,
+creaks, footsteps, door, thunder, splash, glass clink and gusts. `room` is
+still synthesized. Anything whose file fails to load keeps its synthesized
+version, and ⚙ Settings → "Recorded sounds" switches back to synthesized for
+comparison. `sounds/README.md` explains the manifest and how to swap a file;
+`sounds/CREDITS.md` lists every source and license.
+
+Each bed runs continuously, and a scene only moves the bed levels. That makes
+crossfades smooth and cheap. Recorded beds loop by overlapping each pass of the
+file with the next (3 s equal-power crossfade), so the recordings don't need
+to be seamless.
+
+The synthesized versions:
 
 | Bed | Made from |
 |---|---|
@@ -278,4 +290,6 @@ and the off switch. The page accepts `?wpm=` and `?idle=` to speed tests up. `np
   `app/vendor/jszip-LICENSE.md`
 - *Moby-Dick* and *Alice's Adventures in Wonderland* (test fixture) text:
   public domain, from Project Gutenberg via the NLTK Gutenberg corpus
-- Sounds: none. Everything is synthesized in code in this repository.
+- Recorded ambience sounds in `sounds/`: CC0 recordings from Freesound, listed
+  with authors and links in `sounds/CREDITS.md`. Everything else is synthesized
+  in code in this repository.
