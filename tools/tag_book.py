@@ -209,7 +209,8 @@ Each scene starts at a paragraph id from the text. The first scene of a chapter
 must start at its first paragraph (unless the text continues the previous scene,
 which you are told about). Choose sounds for what the characters would physically
 hear, not for metaphors. The palette is limited: pick the closest beds and
-one-shots from the lists below (an office is `room` with occasional `typing`).
+one-shots from the lists below, and build settings that have no bed of their own
+from the mixes listed after them.
 Bed levels are 0 to 1; keep the total of all beds under about 1.6. Use `room` for
 any indoor scene; outdoor beds are muffled automatically indoors. If a scene
 changes mid-paragraph, give the exact words where it changes as `phrase`.
