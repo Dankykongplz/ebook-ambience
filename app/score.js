@@ -93,7 +93,8 @@ window.addEventListener('ambience:sound', (e) => {
 
 function render() {
   const s = score.status();
-  btn.textContent = s.enabled ? '🎼 Score on' : '🎼 Score off';
+  const html = `🎼<span class="lbl"> ${s.enabled ? 'Score on' : 'Score off'}</span>`;
+  if (btn.innerHTML !== html) btn.innerHTML = html; // don't replace the node under the pointer mid-click
   btn.classList.toggle('on', s.enabled); btn.classList.toggle('off', !s.enabled);
   btn.setAttribute('aria-pressed', String(s.enabled));
   const card = document.getElementById('sceneTags');
