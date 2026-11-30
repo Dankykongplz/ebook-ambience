@@ -22,7 +22,7 @@ Where each file came from, and its license, is in [CREDITS.md](CREDITS.md).
   with a crossfade, so recordings don't need to be seamless loops. With
   several files the bed alternates between them. 20 to 60 seconds each is plenty.
 - **oneshots** are the short events scenes and phrase cues fire: `gull`, `bell`,
-  `creak`, `clink`, `door`, `thunder`, `footsteps`, `splash`, `gust`. Each time
+  `creak`, `clink`, `door`, `thunder`, `footsteps`, `gust`. Each time
   one plays, a different file from the list is picked (never the same one twice
   in a row) with a slight random pitch change.
 - **gain** scales that sound's volume (1 = as recorded). The current values

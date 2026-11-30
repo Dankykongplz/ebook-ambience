@@ -154,7 +154,7 @@ def build_models():
     from pydantic import BaseModel, Field
 
     Bed = Literal["wind", "rain", "waves", "fire", "crowd", "room"]
-    OneshotType = Literal["gull", "bell", "creak", "clink", "door", "thunder", "footsteps", "splash", "gust"]
+    OneshotType = Literal["gull", "bell", "creak", "clink", "door", "thunder", "footsteps", "gust"]
     Mood = Literal["calm", "wistful", "lonely", "warm", "lively", "uneasy", "tense", "solemn", "dread", "exhilarated"]
     ScoreMood = Literal["neutral", "ominous", "tense", "relief", "warm", "melancholy", "wonder", "playful"]
 

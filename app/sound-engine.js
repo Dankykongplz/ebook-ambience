@@ -9,7 +9,7 @@
 //   1. Beds: continuous loops (wind, rain, waves, fire, crowd, room tone).
 //      All beds run all the time; a scene only sets each bed's level.
 //   2. One-shots: short events (gull, bell, creak, clink, door, thunder,
-//      footsteps, splash, gust). A scene fires them at random intervals, and
+//      footsteps, gust). A scene fires them at random intervals, and
 //      phrase cues fire them when the reader reaches a sentence.
 //   3. Mood: a quiet sustained chord picked from the scene's mood.
 //
@@ -690,16 +690,6 @@ export class AmbienceEngine {
       while (t < when + dur * 0.7) { g.gain.linearRampToValueAtTime(rand(0.4, 1), t); t += rand(0.3, 0.9); }
       g.gain.linearRampToValueAtTime(0, when + dur);
       src.connect(lp).connect(g).connect(out); src.stop(when + dur + 0.1);
-    },
-    splash(when) {
-      const ctx = this.ctx, out = this.oneshotOut(0.5, 0.7);
-      const src = ctx.createBufferSource(); src.buffer = this.noise.pink;
-      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 0.7;
-      bp.frequency.setValueAtTime(2500, when); bp.frequency.exponentialRampToValueAtTime(500, when + 1.2);
-      const g = ctx.createGain(); g.gain.value = 0; g.gain.setValueAtTime(0, when);
-      g.gain.linearRampToValueAtTime(1.4, when + 0.04); g.gain.exponentialRampToValueAtTime(0.001, when + 1.4);
-      src.connect(bp).connect(g).connect(out); src.start(when, rand(0, 6), 1.5);
-      this.click(out, when, 0.15, 150, 0.8); // the body hitting the water
     },
     gust(when) {
       const ctx = this.ctx, out = this.oneshotOut(0.7, 0.8);

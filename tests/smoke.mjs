@@ -101,7 +101,7 @@ page = await open('idle=0&wpm=230');
 await page.click('#sound');
 await page.evaluate(() => window.ambience.recordedReady);
 const rec = await page.evaluate(() => window.ambience.status().recorded);
-ok(['wind', 'crowd', 'waves', 'rain', 'fire', 'gull', 'bell', 'creak', 'footsteps', 'door', 'thunder', 'splash'].every((n) => rec.includes(n)),
+ok(['wind', 'crowd', 'waves', 'rain', 'fire', 'gull', 'bell', 'creak', 'footsteps', 'door', 'thunder'].every((n) => rec.includes(n)),
   `recorded sounds load from sounds/manifest.json (${rec.join(', ')})`);
 await wait(page, 2500);
 ok(await page.evaluate(() => window.ambience.beds.waves.recordedOn && window.ambience.level() > 0.005), 'the scene plays its recorded beds');

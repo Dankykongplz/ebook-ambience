@@ -553,11 +553,6 @@
     },
     {
       "at": "c9-p16",
-      "phrase": "clattering overboard",
-      "sound": "splash"
-    },
-    {
-      "at": "c9-p16",
       "phrase": "the wind is shrieking",
       "sound": "gust"
     },
@@ -572,19 +567,9 @@
       "sound": "thunder"
     },
     {
-      "at": "c13-p5",
-      "phrase": "tossed the quick foam from her bows",
-      "sound": "splash"
-    },
-    {
       "at": "c13-p13",
       "phrase": "parted the weather-sheet",
       "sound": "creak"
-    },
-    {
-      "at": "c13-p13",
-      "phrase": "was swept overboard",
-      "sound": "splash"
     }
   ]
 }

@@ -148,7 +148,7 @@ lasts until the next scene starts:
   - `layers` sets the level (0 to 1) of each looping bed: `wind`, `rain`,
     `waves`, `fire`, `crowd`, `room`.
   - `oneshots` are random events with an average gap in seconds: `gull`,
-    `bell`, `creak`, `clink`, `door`, `thunder`, `footsteps`, `splash`, `gust`.
+    `bell`, `creak`, `clink`, `door`, `thunder`, `footsteps`, `gust`.
   - `reverb` runs from 0 (open air) to about 0.7 (the chapel).
   - Indoors is inferred when `room` is above 0. Wind, rain, and waves are then
     muffled, as if heard through walls. Set `indoors` to override this.
@@ -201,7 +201,7 @@ Every sound has a version **synthesized live with the Web Audio API**
 (filtered noise, oscillators, envelopes). On top of that, **recorded sounds**
 from Freesound (all CC0) in `sounds/` replace the synthesized beds and
 one-shots once they load: wind, rain, waves, fire, crowd, gulls, ship's bell,
-creaks, footsteps, door, thunder, splash, glass clink and gusts. `room` is
+creaks, footsteps, door, thunder, glass clink and gusts. `room` is
 still synthesized. Anything whose file fails to load keeps its synthesized
 version, and ⚙ Settings → "Recorded sounds" switches back to synthesized for
 comparison. `sounds/README.md` explains the manifest and how to swap a file;

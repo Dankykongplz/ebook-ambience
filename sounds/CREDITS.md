@@ -35,10 +35,5 @@ If you add a sound under CC-BY, list it here with the author and license, and sh
 | `door-814857.mp3` | door | [Old.Wooden.Door.Open.and.Close](https://freesound.org/people/MorenaLuz/sounds/814857/) | MorenaLuz | CC0 1.0 | 3.5–10.3 s |
 | `thunder-683420.mp3` | thunder | [Short_Thunder_Deep.wav](https://freesound.org/people/SholeColtis/sounds/683420/) | SholeColtis | CC0 1.0 | 0–6.45 s |
 | `thunder-38250.mp3` | thunder | [thunder7.wav](https://freesound.org/people/nednednerb/sounds/38250/) | nednednerb | CC0 1.0 | 0–10 s |
-| `splash-524524a.mp3` | splash | [Water Splash in Lake 05.wav](https://freesound.org/people/vero.marengere/sounds/524524/) | vero.marengere | CC0 1.0 | 0.3–1.6 s |
-| `splash-524524b.mp3` | splash | [Water Splash in Lake 05.wav](https://freesound.org/people/vero.marengere/sounds/524524/) | vero.marengere | CC0 1.0 | 3.3–4.9 s |
-| `splash-524524c.mp3` | splash | [Water Splash in Lake 05.wav](https://freesound.org/people/vero.marengere/sounds/524524/) | vero.marengere | CC0 1.0 | 5.6–6.9 s |
-| `splash-524524d.mp3` | splash | [Water Splash in Lake 05.wav](https://freesound.org/people/vero.marengere/sounds/524524/) | vero.marengere | CC0 1.0 | 7.7–9.4 s |
-| `splash-524524e.mp3` | splash | [Water Splash in Lake 05.wav](https://freesound.org/people/vero.marengere/sounds/524524/) | vero.marengere | CC0 1.0 | 10.2–12.2 s |
 | `clink-573160.mp3` | clink | [wine glass clink](https://freesound.org/people/fleurescence/sounds/573160/) | fleurescence | CC0 1.0 | 0–2.04 s |
 | `gust-352421.mp3` | gust | [wind_gust.aif](https://freesound.org/people/joseph.larralde/sounds/352421/) | joseph.larralde | CC0 1.0 | 2.2–12 s |
