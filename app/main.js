@@ -4,6 +4,7 @@ import { decorate, analyzePage, Pace } from './reading.js';
 import './score.js';
 import './auto-tag-ui.js';
 import { currentBook, assignParagraphIds, openFiles, closeUserBook } from './library.js';
+import { setupWpmTest } from './wpm-test.js';
 
 const $ = (id) => document.getElementById(id);
 const STORE = 'ebook-ambience:';
@@ -110,8 +111,9 @@ rendition.on('relocated', (loc) => {
   const page = analyzePage(rendition, loc);
   if (!page) return;
   // Learn reading pace from a normal forward page turn.
-  if (prev && reader.forward && pace.learn(prev.words, secsOnPage)) store.set('wpm', pace.wpm);
+  if (prev && reader.forward && !reader.testedPage && pace.learn(prev.words, secsOnPage)) store.set('wpm', pace.wpm);
   reader.forward = false;
+  reader.testedPage = false;
 
   reader.page = page;
   reader.shownAt = performance.now();
@@ -307,6 +309,23 @@ $('wpm').addEventListener('change', (e) => {
   store.set('wpm', pace.wpm);
 });
 $('wpmAuto').addEventListener('change', (e) => { pace.fixed = !e.target.checked; store.set('wpmFixed', pace.fixed); });
+
+// Reading speed test. The reading cursor is frozen while it is open, then
+// carries on from the same spot at the new speed.
+const wpmTest = setupWpmTest({ pace, store, onApply: () => { $('wpm').value = pace.wpm; $('wpmAuto').checked = !pace.fixed; render(); } });
+window.wpmTest = wpmTest; // used by the browser test
+let frozenAt = null;
+$('wpmTestBtn').addEventListener('click', () => {
+  frozenAt = cursorWords();
+  $('settings').hidden = true; $('settingsBtn').setAttribute('aria-expanded', 'false');
+  wpmTest.open();
+});
+$('wpmTest').addEventListener('close', () => {
+  if (frozenAt === null) return;
+  reader.anchor = frozenAt; reader.shownAt = performance.now(); reader.delay = 0;
+  reader.testedPage = true; // time on this page doesn't count toward learning
+  frozenAt = null;
+});
 
 $('settingsBtn').addEventListener('click', () => {
   const open = $('settings').hidden;

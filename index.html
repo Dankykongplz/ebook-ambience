@@ -6,6 +6,7 @@
 <title>Ebook Ambience</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="app/style.css">
+<link rel="stylesheet" href="app/wpm-test.css">
 </head>
 <body>
 <header class="bar">
@@ -43,8 +44,37 @@
   <label><input id="showPos" type="checkbox" checked> Mark where I'm reading</label>
   <label>Reading speed <input id="wpm" type="number" min="100" max="600" step="10" value="230"> wpm</label>
   <label><input id="wpmAuto" type="checkbox" checked> Learn my speed from page turns</label>
+  <button id="wpmTestBtn" title="Read a short passage so sound effects match your reading speed">⏱ Test my reading speed</button>
   <button id="builtinBook" hidden>Back to the Moby-Dick sample</button>
 </div>
+<dialog id="wpmTest" class="wpm-test" aria-labelledby="wpmTestHeading">
+  <button type="button" class="close" data-close aria-label="Close">✕</button>
+  <h2 id="wpmTestHeading">Learn your reading speed</h2>
+  <section data-step="intro">
+    <p>Sound effects are timed to your reading speed, so a door creaks when you reach the line about the door. Read a short passage at your normal pace, press <b>Done</b>, then answer one easy question.</p>
+    <p class="hint">Takes about a minute. Your speed now: <span id="wpmTestCurrent"></span>.</p>
+    <div class="actions"><button type="button" id="wpmTestStart" class="primary">Start reading</button></div>
+  </section>
+  <section data-step="read" hidden>
+    <h3 id="wpmTestTitle"></h3>
+    <div id="wpmTestText" class="passage"></div>
+    <div class="actions"><button type="button" id="wpmTestDone" class="primary">Done</button></div>
+  </section>
+  <section data-step="question" hidden>
+    <p id="wpmTestQuestion" class="question"></p>
+    <div id="wpmTestChoices" class="choices"></div>
+  </section>
+  <section data-step="result" hidden>
+    <p class="result">Your reading speed: <b id="wpmTestResult"></b></p>
+    <ul id="wpmTestRounds" class="hint"></ul>
+    <p id="wpmTestNote" class="note" hidden></p>
+    <label><input id="wpmTestKeepLearning" type="checkbox" checked> Keep fine-tuning from page turns</label>
+    <div class="actions">
+      <button type="button" id="wpmTestAgain">Read another passage</button>
+      <button type="button" id="wpmTestUse" class="primary">Use it</button>
+    </div>
+  </section>
+</dialog>
 <div id="notice" class="notice" role="status" title="Click to dismiss" hidden></div>
 <div id="startHint" class="start-hint" hidden>🔊 Tap anywhere to start the sound</div>
 
