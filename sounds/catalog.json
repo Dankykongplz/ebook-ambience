@@ -13,7 +13,13 @@
     "cafe": "cafe, restaurant or diner: quiet conversation and dishes",
     "birds": "daytime birdsong: woods, gardens, parks, countryside",
     "stream": "a brook, stream, river or running water nearby",
-    "night": "night outdoors in the country or a garden: crickets"
+    "night": "night outdoors in the country or a garden: crickets",
+    "campfire": "an outdoor campfire or bonfire crackling",
+    "jungle": "jungle or rainforest: dense birds, insects and dripping rain",
+    "waterfall": "a waterfall or fast, loud river",
+    "insects": "buzzing summer insects and cicadas: hot meadows, deserts, southern evenings",
+    "underwater": "being underwater or submerged",
+    "machinery": "a machine or electrical hum: labs, spaceships, engine rooms, hospitals, basements"
   },
   "oneshots": {
     "gull": "seagull calls",
@@ -53,7 +59,13 @@
     "sheets": "bedclothes or clothing rustling",
     "breathing": "soft, calm breathing close by (someone asleep or very near)",
     "snoring": "someone snoring",
-    "heartbeat": "a heartbeat, for moments of fear or closeness"
+    "heartbeat": "a heartbeat, for moments of fear or closeness",
+    "drips": "water dripping in a cave, cellar or ruin",
+    "frog": "frogs croaking",
+    "beeps": "computer or console beeps",
+    "laser": "a sci-fi laser, blaster or energy zap",
+    "metaldoor": "a heavy metal or iron door, cell door or gate clanging shut",
+    "monitor": "a hospital heart monitor beeping"
   },
   "mixes": {
     "office": "room with occasional typing",
@@ -62,6 +74,26 @@
     "tavern or inn": "crowd + fire + room, with clink and coins",
     "battlefield": "wind + crowd, with swords, armor, hooves and horse",
     "smithy": "fire + room, with anvil",
-    "bedroom": "room (plus rain or night outside if fitting), with sheets, clock, breathing or snoring"
+    "bedroom": "room (plus rain or night outside if fitting), with sheets, clock, breathing or snoring",
+    "sci-fi lab or spaceship": "machinery + room, with beeps and occasionally laser",
+    "campsite": "campfire + night (or birds by day) + a little wind",
+    "jungle": "jungle, with frog and insects",
+    "swamp or marsh": "night + insects + a little stream, with frog",
+    "meadow or field": "birds + insects + a little wind",
+    "desert": "wind + a little insects by day; wind alone at night",
+    "mountains": "wind, with gust and crow",
+    "frozen tundra or snowfield": "strong wind, with gust",
+    "beach": "waves + wind, with gull",
+    "cave": "room, reverb about 0.7, a little wind, with drips",
+    "waterfall": "waterfall + birds",
+    "hospital": "room + machinery, with monitor and footsteps",
+    "library": "room, with pages and clock",
+    "school": "crowd + room, with footsteps and door",
+    "church interior": "room, reverb about 0.7, with churchbells and footsteps",
+    "prison or dungeon": "room, reverb about 0.5, with metaldoor, footsteps and drips",
+    "mansion": "room + fire, with clock, creak and footsteps",
+    "abandoned house": "room + wind, with creak, drips and door",
+    "attic": "room + rain or wind, with creak",
+    "basement or cellar": "room + machinery, with drips"
   }
 }

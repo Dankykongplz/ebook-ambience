@@ -80,6 +80,44 @@
         "night-2083.mp3"
       ],
       "gain": 0.35
+    },
+    "campfire": {
+      "files": [
+        "campfire-181563.mp3"
+      ],
+      "gain": 0.5
+    },
+    "jungle": {
+      "files": [
+        "jungle-457447a.mp3",
+        "jungle-457447b.mp3"
+      ],
+      "gain": 0.3
+    },
+    "waterfall": {
+      "files": [
+        "waterfall-376202.mp3"
+      ],
+      "gain": 0.3
+    },
+    "insects": {
+      "files": [
+        "insects-321591.mp3",
+        "insects-554120.mp3"
+      ],
+      "gain": 0.2
+    },
+    "underwater": {
+      "files": [
+        "underwater-393819.mp3"
+      ],
+      "gain": 0.2
+    },
+    "machinery": {
+      "files": [
+        "machinery-337447.mp3"
+      ],
+      "gain": 0.25
     }
   },
   "oneshots": {
@@ -354,6 +392,44 @@
         "heartbeat-216219.mp3"
       ],
       "gain": 0.06
+    },
+    "drips": {
+      "files": [
+        "drips-139748.mp3",
+        "drips-166326.mp3"
+      ],
+      "gain": 0.12
+    },
+    "frog": {
+      "files": [
+        "frog-187201.mp3"
+      ],
+      "gain": 0.1
+    },
+    "beeps": {
+      "files": [
+        "beeps-kenney-pepSound1.mp3",
+        "beeps-kenney-threeTone1.mp3",
+        "beeps-kenney-tone1.mp3",
+        "beeps-kenney-twoTone1.mp3"
+      ],
+      "gain": 0.06
+    },
+    "laser": {
+      "files": [
+        "laser-kenney-laser1.mp3",
+        "laser-kenney-laser4.mp3",
+        "laser-kenney-phaserUp1.mp3",
+        "laser-kenney-zap1.mp3"
+      ],
+      "gain": 0.08
+    },
+    "metaldoor": {
+      "files": [
+        "metaldoor-kenneya.mp3",
+        "metaldoor-kenneyb.mp3"
+      ],
+      "gain": 0.15
     }
   }
 }
