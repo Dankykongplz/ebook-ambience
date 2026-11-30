@@ -1,0 +1,5 @@
+node_modules/
+samples/
+tests/screenshot.png
+__pycache__/
+book/scenes.generated.json

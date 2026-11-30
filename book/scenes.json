@@ -1,0 +1,288 @@
+{
+  "book": "Moby-Dick (Chapters 1-13)",
+  "version": 1,
+  "positionKey": "Each scene starts at a paragraph id (c<chapter>-p<index>) and runs until the next scene starts.",
+  "generatedBy": "Hand-tagged by Claude for the prototype, using the same schema tools/tag_scenes.py asks the API for.",
+  "scenes": [
+    {
+      "id": "manhattan-waterfront",
+      "start": "c1-p0",
+      "title": "Ishmael by the Manhattan waterfront",
+      "setting": "City waterfront, piers and wharves",
+      "timeOfDay": "afternoon",
+      "mood": "wistful",
+      "intensity": 0.3,
+      "ambience": {
+        "layers": { "waves": 0.45, "wind": 0.2, "crowd": 0.12 },
+        "oneshots": [ { "type": "gull", "every": 9 }, { "type": "bell", "every": 40 } ],
+        "reverb": 0.15
+      }
+    },
+    {
+      "id": "new-bedford-night",
+      "start": "c2-p0",
+      "title": "Walking New Bedford's dark streets",
+      "setting": "Frozen town streets near the docks",
+      "timeOfDay": "night",
+      "mood": "lonely",
+      "intensity": 0.5,
+      "ambience": {
+        "layers": { "wind": 0.75, "waves": 0.12 },
+        "oneshots": [ { "type": "footsteps", "every": 14 }, { "type": "creak", "every": 18 } ],
+        "reverb": 0.25
+      }
+    },
+    {
+      "id": "spouter-inn-entry",
+      "start": "c3-p0",
+      "title": "Inside the Spouter-Inn",
+      "setting": "Old inn, low-beamed bar room with a fire",
+      "timeOfDay": "night",
+      "mood": "uneasy",
+      "intensity": 0.4,
+      "ambience": {
+        "layers": { "fire": 0.45, "crowd": 0.25, "wind": 0.3, "room": 0.3 },
+        "oneshots": [ { "type": "creak", "every": 15 }, { "type": "clink", "every": 12 } ],
+        "reverb": 0.2
+      }
+    },
+    {
+      "id": "grampus-crew",
+      "start": "c3-p18",
+      "title": "The Grampus's crew storms the bar",
+      "setting": "Crowded, rowdy bar room",
+      "timeOfDay": "night",
+      "mood": "lively",
+      "intensity": 0.75,
+      "ambience": {
+        "layers": { "crowd": 0.8, "fire": 0.4, "wind": 0.2, "room": 0.2 },
+        "oneshots": [ { "type": "clink", "every": 4 }, { "type": "door", "every": 30 }, { "type": "footsteps", "every": 10 } ],
+        "reverb": 0.2
+      }
+    },
+    {
+      "id": "waiting-for-harpooneer",
+      "start": "c3-p22",
+      "title": "Waiting up for the harpooneer",
+      "setting": "Emptied bar room, dying fire",
+      "timeOfDay": "late night",
+      "mood": "uneasy",
+      "intensity": 0.3,
+      "ambience": {
+        "layers": { "fire": 0.25, "room": 0.4, "wind": 0.35 },
+        "oneshots": [ { "type": "creak", "every": 20 } ],
+        "reverb": 0.2
+      }
+    },
+    {
+      "id": "cold-bedroom",
+      "start": "c3-p48",
+      "title": "A cold room and a huge bed",
+      "setting": "Small unheated upstairs bedroom",
+      "timeOfDay": "midnight",
+      "mood": "uneasy",
+      "intensity": 0.3,
+      "ambience": {
+        "layers": { "room": 0.45, "wind": 0.3 },
+        "oneshots": [ { "type": "creak", "every": 25 } ],
+        "reverb": 0.1
+      }
+    },
+    {
+      "id": "queequeg-enters",
+      "start": "c3-p54",
+      "title": "The harpooneer comes to bed",
+      "setting": "Dark bedroom by candle and pipe smoke",
+      "timeOfDay": "midnight",
+      "mood": "tense",
+      "intensity": 0.75,
+      "ambience": {
+        "layers": { "room": 0.4, "wind": 0.35 },
+        "oneshots": [ { "type": "creak", "every": 9 }, { "type": "footsteps", "every": 20 } ],
+        "reverb": 0.1
+      }
+    },
+    {
+      "id": "never-slept-better",
+      "start": "c3-p65",
+      "title": "The landlord sorts it out",
+      "setting": "Bedroom, tension released",
+      "timeOfDay": "midnight",
+      "mood": "warm",
+      "intensity": 0.2,
+      "ambience": {
+        "layers": { "room": 0.35, "wind": 0.2 },
+        "oneshots": [],
+        "reverb": 0.1
+      }
+    },
+    {
+      "id": "morning-counterpane",
+      "start": "c4-p0",
+      "title": "Waking under Queequeg's arm",
+      "setting": "Bedroom at dawn, narrow street outside",
+      "timeOfDay": "dawn",
+      "mood": "calm",
+      "intensity": 0.2,
+      "ambience": {
+        "layers": { "room": 0.35, "wind": 0.1, "crowd": 0.05 },
+        "oneshots": [ { "type": "footsteps", "every": 30 }, { "type": "bell", "every": 60 } ],
+        "reverb": 0.1
+      }
+    },
+    {
+      "id": "breakfast",
+      "start": "c5-p0",
+      "title": "An awkward, silent breakfast",
+      "setting": "Inn dining room full of whalemen",
+      "timeOfDay": "morning",
+      "mood": "calm",
+      "intensity": 0.3,
+      "ambience": {
+        "layers": { "crowd": 0.2, "fire": 0.3, "room": 0.3 },
+        "oneshots": [ { "type": "clink", "every": 5 } ],
+        "reverb": 0.15
+      }
+    },
+    {
+      "id": "the-street",
+      "start": "c6-p0",
+      "title": "New Bedford's harbor streets",
+      "setting": "Busy seaport streets near the docks",
+      "timeOfDay": "day",
+      "mood": "lively",
+      "intensity": 0.45,
+      "ambience": {
+        "layers": { "crowd": 0.45, "waves": 0.25, "wind": 0.2 },
+        "oneshots": [ { "type": "gull", "every": 8 }, { "type": "footsteps", "every": 6 }, { "type": "bell", "every": 45 } ],
+        "reverb": 0.1
+      }
+    },
+    {
+      "id": "whalemans-chapel",
+      "start": "c7-p0",
+      "title": "The Whaleman's Chapel in a sleet storm",
+      "setting": "Hushed chapel with marble memorial tablets, storm outside",
+      "timeOfDay": "morning",
+      "mood": "solemn",
+      "intensity": 0.5,
+      "ambience": {
+        "layers": { "wind": 0.5, "rain": 0.45, "room": 0.3 },
+        "oneshots": [ { "type": "creak", "every": 25 } ],
+        "reverb": 0.65
+      }
+    },
+    {
+      "id": "father-mapple",
+      "start": "c8-p0",
+      "title": "Father Mapple climbs the pulpit",
+      "setting": "Chapel, ship-like pulpit",
+      "timeOfDay": "morning",
+      "mood": "solemn",
+      "intensity": 0.45,
+      "ambience": {
+        "layers": { "wind": 0.45, "rain": 0.4, "room": 0.3 },
+        "oneshots": [ { "type": "door", "every": 90 }, { "type": "creak", "every": 15 } ],
+        "reverb": 0.65
+      }
+    },
+    {
+      "id": "jonah-storm",
+      "start": "c9-p14",
+      "title": "The sermon: Jonah's ship in the storm",
+      "setting": "Chapel, as the sermon conjures a ship in a tempest",
+      "timeOfDay": "morning",
+      "mood": "dread",
+      "intensity": 0.9,
+      "ambience": {
+        "layers": { "wind": 0.85, "rain": 0.6, "waves": 0.55 },
+        "oneshots": [ { "type": "thunder", "every": 18 }, { "type": "creak", "every": 7 } ],
+        "reverb": 0.55
+      }
+    },
+    {
+      "id": "sermon-close",
+      "start": "c9-p21",
+      "title": "The sermon's quiet ending",
+      "setting": "Chapel after the storm in the sermon passes",
+      "timeOfDay": "morning",
+      "mood": "solemn",
+      "intensity": 0.35,
+      "ambience": {
+        "layers": { "wind": 0.4, "rain": 0.3, "room": 0.3 },
+        "oneshots": [],
+        "reverb": 0.7
+      }
+    },
+    {
+      "id": "fireside-friendship",
+      "start": "c10-p0",
+      "title": "By the fire with Queequeg",
+      "setting": "Quiet inn room, low fire, storm booming outside",
+      "timeOfDay": "evening",
+      "mood": "warm",
+      "intensity": 0.3,
+      "ambience": {
+        "layers": { "fire": 0.6, "wind": 0.35, "room": 0.2 },
+        "oneshots": [ { "type": "creak", "every": 30 } ],
+        "reverb": 0.1
+      }
+    },
+    {
+      "id": "nightgown",
+      "start": "c10-p7",
+      "title": "Talking late in bed",
+      "setting": "Chilly bedroom, no fire",
+      "timeOfDay": "night",
+      "mood": "warm",
+      "intensity": 0.2,
+      "ambience": {
+        "layers": { "room": 0.4, "wind": 0.25 },
+        "oneshots": [],
+        "reverb": 0.1
+      }
+    },
+    {
+      "id": "to-the-wharf",
+      "start": "c13-p0",
+      "title": "Wheeling the barrow to the wharf",
+      "setting": "Town streets down to the wharf",
+      "timeOfDay": "morning",
+      "mood": "lively",
+      "intensity": 0.4,
+      "ambience": {
+        "layers": { "crowd": 0.3, "waves": 0.3, "wind": 0.2 },
+        "oneshots": [ { "type": "gull", "every": 8 }, { "type": "footsteps", "every": 5 } ],
+        "reverb": 0.1
+      }
+    },
+    {
+      "id": "schooner-moss",
+      "start": "c13-p4",
+      "title": "Aboard the schooner Moss",
+      "setting": "Small schooner sailing into open water",
+      "timeOfDay": "day",
+      "mood": "exhilarated",
+      "intensity": 0.6,
+      "ambience": {
+        "layers": { "waves": 0.7, "wind": 0.5 },
+        "oneshots": [ { "type": "gull", "every": 10 }, { "type": "creak", "every": 6 } ],
+        "reverb": 0.05
+      }
+    },
+    {
+      "id": "boom-overboard",
+      "start": "c13-p13",
+      "title": "The boom breaks loose, a man overboard",
+      "setting": "Schooner deck in a strong wind",
+      "timeOfDay": "day",
+      "mood": "tense",
+      "intensity": 0.9,
+      "ambience": {
+        "layers": { "waves": 0.85, "wind": 0.8 },
+        "oneshots": [ { "type": "creak", "every": 3 }, { "type": "footsteps", "every": 5 } ],
+        "reverb": 0.05
+      }
+    }
+  ]
+}
