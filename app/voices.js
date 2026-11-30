@@ -195,8 +195,13 @@ export class VoiceLayer {
     if (line.pitch) fx.pitch = line.pitch;
     const t = ctx.currentTime + 0.05;
 
+    // Kokoro's output can touch full scale; level every line to the same peak.
+    let peak = 0;
+    for (let i = 0; i < samples.length; i++) { const a = Math.abs(samples[i]); if (a > peak) peak = a; }
+    const scale = peak > 0 ? 0.7 / peak : 1;
     const buf = ctx.createBuffer(1, samples.length, rate);
-    buf.copyToChannel(samples, 0);
+    const ch = buf.getChannelData(0);
+    for (let i = 0; i < samples.length; i++) ch[i] = samples[i] * scale;
     const src = ctx.createBufferSource(); src.buffer = buf; src.playbackRate.value = fx.pitch;
     const dur = buf.duration / fx.pitch;
 
