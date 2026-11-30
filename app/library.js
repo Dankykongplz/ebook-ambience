@@ -174,7 +174,7 @@ async function load() {
       key: saved.sha.slice(0, 16),
       fileName: saved.name,
       epub: saved.epub,
-      scenesDoc: side ? { scenes: side.scenes.length ? side.scenes : [UNTAGGED_SCENE], cues: side.cues || [] } : { scenes: [UNTAGGED_SCENE], cues: [] },
+      scenesDoc: side ? { scenes: side.scenes.length ? side.scenes : [UNTAGGED_SCENE], cues: side.cues || [], voices: side.voices || [] } : { scenes: [UNTAGGED_SCENE], cues: [] },
       scoreCues: side?.score?.cues || [],
       tagged: !!side,
       autoTagged: !!side?.auto,

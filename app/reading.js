@@ -33,7 +33,7 @@ export function decorate(doc, scenesDoc) {
     if (!hit) { p.insertBefore(el, p.firstChild); return el; }
     const range = doc.createRange();
     range.setStart(hit.node, hit.offset);
-    if (el.dataset.cue !== undefined && hit.whole) {
+    if (el.dataset.wrap !== undefined && hit.whole) {
       range.setEnd(hit.node, hit.offset + phrase.length);
       range.surroundContents(el); // wrap the phrase so it can be tapped
     } else {
@@ -45,12 +45,17 @@ export function decorate(doc, scenesDoc) {
     const el = doc.createElement('span'); el.className = 'scene-mark'; el.dataset.scene = s.id; return el;
   }));
   (scenesDoc.cues || []).forEach((c, i) => put(c.at, c.phrase, () => {
-    const el = doc.createElement('span'); el.className = 'cue'; el.dataset.cue = String(i);
+    const el = doc.createElement('span'); el.className = 'cue'; el.dataset.cue = String(i); el.dataset.wrap = '';
     el.title = `Sound: ${c.sound} (tap to play)`; return el;
+  }));
+  (scenesDoc.voices || []).forEach((v, i) => put(v.at, v.phrase, () => {
+    const el = doc.createElement('span'); el.className = 'voice'; el.dataset.voice = String(i); el.dataset.wrap = '';
+    el.title = 'Spoken aloud (tap to hear)'; return el;
   }));
   const style = doc.createElement('style');
   style.textContent = `
     body.show-cues .cue { text-decoration: underline dotted rgba(47,93,98,.55); text-underline-offset: 3px; cursor: pointer; }
+    body.show-cues .voice { text-decoration: underline dotted rgba(122,72,140,.6); text-underline-offset: 3px; cursor: pointer; }
     body.show-pos p.reading { box-shadow: -10px 0 0 -6px rgba(47,93,98,.55); }
     p { transition: box-shadow .6s; }`;
   doc.head.appendChild(style);
@@ -85,12 +90,14 @@ export function analyzePage(rendition, loc) {
 
   const markers = [];
   let sceneAtStart = null;
-  for (const el of doc.querySelectorAll('.scene-mark, .cue')) {
+  for (const el of doc.querySelectorAll('.scene-mark, .cue, .voice')) {
     if (el.classList.contains('scene-mark') && before(el)) sceneAtStart = el.dataset.scene;
     if (!onPage(el)) continue;
     markers.push(el.dataset.scene
       ? { kind: 'scene', id: el.dataset.scene, pos: posOf(el), el }
-      : { kind: 'cue', index: +el.dataset.cue, pos: posOf(el), el });
+      : el.dataset.voice !== undefined
+        ? { kind: 'voice', index: +el.dataset.voice, pos: posOf(el), el }
+        : { kind: 'cue', index: +el.dataset.cue, pos: posOf(el), el });
   }
   const paragraphs = [...doc.querySelectorAll('p[data-pid]')]
     .filter((p) => page.intersectsNode(p))

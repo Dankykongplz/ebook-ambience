@@ -171,6 +171,28 @@ Cues are listed separately and play one sound when the reader reaches the phrase
 "cues": [ { "at": "c3-p19", "phrase": "the door was flung open", "sound": "door" } ]
 ```
 
+Spoken words are a few words from the book said aloud by an AI voice, with an
+effect, when the reader reaches them (`app/voices.js`). Keep them rare, a
+couple per chapter at most:
+
+```json
+"voices": [ { "at": "c1-p0", "phrase": "Call me Ishmael", "voice": "deep", "effect": "distant" } ]
+```
+
+  - `say` (optional) is what gets spoken when it differs from `phrase`.
+  - `voice`: `woman`, `man`, `soft` (breathy, good for whispers), `deep`, `girl`,
+    `british-woman`, `british-man`, `old`, or any Kokoro voice id such as `af_bella`.
+  - `effect`: `distant` (far off, long reverb), `whisper` (close, drifts across your
+    ears), `echo`, `wall` (muffled, through a wall), `radio`, `inside` (in your head).
+  - Optional `pitch` (playback rate, e.g. 0.9 is deeper), `gain`, `pan`.
+
+The voice is [Kokoro](https://github.com/hexgrad/kokoro) (Apache-2.0) running in
+the browser through kokoro-js (`app/vendor/kokoro.web.js`) in a worker. Its model
+(about 90 MB) downloads from Hugging Face the first time a book with spoken words
+opens and is then cached by the browser. Where it can't run, the browser's own
+speech says the words without effects. Settings has a Spoken words switch and a
+Voice volume. `?voice=test` uses a synthetic murmur instead (for tests).
+
 Paragraph ids plus a verbatim phrase keep the sidecar independent of screen size and font. They are
 also easy for an LLM to cite. The EPUB stays a normal EPUB: the reader numbers
 paragraphs as each chapter loads (`app/library.js`, `assignParagraphIds`):
