@@ -1,0 +1,9 @@
+{
+  "note": "Copy to manifest.json and list one loop per mood, or a low/high pair. Moods left out keep the synthesized music.",
+  "moods": {
+    "ominous": { "low": "ominous-low.ogg", "high": "ominous-high.ogg" },
+    "tense": { "low": "tense-low.ogg", "high": "tense-high.ogg" },
+    "warm": "warm.ogg",
+    "relief": "relief.ogg"
+  }
+}

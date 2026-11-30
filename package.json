@@ -6,7 +6,9 @@
   "scripts": {
     "start": "python3 -m http.server 8000",
     "test": "node tests/smoke.mjs http://localhost:8000",
-    "samples": "node tools/record_samples.mjs http://localhost:8000 samples 15"
+    "samples": "node tools/record_samples.mjs http://localhost:8000 samples 15",
+    "test:score": "node tests/score.mjs http://localhost:8000",
+    "samples:score": "node tools/record_score_samples.mjs http://localhost:8000 samples/score 14"
   },
   "devDependencies": {
     "playwright": "^1.63.0"

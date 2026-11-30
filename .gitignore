@@ -3,3 +3,4 @@ samples/
 tests/screenshot.png
 __pycache__/
 book/scenes.generated.json
+tests/score-screenshot.png

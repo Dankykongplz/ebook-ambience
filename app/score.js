@@ -1,0 +1,95 @@
+// Score layer wiring. Self-contained: main.js only needs `import './score.js';`.
+//
+// - Loads book/score.json (mood cues keyed by paragraph id).
+// - Listens for the reader's `reading:paragraph` event ({ detail: { id } })
+//   and hands the matching cue to the ScoreEngine.
+// - Pauses when the reader goes idle, following window.ambience's idle state.
+// - Adds its own controls: a Score button in the header and a score volume
+//   slider in the settings panel. Settings are remembered in the browser.
+
+import { ScoreEngine } from './score-engine.js';
+
+const STORE = 'ebook-ambience:score:';
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(STORE + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(STORE + k, JSON.stringify(v)); } catch { /* private mode */ } },
+};
+
+const parsePos = (id) => { const m = /^c(\d+)-p(\d+)$/.exec(id || ''); return m ? [+m[1], +m[2]] : null; };
+const atOrBefore = (a, b) => a[0] < b[0] || (a[0] === b[0] && a[1] <= b[1]);
+
+// The cue in effect at a paragraph: the last cue that starts at or before it.
+export function cueAt(cues, paraId) {
+  const pos = parsePos(paraId);
+  if (!pos) return cues[0] || null;
+  let found = null;
+  for (const c of cues) {
+    const s = parsePos(c.start);
+    if (s && atOrBefore(s, pos) && (!found || atOrBefore(parsePos(found.start), s))) found = c;
+  }
+  return found || cues[0] || null;
+}
+
+const score = new ScoreEngine();
+window.score = score; // console and tests
+
+const cues = await fetch('book/score.json').then((r) => r.json()).then((d) => d.cues).catch(() => []);
+let lastPara = null;
+
+export function setParagraph(id) {
+  lastPara = id;
+  score.para = id;
+  score.setCue(cueAt(cues, id));
+}
+
+window.addEventListener('reading:paragraph', (e) => setParagraph(e.detail?.id));
+// Pause when the reader goes idle: follow the ambience engine's idle state
+// (it tracks page turns, taps and tab switches even while ambience is off).
+// window.ambience is created after this module runs, so wait for it.
+const follow = setInterval(() => {
+  const amb = window.ambience;
+  if (!amb?.onChange) return;
+  clearInterval(follow);
+  amb.onChange((st) => score.setActive(st.active !== false));
+  score.setActive(amb.active !== false);
+}, 300);
+setTimeout(() => clearInterval(follow), 30000);
+
+// ---------- controls ----------
+const controls = document.querySelector('.controls');
+const btn = document.createElement('button');
+btn.id = 'scoreBtn'; btn.className = 'sound off'; btn.title = 'Turn the mood music score on or off';
+controls?.insertBefore(btn, document.getElementById('settingsBtn'));
+
+const settings = document.getElementById('settings');
+const row = document.createElement('label');
+row.className = 'vol';
+row.innerHTML = 'Score volume <input id="scoreVolume" type="range" min="0" max="1" step="0.01" aria-label="Score volume">';
+settings?.prepend(row);
+const vol = row.querySelector('input');
+vol.value = store.get('volume', 0.5);
+score.setVolume(+vol.value);
+vol.addEventListener('input', () => { score.setVolume(+vol.value); store.set('volume', +vol.value); });
+
+btn.addEventListener('click', async () => {
+  await score.setEnabled(!score.enabled);
+});
+
+function render() {
+  const s = score.status();
+  btn.textContent = s.enabled ? '🎼 Score on' : '🎼 Score off';
+  btn.classList.toggle('on', s.enabled); btn.classList.toggle('off', !s.enabled);
+  btn.setAttribute('aria-pressed', String(s.enabled));
+  const card = document.getElementById('sceneTags');
+  if (!card) return;
+  let tag = document.getElementById('scoreTag');
+  if (!tag) { tag = document.createElement('span'); tag.id = 'scoreTag'; tag.className = 'tag score-tag'; }
+  if (!tag.isConnected) card.appendChild(tag); // the reader re-renders the tag list on page turns
+  tag.textContent = s.mood ? `♪ ${s.mood} ${Math.round((s.intensity ?? 0) * 100)}%${s.pending ? ` → ${s.pending}` : ''}` : '♪ –';
+}
+score.onChange(render);
+// The reader rewrites the scene tags on every page turn; put ours back.
+const tags = document.getElementById('sceneTags');
+if (tags) new MutationObserver(() => { if (!document.getElementById('scoreTag')) render(); }).observe(tags, { childList: true });
+render();
+if (lastPara === null) setParagraph(null);

@@ -1,0 +1,522 @@
+{
+ "book": "Moby-Dick (Chapters 1-13)",
+ "version": 1,
+ "positionKey": "Each cue starts at a paragraph id (c<chapter>-p<index>) and lasts until the next cue starts. Kept separate from scenes.json so the score and the ambience can be tagged and tuned independently.",
+ "moods": {
+  "neutral": "Plain narration, nothing pressing",
+  "ominous": "Foreboding, dark, something is wrong",
+  "tense": "Danger or conflict happening now",
+  "relief": "Tension released, safety, resolution",
+  "warm": "Friendship, comfort, affection",
+  "melancholy": "Sadness, loss, loneliness",
+  "wonder": "Awe, the sea, the sublime, exhilaration",
+  "playful": "Comedy, banter, lightness"
+ },
+ "generatedBy": "Hand-tagged by Claude from the paragraph text for the prototype.",
+ "cues": [
+  {
+   "start": "c1-p0",
+   "mood": "melancholy",
+   "intensity": 0.3,
+   "why": "Call me Ishmael. Some years ago--never mind how long precisely--having\u2026"
+  },
+  {
+   "start": "c1-p1",
+   "mood": "neutral",
+   "intensity": 0.3,
+   "why": "There now is your insular city of the Manhattoes, belted round by whar\u2026"
+  },
+  {
+   "start": "c1-p5",
+   "mood": "wonder",
+   "intensity": 0.4,
+   "why": "But here is an artist. He desires to paint you the dreamiest, shadiest\u2026"
+  },
+  {
+   "start": "c1-p6",
+   "mood": "playful",
+   "intensity": 0.3,
+   "why": "Now, when I say that I am in the habit of going to sea whenever I begi\u2026"
+  },
+  {
+   "start": "c1-p13",
+   "mood": "wonder",
+   "intensity": 0.6,
+   "why": "Chief among these motives was the overwhelming idea of the great whale\u2026"
+  },
+  {
+   "start": "c1-p14",
+   "mood": "ominous",
+   "intensity": 0.5,
+   "why": "By reason of these things, then, the whaling voyage was welcome; the g\u2026"
+  },
+  {
+   "start": "c2-p0",
+   "mood": "neutral",
+   "intensity": 0.3,
+   "why": "I stuffed a shirt or two into my old carpet-bag, tucked it under my ar\u2026"
+  },
+  {
+   "start": "c2-p3",
+   "mood": "melancholy",
+   "intensity": 0.45,
+   "why": "With halting steps I paced the streets, and passed the sign of \"The Cr\u2026"
+  },
+  {
+   "start": "c2-p4",
+   "mood": "ominous",
+   "intensity": 0.55,
+   "why": "Such dreary streets! blocks of blackness, not houses, on either hand,\u2026"
+  },
+  {
+   "start": "c2-p5",
+   "mood": "ominous",
+   "intensity": 0.65,
+   "why": "It seemed the great Black Parliament sitting in Tophet. A hundred blac\u2026"
+  },
+  {
+   "start": "c2-p8",
+   "mood": "melancholy",
+   "intensity": 0.45,
+   "why": "It was a queer sort of place--a gable-ended old house, one side palsie\u2026"
+  },
+  {
+   "start": "c2-p11",
+   "mood": "relief",
+   "intensity": 0.3,
+   "why": "But no more of this blubbering now, we are going a-whaling, and there\u2026"
+  },
+  {
+   "start": "c3-p0",
+   "mood": "ominous",
+   "intensity": 0.4,
+   "why": "Entering that gable-ended Spouter-Inn, you found yourself in a wide, l\u2026"
+  },
+  {
+   "start": "c3-p4",
+   "mood": "neutral",
+   "intensity": 0.35,
+   "why": "Crossing this dusky entry, and on through yon low-arched way--cut thro\u2026"
+  },
+  {
+   "start": "c3-p11",
+   "mood": "playful",
+   "intensity": 0.35,
+   "why": "\"My boy,\" said the landlord, \"you'll have the nightmare to a dead sart\u2026"
+  },
+  {
+   "start": "c3-p16",
+   "mood": "tense",
+   "intensity": 0.3,
+   "why": "I could not help it, but I began to feel suspicious of this \"dark comp\u2026"
+  },
+  {
+   "start": "c3-p17",
+   "mood": "neutral",
+   "intensity": 0.25,
+   "why": "Supper over, the company went back to the bar-room, when, knowing not\u2026"
+  },
+  {
+   "start": "c3-p18",
+   "mood": "playful",
+   "intensity": 0.6,
+   "why": "Presently a rioting noise was heard without. Starting up, the landlord\u2026"
+  },
+  {
+   "start": "c3-p21",
+   "mood": "melancholy",
+   "intensity": 0.35,
+   "why": "I observed, however, that one of them held somewhat aloof, and though\u2026"
+  },
+  {
+   "start": "c3-p22",
+   "mood": "neutral",
+   "intensity": 0.25,
+   "why": "It was now about nine o'clock, and the room seeming almost supernatura\u2026"
+  },
+  {
+   "start": "c3-p23",
+   "mood": "playful",
+   "intensity": 0.3,
+   "why": "No man prefers to sleep two in a bed. In fact, you would a good deal r\u2026"
+  },
+  {
+   "start": "c3-p31",
+   "mood": "tense",
+   "intensity": 0.35,
+   "why": "\"Landlord! said I, \"what sort of a chap is he--does he always keep suc\u2026"
+  },
+  {
+   "start": "c3-p32",
+   "mood": "playful",
+   "intensity": 0.4,
+   "why": "The landlord chuckled again with his lean chuckle, and seemed to be mi\u2026"
+  },
+  {
+   "start": "c3-p43",
+   "mood": "tense",
+   "intensity": 0.45,
+   "why": "\"Landlord,\" said I, going up to him as cool as Mt. Hecla in a snow-sto\u2026"
+  },
+  {
+   "start": "c3-p45",
+   "mood": "ominous",
+   "intensity": 0.4,
+   "why": "This account cleared up the otherwise unaccountable mystery, and showe\u2026"
+  },
+  {
+   "start": "c3-p47",
+   "mood": "neutral",
+   "intensity": 0.25,
+   "why": "\"He pays reg'lar,\" was the rejoinder. \"But come, it's getting dreadful\u2026"
+  },
+  {
+   "start": "c3-p51",
+   "mood": "ominous",
+   "intensity": 0.45,
+   "why": "But what is this on the chest? I took it up, and held it close to the\u2026"
+  },
+  {
+   "start": "c3-p53",
+   "mood": "tense",
+   "intensity": 0.4,
+   "why": "Whether that mattress was stuffed with corn-cobs or broken crockery, t\u2026"
+  },
+  {
+   "start": "c3-p54",
+   "mood": "tense",
+   "intensity": 0.6,
+   "why": "Lord save me, thinks I, that must be the harpooneer, the infernal head\u2026"
+  },
+  {
+   "start": "c3-p56",
+   "mood": "ominous",
+   "intensity": 0.7,
+   "why": "Meanwhile, he continued the business of undressing, and at last showed\u2026"
+  },
+  {
+   "start": "c3-p60",
+   "mood": "tense",
+   "intensity": 0.9,
+   "why": "But the interval I spent in deliberating what to say, was a fatal one.\u2026"
+  },
+  {
+   "start": "c3-p65",
+   "mood": "relief",
+   "intensity": 0.7,
+   "why": "\"Don't be afraid now,\" said he, grinning again, \"Queequeg here wouldn'\u2026"
+  },
+  {
+   "start": "c3-p69",
+   "mood": "warm",
+   "intensity": 0.35,
+   "why": "\"You gettee in,\" he added, motioning to me with his tomahawk, and thro\u2026"
+  },
+  {
+   "start": "c3-p73",
+   "mood": "relief",
+   "intensity": 0.4,
+   "why": "I turned in, and never slept better in my life.\u2026"
+  },
+  {
+   "start": "c4-p0",
+   "mood": "warm",
+   "intensity": 0.3,
+   "why": "Upon waking next morning about daylight, I found Queequeg's arm thrown\u2026"
+  },
+  {
+   "start": "c4-p1",
+   "mood": "ominous",
+   "intensity": 0.4,
+   "why": "My sensations were strange. Let me try to explain them. When I was a c\u2026"
+  },
+  {
+   "start": "c4-p3",
+   "mood": "wonder",
+   "intensity": 0.3,
+   "why": "Now, take away the awful fear, and my sensations at feeling the supern\u2026"
+  },
+  {
+   "start": "c4-p4",
+   "mood": "playful",
+   "intensity": 0.4,
+   "why": "He commenced dressing at top by donning his beaver hat, a very tall on\u2026"
+  },
+  {
+   "start": "c5-p5",
+   "mood": "neutral",
+   "intensity": 0.3,
+   "why": "They say that men who have seen the world, thereby become quite at eas\u2026"
+  },
+  {
+   "start": "c6-p0",
+   "mood": "wonder",
+   "intensity": 0.4,
+   "why": "If I had been astonished at first catching a glimpse of so outlandish\u2026"
+  },
+  {
+   "start": "c6-p3",
+   "mood": "playful",
+   "intensity": 0.35,
+   "why": "No town-bred dandy will compare with a country-bred one--I mean a down\u2026"
+  },
+  {
+   "start": "c6-p4",
+   "mood": "warm",
+   "intensity": 0.35,
+   "why": "But think not that this famous town has only harpooneers, cannibals, a\u2026"
+  },
+  {
+   "start": "c6-p7",
+   "mood": "warm",
+   "intensity": 0.45,
+   "why": "In summer time, the town is sweet to see; full of fine maples--long av\u2026"
+  },
+  {
+   "start": "c7-p0",
+   "mood": "melancholy",
+   "intensity": 0.4,
+   "why": "In this same New Bedford there stands a Whaleman's Chapel, and few are\u2026"
+  },
+  {
+   "start": "c7-p2",
+   "mood": "melancholy",
+   "intensity": 0.6,
+   "why": "SACRED TO THE MEMORY OF JOHN TALBOT, Who, at the age of eighteen, was\u2026"
+  },
+  {
+   "start": "c7-p6",
+   "mood": "melancholy",
+   "intensity": 0.7,
+   "why": "Oh! ye whose dead lie buried beneath the green grass; who standing amo\u2026"
+  },
+  {
+   "start": "c7-p8",
+   "mood": "relief",
+   "intensity": 0.35,
+   "why": "But Faith, like a jackal, feeds among the tombs, and even from these d\u2026"
+  },
+  {
+   "start": "c7-p9",
+   "mood": "ominous",
+   "intensity": 0.45,
+   "why": "It needs scarcely to be told, with what feelings, on the eve of a Nant\u2026"
+  },
+  {
+   "start": "c8-p0",
+   "mood": "neutral",
+   "intensity": 0.35,
+   "why": "I had not been seated very long ere a man of a certain venerable robus\u2026"
+  },
+  {
+   "start": "c8-p6",
+   "mood": "wonder",
+   "intensity": 0.4,
+   "why": "What could be more full of meaning?--for the pulpit is ever this earth\u2026"
+  },
+  {
+   "start": "c9-p0",
+   "mood": "neutral",
+   "intensity": 0.35,
+   "why": "Father Mapple rose, and in a mild voice of unassuming authority ordere\u2026"
+  },
+  {
+   "start": "c9-p3",
+   "mood": "ominous",
+   "intensity": 0.5,
+   "why": "This ended, in prolonged solemn tones, like the continual tolling of a\u2026"
+  },
+  {
+   "start": "c9-p4",
+   "mood": "ominous",
+   "intensity": 0.75,
+   "why": "\"The ribs and terrors in the whale, Arched over me a dismal gloom, Whi\u2026"
+  },
+  {
+   "start": "c9-p6",
+   "mood": "relief",
+   "intensity": 0.6,
+   "why": "\"In black distress, I called my God, When I could scarce believe him m\u2026"
+  },
+  {
+   "start": "c9-p7",
+   "mood": "wonder",
+   "intensity": 0.75,
+   "why": "\"With speed he flew to my relief, As on a radiant dolphin borne; Awful\u2026"
+  },
+  {
+   "start": "c9-p9",
+   "mood": "neutral",
+   "intensity": 0.4,
+   "why": "Nearly all joined in singing this hymn, which swelled high above the h\u2026"
+  },
+  {
+   "start": "c9-p10",
+   "mood": "ominous",
+   "intensity": 0.45,
+   "why": "\"Shipmates, this book, containing only four chapters--four yarns--is o\u2026"
+  },
+  {
+   "start": "c9-p14",
+   "mood": "tense",
+   "intensity": 0.6,
+   "why": "\"Screwed at its axis against the side, a swinging lamp slightly oscill\u2026"
+  },
+  {
+   "start": "c9-p16",
+   "mood": "tense",
+   "intensity": 0.85,
+   "why": "\"And now the time of tide has come; the ship casts off her cables; and\u2026"
+  },
+  {
+   "start": "c9-p17",
+   "mood": "ominous",
+   "intensity": 0.9,
+   "why": "\"Terrors upon terrors run shouting through his soul. In all his cringi\u2026"
+  },
+  {
+   "start": "c9-p19",
+   "mood": "relief",
+   "intensity": 0.6,
+   "why": "\"And now behold Jonah taken up as an anchor and dropped into the sea;\u2026"
+  },
+  {
+   "start": "c9-p20",
+   "mood": "tense",
+   "intensity": 0.7,
+   "why": "While he was speaking these words, the howling of the shrieking, slant\u2026"
+  },
+  {
+   "start": "c9-p21",
+   "mood": "neutral",
+   "intensity": 0.3,
+   "why": "There now came a lull in his look, as he silently turned over the leav\u2026"
+  },
+  {
+   "start": "c9-p23",
+   "mood": "ominous",
+   "intensity": 0.55,
+   "why": "\"Shipmates, God has laid but one hand upon you; both his hands press u\u2026"
+  },
+  {
+   "start": "c9-p25",
+   "mood": "wonder",
+   "intensity": 0.8,
+   "why": "He dropped and fell away from himself for a moment; then lifting his f\u2026"
+  },
+  {
+   "start": "c9-p26",
+   "mood": "relief",
+   "intensity": 0.35,
+   "why": "He said no more, but slowly waving a benediction, covered his face wit\u2026"
+  },
+  {
+   "start": "c10-p0",
+   "mood": "neutral",
+   "intensity": 0.3,
+   "why": "Returning to the Spouter-Inn from the Chapel, I found Queequeg there q\u2026"
+  },
+  {
+   "start": "c10-p2",
+   "mood": "warm",
+   "intensity": 0.35,
+   "why": "With much interest I sat watching him. Savage though he was, and hideo\u2026"
+  },
+  {
+   "start": "c10-p4",
+   "mood": "warm",
+   "intensity": 0.5,
+   "why": "As I sat there in that now lonely room; the fire burning low, in that\u2026"
+  },
+  {
+   "start": "c10-p8",
+   "mood": "neutral",
+   "intensity": 0.3,
+   "why": "I was a good Christian; born and bred in the bosom of the infallible P\u2026"
+  },
+  {
+   "start": "c10-p9",
+   "mood": "warm",
+   "intensity": 0.45,
+   "why": "How it is I know not; but there is no place like a bed for confidentia\u2026"
+  },
+  {
+   "start": "c11-p2",
+   "mood": "wonder",
+   "intensity": 0.3,
+   "why": "We had been sitting in this crouching manner for some time, when all a\u2026"
+  },
+  {
+   "start": "c11-p3",
+   "mood": "warm",
+   "intensity": 0.35,
+   "why": "Whether it was that this undulating tester rolled the savage away to f\u2026"
+  },
+  {
+   "start": "c12-p0",
+   "mood": "wonder",
+   "intensity": 0.45,
+   "why": "Queequeg was a native of Rokovoko, an island far away to the West and\u2026"
+  },
+  {
+   "start": "c12-p2",
+   "mood": "tense",
+   "intensity": 0.5,
+   "why": "A Sag Harbor ship visited his father's bay, and Queequeg sought a pass\u2026"
+  },
+  {
+   "start": "c12-p4",
+   "mood": "melancholy",
+   "intensity": 0.4,
+   "why": "And thus an old idolator at heart, he yet lived among these Christians\u2026"
+  },
+  {
+   "start": "c12-p6",
+   "mood": "warm",
+   "intensity": 0.4,
+   "why": "I asked him what might be his immediate purpose, touching his future m\u2026"
+  },
+  {
+   "start": "c13-p0",
+   "mood": "neutral",
+   "intensity": 0.3,
+   "why": "Next morning, Monday, after disposing of the embalmed head to a barber\u2026"
+  },
+  {
+   "start": "c13-p1",
+   "mood": "playful",
+   "intensity": 0.35,
+   "why": "We borrowed a wheelbarrow, and embarking our things, including my own\u2026"
+  },
+  {
+   "start": "c13-p4",
+   "mood": "wonder",
+   "intensity": 0.5,
+   "why": "At last, passage paid, and luggage safe, we stood on board the schoone\u2026"
+  },
+  {
+   "start": "c13-p5",
+   "mood": "wonder",
+   "intensity": 0.65,
+   "why": "Gaining the more open water, the bracing breeze waxed fresh; the littl\u2026"
+  },
+  {
+   "start": "c13-p7",
+   "mood": "tense",
+   "intensity": 0.55,
+   "why": "\"Capting! Capting! yelled the bumpkin, running towards that officer; \"\u2026"
+  },
+  {
+   "start": "c13-p13",
+   "mood": "tense",
+   "intensity": 0.9,
+   "why": "But it so happened just then, that it was high time for the Captain to\u2026"
+  },
+  {
+   "start": "c13-p14",
+   "mood": "relief",
+   "intensity": 0.55,
+   "why": "Was there ever such unconsciousness? He did not seem to think that he\u2026"
+  }
+ ]
+}

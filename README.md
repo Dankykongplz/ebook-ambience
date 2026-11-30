@@ -160,6 +160,35 @@ bed levels. That makes crossfades smooth and cheap.
 The mood layer is a soft detuned chord per mood. For example, `dread` is a low
 tritone with slow tremolo and `warm` is an open G major.
 
+## Musical score (`app/score.js`, `app/score-engine.js`, `book/score.json`)
+
+A second, independent music layer that follows the emotional tone of the
+paragraph you are reading. It has its own **🎼 Score** button in the header and
+a **Score volume** slider in settings, so it can be on while ambience is off
+and the other way round.
+
+- `book/score.json` holds mood cues keyed by paragraph id, like scenes but
+  finer grained (84 cues in chapters 1 to 13): `{ "start": "c3-p60", "mood":
+  "tense", "intensity": 0.9 }`. A cue lasts until the next one. Moods:
+  `neutral`, `ominous`, `tense`, `relief`, `warm`, `melancholy`, `wonder`,
+  `playful`.
+- `app/score.js` listens to the reader's `reading:paragraph` event, finds the
+  cue, and hands it to the engine. It also adds its own controls and follows
+  the reader's idle pause. `main.js` only imports it.
+- `app/score-engine.js` synthesizes a short generative piece per mood (pads,
+  bass, plucks, bells, pulses; new notes every bar so it never loops
+  exactly). Intensity makes a piece louder, brighter and busier, for example
+  ominous adds a heartbeat above 45%, tense switches to 16th notes above 70%.
+  A new mood has to hold for 1.2 s before the music changes, so flipping
+  pages fast doesn't thrash it. The crossfade then takes 2 s into tense and
+  up to 5 s otherwise.
+- Recorded or licensed loops can replace any mood without code changes: see
+  `score/loops/README.md`.
+
+`npm run test:score` checks the score plays on its own, crossfades to tense
+at the tomahawk scene, pauses when idle, and goes silent when switched off.
+`npm run samples:score` records a 14-second preview of each mood.
+
 ## Testing
 
 ```sh

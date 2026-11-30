@@ -1,6 +1,7 @@
 import { AmbienceEngine } from './sound-engine.js';
 import { parsePos } from './scenes.js';
 import { decorate, analyzePage, Pace } from './reading.js';
+import './score.js';
 
 const $ = (id) => document.getElementById(id);
 const BED_NAMES = ['wind', 'rain', 'waves', 'fire', 'crowd', 'room'];
