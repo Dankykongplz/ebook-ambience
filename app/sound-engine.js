@@ -79,6 +79,7 @@ export class AmbienceEngine {
   constructor() {
     this.ctx = null;
     this.volume = 0.7;
+    this.mix = { loops: 0.8, effects: 0.7 }; // per-category levels, under the overall volume
     this.enabled = false;
     this.active = true;          // false while the reader is idle
     this.moodEnabled = true;
@@ -121,6 +122,12 @@ export class AmbienceEngine {
     this.outdoorFilter.type = 'lowpass'; this.outdoorFilter.frequency.value = 16000;
     this.outdoorFilter.connect(this.sceneBus);
 
+    // Category faders: background loops (beds) and effects (one-shots and cues).
+    this.loopsIn = ctx.createGain(); this.loopsIn.connect(this.sceneBus);
+    this.loopsOut = ctx.createGain(); this.loopsOut.connect(this.outdoorFilter);
+    this.effectsBus = ctx.createGain(); this.effectsBus.connect(this.sceneBus);
+    this.applyMix(true);
+
     this.analyser = ctx.createAnalyser(); this.analyser.fftSize = 512;
     this.master.connect(this.analyser);
 
@@ -129,7 +136,7 @@ export class AmbienceEngine {
       fire: this.makeFire(), crowd: this.makeCrowd(), room: this.makeRoom(),
     };
     for (const [name, bed] of Object.entries(this.beds)) {
-      bed.out.connect(['wind', 'rain', 'waves'].includes(name) ? this.outdoorFilter : this.sceneBus);
+      bed.out.connect(['wind', 'rain', 'waves'].includes(name) ? this.loopsOut : this.loopsIn);
     }
 
     this.timer = setInterval(() => this.tick(), 100);
@@ -237,6 +244,15 @@ export class AmbienceEngine {
     this.updateMaster();
   }
   setVolume(v) { this.volume = v; this.updateMaster(); }
+  // mix: { loops, effects }, each 0..1.
+  setMix(mix) { Object.assign(this.mix, mix); this.applyMix(); this.emit(); }
+  applyMix(immediate = false) {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    for (const [node, v] of [[this.loopsIn, this.mix.loops], [this.loopsOut, this.mix.loops], [this.effectsBus, this.mix.effects]]) {
+      if (immediate) node.gain.value = v; else node.gain.setTargetAtTime(v, t, 0.05);
+    }
+  }
   setActive(active) {
     if (this.active === active) return;
     this.active = active; this.updateMaster();
@@ -566,7 +582,7 @@ export class AmbienceEngine {
     const g = ctx.createGain();
     g.gain.value = gainValue * (0.6 + 0.6 * (this.scene?.intensity ?? 0.5)) * (this.cueBoost ? 1.6 : 1);
     const p = ctx.createStereoPanner(); p.pan.value = rand(-panRange, panRange);
-    g.connect(p).connect(this.sceneBus);
+    g.connect(p).connect(this.effectsBus);
     setTimeout(() => { g.disconnect(); p.disconnect(); }, 12000);
     return g;
   }

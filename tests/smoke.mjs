@@ -105,6 +105,16 @@ ok(['wind', 'crowd', 'waves', 'rain', 'fire', 'gull', 'bell', 'creak', 'footstep
   `recorded sounds load from sounds/manifest.json (${rec.join(', ')})`);
 await wait(page, 2500);
 ok(await page.evaluate(() => window.ambience.beds.waves.recordedOn && window.ambience.level() > 0.005), 'the scene plays its recorded beds');
+// Category sliders: background loops to zero silences the beds, and the setting is remembered.
+await page.click('#settingsBtn');
+await page.locator('#loopsVolume').fill('0');
+await wait(page, 1500);
+const quiet = await page.evaluate(() => window.ambience.level());
+ok(quiet < 0.002, `the background loops slider silences the beds (rms ${quiet.toFixed(4)})`);
+await page.reload();
+await page.waitForFunction(() => window.reader?.page, null, { timeout: 15000 });
+ok(await page.evaluate(() => window.ambience.mix.loops === 0 && document.getElementById('loopsVolume').value === '0'), 'the loops volume is saved between visits');
+await page.evaluate(() => localStorage.removeItem('ebook-ambience:loopsVolume'));
 await page.close();
 
 page = await browser.newPage();

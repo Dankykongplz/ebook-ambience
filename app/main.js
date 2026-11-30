@@ -210,7 +210,15 @@ $('idle').addEventListener('change', (e) => { idleSeconds = +e.target.value; sto
 // ---------- controls ----------
 const vol = store.get('volume', 0.7);
 $('volume').value = vol; engine.setVolume(vol);
-$('volume').addEventListener('input', (e) => { engine.setVolume(+e.target.value); store.set('volume', +e.target.value); });
+const announceVolume = (v) => window.dispatchEvent(new CustomEvent('ambience:volume', { detail: v })); // the score follows it
+$('volume').addEventListener('input', (e) => { engine.setVolume(+e.target.value); store.set('volume', +e.target.value); announceVolume(+e.target.value); });
+
+for (const key of ['loops', 'effects']) {
+  const el = $(`${key}Volume`);
+  el.value = store.get(`${key}Volume`, engine.mix[key]);
+  engine.setMix({ [key]: +el.value });
+  el.addEventListener('input', () => { engine.setMix({ [key]: +el.value }); store.set(`${key}Volume`, +el.value); });
+}
 
 $('sound').addEventListener('click', async () => {
   await engine.setEnabled(!engine.enabled);

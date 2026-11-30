@@ -66,12 +66,17 @@ controls?.insertBefore(btn, document.getElementById('settingsBtn'));
 const settings = document.getElementById('settings');
 const row = document.createElement('label');
 row.className = 'vol';
-row.innerHTML = 'Score volume <input id="scoreVolume" type="range" min="0" max="1" step="0.01" aria-label="Score volume">';
-settings?.prepend(row);
+row.innerHTML = 'Score <input id="scoreVolume" type="range" min="0" max="1" step="0.01" aria-label="Score volume">';
+(document.getElementById('mixer') || settings)?.append(row);
 const vol = row.querySelector('input');
-vol.value = store.get('volume', 0.5);
-score.setVolume(+vol.value);
-vol.addEventListener('input', () => { score.setVolume(+vol.value); store.set('volume', +vol.value); });
+vol.value = store.get('volume', 0.7);
+// The header slider is the overall volume; the score's own slider sits under it.
+let overall = 0.7;
+try { overall = JSON.parse(localStorage.getItem('ebook-ambience:volume')) ?? 0.7; } catch { /* private mode */ }
+const applyScoreVolume = () => score.setVolume(+vol.value * overall);
+applyScoreVolume();
+vol.addEventListener('input', () => { applyScoreVolume(); store.set('volume', +vol.value); });
+window.addEventListener('ambience:volume', (e) => { overall = e.detail; applyScoreVolume(); });
 
 btn.addEventListener('click', async () => {
   await score.setEnabled(!score.enabled);

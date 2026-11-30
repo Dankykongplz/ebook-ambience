@@ -26,7 +26,9 @@ Where each file came from, and its license, is in [CREDITS.md](CREDITS.md).
   one plays, a different file from the list is picked (never the same one twice
   in a row) with a slight random pitch change.
 - **gain** scales that sound's volume (1 = as recorded). The current values
-  match the recordings to the synthesized levels the scenes were tagged with.
+  sit the recordings softly under reading, about 6 dB below the synthesized
+  levels the scenes were tagged with. Listeners can also adjust background
+  loops, effects, score and overall volume in ⚙ Settings.
 - Any bed or one-shot left out of the manifest stays synthesized (`room` is,
   for now).
 
