@@ -4,7 +4,7 @@
 //        node tests/auto-tag.mjs [http://localhost:8000]
 import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
-import { autoTag } from '../app/auto-tag.js';
+import { autoTag, engineSounds } from '../app/auto-tag.js';
 
 const base = process.argv[2] || 'http://localhost:8000';
 const root = new URL('../', import.meta.url).pathname;
@@ -50,9 +50,11 @@ ok(tags.score.cues.length >= 5 && tags.score.cues.every((c) => moods.has(c.mood)
 // Fallbacks: a sound the engine lacks is replaced, and the real one is used once it exists.
 const car = { n: 1, paras: ['She got in the car and pulled out onto the highway.', 'The car hummed along the highway, the windshield streaked.', 'He was driving fast; the dashboard glowed. A horn honked behind them.', 'They drove on in the car for an hour.', 'The highway was empty.'] };
 const lean = autoTag([car], rules, { available });
-const full = autoTag([car], rules, { available: { beds: [...available.beds, 'road', 'engine'], oneshots: [...available.oneshots, 'horn'] } });
-ok(/^car/.test(lean.scenes[0].id) && !('road' in lean.scenes[0].ambience.layers) && lean.scenes[0].ambience.layers.wind > 0, 'a car scene without a road sound falls back to wind');
-ok(full.scenes[0].ambience.layers.road === 0.5 && full.cues.some((c) => c.sound === 'horn'), 'once road and horn sounds exist, the same rules use them');
+const full = autoTag([car], rules, { available: { beds: [...available.beds, 'car', 'city', 'birds'], oneshots: [...available.oneshots, 'carhorn'] } });
+ok(/^car/.test(lean.scenes[0].id) && !('car' in lean.scenes[0].ambience.layers) && lean.scenes[0].ambience.layers.wind > 0, 'a car scene without a car sound falls back to wind');
+ok(full.scenes[0].ambience.layers.car > 0 && full.cues.some((c) => c.sound === 'carhorn'), 'once car and carhorn sounds exist, the same rules use them');
+const named = { beds: ['wind'], oneshots: ['door'] };
+ok(JSON.stringify(engineSounds({ BEDS: named.beds, ONESHOTS: named.oneshots })) === JSON.stringify(named), "uses the engine's BEDS / ONESHOTS lists when it exports them");
 
 // ---------- in the browser ----------
 const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });

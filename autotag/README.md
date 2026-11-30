@@ -49,16 +49,16 @@ re-tagged with the new rules the next time they open.
 
 ## Adding a new sound
 
-The rules can already name sounds the engine doesn't have yet: `road`,
-`engine`, `train`, `traffic`, `birds`, `forest`, `river` (beds) and `knock`,
-`horn`, `dog`, `horse`, `clock`, `owl` (one-shots). Until a sound exists, its
-entry in `fallbacks` stands in for it (a car scene plays wind and room tone
-instead of road noise; a `horn` cue is skipped).
+The rules already use the sounds from the "more sounds" work: beds `car`,
+`train`, `city`, `cafe`, `birds`, `stream`, `night` and one-shots `knock`,
+`clock`, `glass`, `churchbells`, `carhorn`, `siren`, `engine`, `airplane`,
+`helicopter`, `typing`, `dog`, `cat`, `rooster`, `crow`, `sheep`, `hen`.
+Until the engine has a sound, its entry in `fallbacks` stands in for it (a car
+scene plays wind and room tone; a `carhorn` cue is skipped).
 
-When a new sound is added to the engine (a `make<Name>()` bed or an entry in
-its `oneshots` table, plus the recorded file in `sounds/manifest.json`), the
-tagger picks it up automatically: it asks the engine which sounds it has every
-time it tags. To make books use it:
+The tagger asks the engine which sounds it has every time it tags (its
+exported `BEDS` / `ONESHOTS` lists), so a newly added sound is picked up
+automatically. To make books use one:
 
 1. Mention it in a setting's `layers`/`oneshots` or add a `cues` entry.
 2. Bump `version` so already-open books are re-tagged.

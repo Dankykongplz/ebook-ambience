@@ -13,7 +13,7 @@
 // with the book and redone when the rules change; a real tag file replaces them.
 
 import { autoTag, readEpubParagraphs, engineSounds, RULES_URL } from './auto-tag.js';
-import { AmbienceEngine } from './sound-engine.js';
+import * as soundEngine from './sound-engine.js';
 
 const DB_NAME = 'ebook-ambience';
 const OS = 'books';
@@ -124,7 +124,7 @@ async function loadRules() {
 export async function autoTagEpub(buf, { name, sha } = {}) {
   const [rules, text] = await Promise.all([loadRules(), readEpubParagraphs(buf)]);
   return autoTag(text.chapters, rules, {
-    available: engineSounds(AmbienceEngine),
+    available: engineSounds(soundEngine),
     book: { title: text.title, author: text.author, file: name, sha256: sha },
   });
 }

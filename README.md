@@ -273,7 +273,7 @@ npm run test:own-book
 npm run test:auto-tag
 ```
 
-`npm run test:auto-tag` (26 checks) runs the automatic tagger on Moby-Dick
+`npm run test:auto-tag` (27 checks) runs the automatic tagger on Moby-Dick
 and prints its scenes next to the hand-made ones, checks fallbacks for sounds
 the engine doesn't have yet, then opens an untagged EPUB in the reader.
 

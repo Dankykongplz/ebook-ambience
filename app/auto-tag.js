@@ -360,9 +360,12 @@ function normalize(path) {
   return out.join('/');
 }
 
-// Which beds and one-shots the sound engine can play. Beds are the engine's
-// make<Name>() builders; one-shots are its `oneshots` table.
-export function engineSounds(Engine) {
+// Which beds and one-shots the sound engine can play, given the
+// sound-engine.js module. Uses its BEDS / ONESHOTS lists when it exports them;
+// otherwise the engine's make<Name>() bed builders and its `oneshots` table.
+export function engineSounds(mod) {
+  if (Array.isArray(mod.BEDS) && Array.isArray(mod.ONESHOTS)) return { beds: [...mod.BEDS], oneshots: [...mod.ONESHOTS] };
+  const Engine = mod.AmbienceEngine;
   const beds = Object.getOwnPropertyNames(Engine.prototype)
     .filter((n) => /^make[A-Z]/.test(n) && n !== 'makePad')
     .map((n) => n[4].toLowerCase() + n.slice(5));
