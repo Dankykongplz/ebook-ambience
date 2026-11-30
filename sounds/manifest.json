@@ -253,6 +253,107 @@
         "helicopter-172649.mp3"
       ],
       "gain": 0.12
+    },
+    "swords": {
+      "files": [
+        "swords-kenneya.mp3",
+        "swords-kenneyb.mp3",
+        "swords-kenneyc.mp3"
+      ],
+      "gain": 0.15
+    },
+    "sworddraw": {
+      "files": [
+        "sworddraw-kenney1.mp3",
+        "sworddraw-kenney2.mp3",
+        "sworddraw-kenney3.mp3"
+      ],
+      "gain": 0.12
+    },
+    "armor": {
+      "files": [
+        "armor-kenneya.mp3",
+        "armor-kenneyb.mp3",
+        "armor-kenneyc.mp3"
+      ],
+      "gain": 0.12
+    },
+    "anvil": {
+      "files": [
+        "anvil-kenneya.mp3",
+        "anvil-kenneyb.mp3"
+      ],
+      "gain": 0.1
+    },
+    "chop": {
+      "files": [
+        "chop-kenneya.mp3",
+        "chop-kenneyb.mp3"
+      ],
+      "gain": 0.1
+    },
+    "coins": {
+      "files": [
+        "coins-423332.mp3",
+        "coins-kenney1.mp3",
+        "coins-kenney2.mp3"
+      ],
+      "gain": 0.12
+    },
+    "pages": {
+      "files": [
+        "pages-kenney1.mp3",
+        "pages-kenney2.mp3",
+        "pages-kenney3.mp3"
+      ],
+      "gain": 0.25
+    },
+    "hooves": {
+      "files": [
+        "hooves-403025.mp3",
+        "hooves-403026.mp3"
+      ],
+      "gain": 0.15
+    },
+    "horse": {
+      "files": [
+        "horse-184503.mp3",
+        "horse-475480.mp3"
+      ],
+      "gain": 0.12
+    },
+    "owl": {
+      "files": [
+        "owl-398734.mp3"
+      ],
+      "gain": 0.1
+    },
+    "sheets": {
+      "files": [
+        "sheets-kenneya.mp3",
+        "sheets-kenneyb.mp3",
+        "sheets-kenneyc.mp3"
+      ],
+      "gain": 0.12
+    },
+    "breathing": {
+      "files": [
+        "breathing-18631.mp3",
+        "breathing-205526.mp3"
+      ],
+      "gain": 0.08
+    },
+    "snoring": {
+      "files": [
+        "snoring-151557.mp3"
+      ],
+      "gain": 0.08
+    },
+    "heartbeat": {
+      "files": [
+        "heartbeat-216219.mp3"
+      ],
+      "gain": 0.06
     }
   }
 }

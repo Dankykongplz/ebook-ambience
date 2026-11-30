@@ -48,7 +48,9 @@ export const BEDS = ['wind', 'rain', 'waves', 'fire', 'crowd', 'room',
 const OUTDOOR_BEDS = new Set(['wind', 'rain', 'waves', 'city', 'birds', 'stream', 'night']);
 export const ONESHOTS = ['gull', 'bell', 'creak', 'clink', 'door', 'thunder', 'footsteps', 'gust',
   'knock', 'clock', 'typing', 'glass', 'carhorn', 'siren', 'engine', 'airplane', 'helicopter',
-  'churchbells', 'dog', 'cat', 'rooster', 'crow', 'sheep', 'hen'];
+  'churchbells', 'dog', 'cat', 'rooster', 'crow', 'sheep', 'hen',
+  'swords', 'sworddraw', 'armor', 'anvil', 'chop', 'coins', 'pages', 'hooves', 'horse', 'owl',
+  'sheets', 'breathing', 'snoring', 'heartbeat'];
 
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];

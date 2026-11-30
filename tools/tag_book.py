@@ -231,7 +231,10 @@ BEDS (continuous layers):
 """ + "\n".join(f"- {k}: {v}" for k, v in CATALOG["beds"].items()) + """
 
 ONE-SHOTS (for scene `oneshots` and for cues):
-""" + "\n".join(f"- {k}: {v}" for k, v in CATALOG["oneshots"].items() if not k.startswith("_"))
+""" + "\n".join(f"- {k}: {v}" for k, v in CATALOG["oneshots"].items() if not k.startswith("_")) + """
+
+SETTINGS WITHOUT A BED OF THEIR OWN (mix them like this):
+""" + "\n".join(f"- {k}: {v}" for k, v in CATALOG.get("mixes", {}).items())
 
 
 def tag_part(client, model, Tags, label, paras, prev_scene, prev_mood):

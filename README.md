@@ -151,7 +151,9 @@ lasts until the next scene starts:
   - `oneshots` are random events with an average gap in seconds: `gull`,
     `bell`, `creak`, `clink`, `door`, `thunder`, `footsteps`, `gust`, `knock`,
     `clock`, `typing`, `glass`, `carhorn`, `siren`, `engine`, `airplane`,
-    `helicopter`, `churchbells`, `dog`, `cat`, `rooster`, `crow`, `sheep`, `hen`.
+    `helicopter`, `churchbells`, `dog`, `cat`, `rooster`, `crow`, `sheep`, `hen`, `swords`,
+    `sworddraw`, `armor`, `anvil`, `chop`, `coins`, `pages`, `hooves`, `horse`, `owl`,
+    `sheets`, `breathing`, `snoring`, `heartbeat`.
     `sounds/catalog.json` says what each one is for (the tagger reads it).
   - `reverb` runs from 0 (open air) to about 0.7 (the chapel).
   - Indoors is inferred when `room` is above 0. Outdoor beds (wind, rain,
@@ -205,7 +207,7 @@ Every sound has a version **synthesized live with the Web Audio API**
 (filtered noise, oscillators, envelopes). On top of that, **recorded sounds**
 (almost all CC0, from Freesound and SoundBible) in `sounds/` replace the
 synthesized beds and one-shots once they load. `room` is still synthesized.
-Animals, engines and aircraft exist only as recordings. Anything whose file fails to load keeps its synthesized
+Animals, vehicles and the medieval and bedroom one-shots exist only as recordings. Anything whose file fails to load keeps its synthesized
 version, and ⚙ Settings → "Recorded sounds" switches back to synthesized for
 comparison. `sounds/README.md` explains the manifest and how to swap a file;
 `sounds/CREDITS.md` lists every source and license.

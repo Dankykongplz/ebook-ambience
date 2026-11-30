@@ -39,6 +39,29 @@
     "rooster": "a rooster crowing",
     "crow": "crows cawing",
     "sheep": "sheep bleating",
-    "hen": "hens clucking"
+    "hen": "hens clucking",
+    "swords": "swords clashing in a fight or duel",
+    "sworddraw": "a sword or knife being drawn",
+    "armor": "armour or chain mail clanking as someone moves",
+    "anvil": "a blacksmith hammering on an anvil",
+    "chop": "an axe chopping wood",
+    "coins": "coins being handled, counted or paid",
+    "pages": "pages of a book or letter turning",
+    "hooves": "horses' hooves trotting or galloping",
+    "horse": "a horse snorting or whinnying",
+    "owl": "an owl hooting at night",
+    "sheets": "bedclothes or clothing rustling",
+    "breathing": "soft, calm breathing close by (someone asleep or very near)",
+    "snoring": "someone snoring",
+    "heartbeat": "a heartbeat, for moments of fear or closeness"
+  },
+  "mixes": {
+    "office": "room with occasional typing",
+    "castle hall": "room + fire, reverb about 0.5, footsteps or armor now and then",
+    "medieval market": "crowd + birds, with coins, hen, horse and hooves",
+    "tavern or inn": "crowd + fire + room, with clink and coins",
+    "battlefield": "wind + crowd, with swords, armor, hooves and horse",
+    "smithy": "fire + room, with anvil",
+    "bedroom": "room (plus rain or night outside if fitting), with sheets, clock, breathing or snoring"
   }
 }

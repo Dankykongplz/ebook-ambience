@@ -4,7 +4,7 @@ Almost every recorded sound in this folder is released under **Creative Commons 
 domain dedication, <https://creativecommons.org/publicdomain/zero/1.0/>) or is in the public domain.
 CC0 needs no attribution, but we credit the recordists anyway.
 
-Two recordings are under **Creative Commons Attribution** (CC BY), which allows redistribution and
+A few recordings are under **Creative Commons Attribution** (CC BY), which allows redistribution and
 commercial use as long as the author is credited. They are marked **CC BY** below, and the app links to
 this page from ⚙ Settings → Sound credits. No non-commercial (CC BY-NC) or share-alike sounds are used.
 
@@ -100,3 +100,45 @@ of every file was re-checked on its original page, and anything deleted from Fre
 | `engine-186962.mp3` | engine | [engine2_up.wav](https://freesound.org/people/ReadeOnly/sounds/186962/) | ReadeOnly | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
 | `airplane-235956.mp3` | airplane | [Airliner Flyby.wav](https://freesound.org/people/mffm/sounds/235956/) | mffm | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
 | `helicopter-172649.mp3` | helicopter | [Small Helicopter Takes Off](https://freesound.org/people/senorstudy/sounds/172649/) | senorstudy | CC0 1.0 | ESC-50 | a 5 s clip, silence trimmed |
+
+## Medieval and bedroom sounds (third batch)
+
+From [Kenney](https://kenney.nl)'s CC0 *RPG Audio* and *Impact Sounds* packs (license file in each pack, via a
+[GitHub mirror](https://github.com/ETdoFresh/kenney.nl)), the [Luanti sounds mod](https://github.com/AntumLuanti/mod-sounds)
+(per-file sources in its `sources.md`), ESC-50 and Noice. Freesound licenses were re-checked on each page; a wolf
+howl, a horse neigh and a snore were left out because their pages were deleted or unreadable. The sword, armour,
+anvil, chop and sheet files are short sequences layered from several Kenney one-shots.
+
+| File | Used for | Original | Author | License | Taken from | Made from |
+|---|---|---|---|---|---|---|
+| `swords-kenneya.mp3` | swords | [RPG Audio](https://kenney.nl/assets/rpg-audio) drawKnife + [Impact Sounds](https://kenney.nl/assets/impact-sounds) impactMetal | Kenney | CC0 1.0 | Kenney packs | 3 to 5 metal impacts after a blade scrape, layered into a short clash |
+| `swords-kenneyb.mp3` | swords | [RPG Audio](https://kenney.nl/assets/rpg-audio) drawKnife + [Impact Sounds](https://kenney.nl/assets/impact-sounds) impactMetal | Kenney | CC0 1.0 | Kenney packs | 3 to 5 metal impacts after a blade scrape, layered into a short clash |
+| `swords-kenneyc.mp3` | swords | [RPG Audio](https://kenney.nl/assets/rpg-audio) drawKnife + [Impact Sounds](https://kenney.nl/assets/impact-sounds) impactMetal | Kenney | CC0 1.0 | Kenney packs | 3 to 5 metal impacts after a blade scrape, layered into a short clash |
+| `armor-kenneya.mp3` | armor | [Impact Sounds](https://kenney.nl/assets/impact-sounds) impactPlate | Kenney | CC0 1.0 | Kenney packs | 2 to 4 plate impacts in a row |
+| `armor-kenneyb.mp3` | armor | [Impact Sounds](https://kenney.nl/assets/impact-sounds) impactPlate | Kenney | CC0 1.0 | Kenney packs | 2 to 4 plate impacts in a row |
+| `armor-kenneyc.mp3` | armor | [Impact Sounds](https://kenney.nl/assets/impact-sounds) impactPlate | Kenney | CC0 1.0 | Kenney packs | 2 to 4 plate impacts in a row |
+| `anvil-kenneya.mp3` | anvil | [Impact Sounds](https://kenney.nl/assets/impact-sounds) impactMetal_medium + impactBell_heavy | Kenney | CC0 1.0 | Kenney packs | 6 hits in a hammering rhythm with a faint ring |
+| `anvil-kenneyb.mp3` | anvil | [Impact Sounds](https://kenney.nl/assets/impact-sounds) impactMetal_medium + impactBell_heavy | Kenney | CC0 1.0 | Kenney packs | 6 hits in a hammering rhythm with a faint ring |
+| `chop-kenneya.mp3` | chop | [RPG Audio](https://kenney.nl/assets/rpg-audio) chop | Kenney | CC0 1.0 | Kenney packs | 2 or 3 chops |
+| `chop-kenneyb.mp3` | chop | [RPG Audio](https://kenney.nl/assets/rpg-audio) chop | Kenney | CC0 1.0 | Kenney packs | 2 or 3 chops |
+| `sheets-kenneya.mp3` | sheets | [RPG Audio](https://kenney.nl/assets/rpg-audio) cloth1-4 | Kenney | CC0 1.0 | Kenney packs | 2 to 4 cloth rustles |
+| `sheets-kenneyb.mp3` | sheets | [RPG Audio](https://kenney.nl/assets/rpg-audio) cloth1-4 | Kenney | CC0 1.0 | Kenney packs | 2 to 4 cloth rustles |
+| `sheets-kenneyc.mp3` | sheets | [RPG Audio](https://kenney.nl/assets/rpg-audio) cloth1-4 | Kenney | CC0 1.0 | Kenney packs | 2 to 4 cloth rustles |
+| `sworddraw-kenney1.mp3` | sworddraw | [RPG Audio](https://kenney.nl/assets/rpg-audio) drawKnife1 | Kenney | CC0 1.0 | Kenney packs | whole file |
+| `sworddraw-kenney2.mp3` | sworddraw | [RPG Audio](https://kenney.nl/assets/rpg-audio) drawKnife2 | Kenney | CC0 1.0 | Kenney packs | whole file |
+| `sworddraw-kenney3.mp3` | sworddraw | [RPG Audio](https://kenney.nl/assets/rpg-audio) drawKnife3 | Kenney | CC0 1.0 | Kenney packs | whole file |
+| `pages-kenney1.mp3` | pages | [RPG Audio](https://kenney.nl/assets/rpg-audio) bookFlip1 | Kenney | CC0 1.0 | Kenney packs | whole file |
+| `pages-kenney2.mp3` | pages | [RPG Audio](https://kenney.nl/assets/rpg-audio) bookFlip2 | Kenney | CC0 1.0 | Kenney packs | whole file |
+| `pages-kenney3.mp3` | pages | [RPG Audio](https://kenney.nl/assets/rpg-audio) bookFlip3 | Kenney | CC0 1.0 | Kenney packs | whole file |
+| `coins-kenney1.mp3` | coins | [RPG Audio](https://kenney.nl/assets/rpg-audio) handleCoins | Kenney | CC0 1.0 | Kenney packs | whole file |
+| `coins-kenney2.mp3` | coins | [RPG Audio](https://kenney.nl/assets/rpg-audio) handleCoins2 | Kenney | CC0 1.0 | Kenney packs | whole file |
+| `coins-423332.mp3` | coins | [Clad Quarter 3](https://freesound.org/people/D.S.G./sounds/423332/) | D.S.G. | CC0 1.0 | Luanti sounds mod | whole file |
+| `hooves-403025.mp3` | hooves | [Horse galloping (coconut shells) version 1](https://freesound.org/people/alanmcki/sounds/403025/) | Alan McKinney (alanmcki) | **CC BY 4.0** (<https://creativecommons.org/licenses/by/4.0/>) | Luanti sounds mod | whole file |
+| `hooves-403026.mp3` | hooves | [Horse galloping (coconut shells) version 2](https://freesound.org/people/alanmcki/sounds/403026/) | Alan McKinney (alanmcki) | **CC BY 4.0** (<https://creativecommons.org/licenses/by/4.0/>) | Luanti sounds mod | whole file |
+| `horse-184503.mp3` | horse | [Horse](https://freesound.org/people/madklown/sounds/184503/) | madklown | CC0 1.0 | Luanti sounds mod | excerpt used by the mod |
+| `horse-475480.mp3` | horse | [Horse(snort)_1.wav](https://freesound.org/people/o_ciz/sounds/475480/) | o_ciz | CC0 1.0 | Luanti sounds mod | excerpt used by the mod |
+| `owl-398734.mp3` | owl | [owl.wav](https://freesound.org/people/Anthousai/sounds/398734/) | Anthousai | CC0 1.0 | Luanti sounds mod | excerpt used by the mod |
+| `breathing-18631.mp3` | breathing | [female deep breathing.aif](https://freesound.org/people/Walter_Odington/sounds/18631/) | Walter_Odington | CC0 1.0 | ESC-50 | a 5 s clip |
+| `breathing-205526.mp3` | breathing | [Breathing.mp3](https://freesound.org/people/movethemoon/sounds/205526/) | movethemoon | CC0 1.0 | ESC-50 | a 5 s clip |
+| `snoring-151557.mp3` | snoring | [Snoring](https://freesound.org/people/Erik%20Pritzens/sounds/151557/) | Erik Pritzens | CC0 1.0 | ESC-50 | a 5 s clip |
+| `heartbeat-216219.mp3` | heartbeat | [Heartbeat_02.wav](https://freesound.org/people/RSilveira_88/sounds/216219/) | RSilveira_88 | **CC BY 4.0** (<https://creativecommons.org/licenses/by/4.0/>) | Noice | excerpt, 14.7 s |
