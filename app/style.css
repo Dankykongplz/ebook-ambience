@@ -89,3 +89,4 @@ main { flex: 1; display: flex; align-items: stretch; min-height: 0; min-width: 0
 .start-hint[hidden] { display: none; }
 @keyframes hint-in { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: .92; transform: translateX(-50%); } }
 .settings .autotag { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.credits { color: var(--accent); align-self: center; }

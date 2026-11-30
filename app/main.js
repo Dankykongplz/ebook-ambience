@@ -1,4 +1,4 @@
-import { AmbienceEngine } from './sound-engine.js';
+import { AmbienceEngine, BEDS } from './sound-engine.js';
 import { parsePos } from './scenes.js';
 import { decorate, analyzePage, Pace } from './reading.js';
 import './score.js';
@@ -6,7 +6,6 @@ import './auto-tag-ui.js';
 import { currentBook, assignParagraphIds, openFiles, closeUserBook } from './library.js';
 
 const $ = (id) => document.getElementById(id);
-const BED_NAMES = ['wind', 'rain', 'waves', 'fire', 'crowd', 'room'];
 const STORE = 'ebook-ambience:';
 const store = {
   get(k, d) { try { const v = localStorage.getItem(STORE + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
@@ -316,8 +315,17 @@ $('settingsBtn').addEventListener('click', () => {
 });
 
 // ---------- scene card ----------
-$('layers').innerHTML = BED_NAMES.map((n) =>
-  `<div class="layer" title="${n}"><div class="meter"><div class="fill" data-bed="${n}"></div></div>${n}</div>`).join('');
+// One meter per bed the current scene uses (there are too many beds to show them all).
+let shownBeds = '';
+function renderLayers(layers) {
+  const names = BEDS.filter((n) => (layers[n] || 0) > 0);
+  if (names.join() !== shownBeds) {
+    shownBeds = names.join();
+    $('layers').innerHTML = names.map((n) =>
+      `<div class="layer" title="${n}"><div class="meter"><div class="fill" data-bed="${n}"></div></div>${n}</div>`).join('');
+  }
+  for (const el of document.querySelectorAll('.fill')) el.style.height = `${Math.round((layers[el.dataset.bed] || 0) * 100)}%`;
+}
 
 // Icon + a text label that phones hide. Only touch the DOM when it changes: render() runs on
 // every pointerdown, and replacing the node under the pointer would swallow the click.
@@ -339,8 +347,7 @@ function render() {
     $('sceneTitle').textContent = s.title + (reader.pinned ? (reader.pinned === 'hold' ? ' · held' : ' · picked by you') : '');
     $('sceneTags').innerHTML = [s.setting, s.timeOfDay, s.mood, `intensity ${Math.round(s.intensity * 100)}%`]
       .map((t) => `<span class="tag">${t}</span>`).join('');
-    const layers = s.ambience?.layers || {};
-    for (const el of document.querySelectorAll('.fill')) el.style.height = `${Math.round((layers[el.dataset.bed] || 0) * 100)}%`;
+    renderLayers(s.ambience?.layers || {});
   }
   let status;
   if (!engine.enabled) status = waitingToStart ? 'Tap anywhere to start the sound' : 'Turn sound on to hear the scene';

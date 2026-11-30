@@ -6,11 +6,12 @@
 // file is missing or fails to decode keeps its synthesized version. The engine
 // has three kinds of layers:
 //
-//   1. Beds: continuous loops (wind, rain, waves, fire, crowd, room tone).
-//      All beds run all the time; a scene only sets each bed's level.
-//   2. One-shots: short events (gull, bell, creak, clink, door, thunder,
-//      footsteps, gust). A scene fires them at random intervals, and
-//      phrase cues fire them when the reader reaches a sentence.
+//   1. Beds: continuous loops (see BEDS below: weather, water, fire, crowds,
+//      city, vehicles, nature, room tone). All beds exist all the time; a
+//      scene only sets each bed's level.
+//   2. One-shots: short events (see ONESHOTS below). A scene fires them at
+//      random intervals, and phrase cues fire them when the reader reaches a
+//      sentence. A few (animals, engines, aircraft) exist only as recordings.
 //   3. Mood: a quiet sustained chord picked from the scene's mood.
 //
 // Moving to a new scene glides every level to its new value (about 4 seconds),
@@ -38,6 +39,18 @@ const MOOD_CHORDS = {
   dread:       { notes: [55.0, 77.8, 110.0], wave: 'sawtooth', cutoff: 380, tremolo: 0.7 },
   exhilarated: { notes: [146.8, 220.0, 329.6, 440.0], wave: 'triangle', cutoff: 1600 },
 };
+
+// Every bed and one-shot a scene can use. sounds/catalog.json describes each
+// one for the book tagger; keep the two lists in step.
+export const BEDS = ['wind', 'rain', 'waves', 'fire', 'crowd', 'room',
+  'city', 'car', 'train', 'cafe', 'birds', 'stream', 'night'];
+// Outdoor beds are muffled when a scene is indoors.
+const OUTDOOR_BEDS = new Set(['wind', 'rain', 'waves', 'city', 'birds', 'stream', 'night']);
+export const ONESHOTS = ['gull', 'bell', 'creak', 'clink', 'door', 'thunder', 'footsteps', 'gust',
+  'knock', 'clock', 'typing', 'glass', 'carhorn', 'siren', 'engine', 'airplane', 'helicopter',
+  'churchbells', 'dog', 'cat', 'rooster', 'crow', 'sheep', 'hen',
+  'swords', 'sworddraw', 'armor', 'anvil', 'chop', 'coins', 'pages', 'hooves', 'horse', 'owl',
+  'sheets', 'breathing', 'snoring', 'heartbeat'];
 
 const rand = (a, b) => a + Math.random() * (b - a);
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
@@ -131,12 +144,16 @@ export class AmbienceEngine {
     this.analyser = ctx.createAnalyser(); this.analyser.fftSize = 512;
     this.master.connect(this.analyser);
 
-    this.beds = {
-      wind: this.makeWind(), rain: this.makeRain(), waves: this.makeWaves(),
-      fire: this.makeFire(), crowd: this.makeCrowd(), room: this.makeRoom(),
+    const makers = {
+      wind: this.makeWind, rain: this.makeRain, waves: this.makeWaves, fire: this.makeFire,
+      crowd: this.makeCrowd, room: this.makeRoom, city: this.makeCity, car: this.makeCar,
+      train: this.makeTrain, cafe: this.makeCafe, birds: this.makeBirds, stream: this.makeStream,
+      night: this.makeNight,
     };
-    for (const [name, bed] of Object.entries(this.beds)) {
-      bed.out.connect(['wind', 'rain', 'waves'].includes(name) ? this.loopsOut : this.loopsIn);
+    this.beds = {};
+    for (const name of BEDS) {
+      const bed = this.beds[name] = makers[name].call(this);
+      bed.out.connect(OUTDOOR_BEDS.has(name) ? this.loopsOut : this.loopsIn);
     }
 
     this.timer = setInterval(() => this.tick(), 100);
@@ -176,7 +193,7 @@ export class AmbienceEngine {
         if (rec) { this.recorded.beds[name] = rec; this.attachRecordedBed(name, rec); }
       }),
       ...Object.entries(manifest.oneshots || {}).map(async ([name, entry]) => {
-        const rec = this.oneshots[name] && await load(entry);
+        const rec = ONESHOTS.includes(name) && await load(entry);
         if (rec) this.recorded.oneshots[name] = rec;
       }),
     ]);
@@ -543,6 +560,174 @@ export class AmbienceEngine {
     });
   }
 
+  // ---- synthesized stand-ins for the newer beds. Recordings normally replace
+  // these; they only need to suggest the place if a file fails to load.
+
+  // Distant traffic: low rumble with cars swelling past now and then.
+  makeCity() {
+    const ctx = this.ctx;
+    return this.bed((out) => {
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 260;
+      const rumble = ctx.createGain(); rumble.gain.value = 0.7;
+      this.noiseSource('brown').connect(lp).connect(rumble).connect(out);
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 700; bp.Q.value = 0.8;
+      const pass = ctx.createGain(); pass.gain.value = 0.05;
+      const pan = ctx.createStereoPanner();
+      this.noiseSource('pink').connect(bp).connect(pass).connect(pan).connect(out);
+      let next = 0;
+      return {
+        tick: (t) => {
+          if (t < next || this.beds.city?.target === 0) return;
+          const dur = rand(2.5, 5), side = Math.random() < 0.5 ? -1 : 1;
+          pass.gain.setTargetAtTime(rand(0.15, 0.35), t, dur / 4);
+          pass.gain.setTargetAtTime(0.05, t + dur / 2, dur / 4);
+          pan.pan.setValueAtTime(-0.7 * side, t); pan.pan.linearRampToValueAtTime(0.7 * side, t + dur);
+          next = t + dur + rand(0.5, 4);
+        },
+      };
+    });
+  }
+
+  // Inside a moving car: engine drone and tyre roar.
+  makeCar() {
+    const ctx = this.ctx;
+    return this.bed((out) => {
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 140;
+      const drone = ctx.createGain(); drone.gain.value = 1.0;
+      this.noiseSource('brown').connect(lp).connect(drone).connect(out);
+      const road = ctx.createBiquadFilter(); road.type = 'lowpass'; road.frequency.value = 700;
+      const roadG = ctx.createGain(); roadG.gain.value = 0.12;
+      this.noiseSource('pink').connect(road).connect(roadG).connect(out);
+      let next = 0;
+      return {
+        tick: (t) => {
+          if (t < next) return;
+          road.frequency.setTargetAtTime(rand(550, 900), t, 2);
+          next = t + rand(3, 6);
+        },
+      };
+    });
+  }
+
+  // On a train: rumble plus the clack of wheels over rail joints.
+  makeTrain() {
+    const ctx = this.ctx;
+    return this.bed((out) => {
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 220;
+      const g = ctx.createGain(); g.gain.value = 0.9;
+      this.noiseSource('brown').connect(lp).connect(g).connect(out);
+      const clacks = ctx.createGain(); clacks.connect(out);
+      let next = 0;
+      return {
+        tick: (t) => {
+          if (t < next || this.beds.train?.target === 0) return;
+          for (const d of [0, 0.13]) this.click(clacks, t + d, 0.05, rand(300, 500), 0.5);
+          next = t + 1.05;
+        },
+      };
+    });
+  }
+
+  // Cafe or restaurant: soft murmur and the odd cup or glass.
+  makeCafe() {
+    const ctx = this.ctx;
+    return this.bed((out) => {
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 550; bp.Q.value = 0.9;
+      const murmur = ctx.createGain(); murmur.gain.value = 0.35;
+      this.noiseSource('pink').connect(bp).connect(murmur).connect(out);
+      const dishes = ctx.createGain(); dishes.gain.value = 0.04; dishes.connect(out);
+      let next = 0;
+      return {
+        tick: (t) => {
+          if (t < next || this.beds.cafe?.target === 0) return;
+          murmur.gain.setTargetAtTime(rand(0.25, 0.45), t, 1);
+          const f = rand(2000, 3500);
+          for (const [ratio, amp] of [[1, 1], [1.5, 0.4]]) {
+            const o = ctx.createOscillator(); o.frequency.value = f * ratio;
+            const e = ctx.createGain(); e.gain.setValueAtTime(amp, t); e.gain.exponentialRampToValueAtTime(0.0005, t + 0.25);
+            o.connect(e).connect(dishes); o.start(t); o.stop(t + 0.3);
+          }
+          next = t + rand(2, 7);
+        },
+      };
+    });
+  }
+
+  // Daytime birdsong: scattered short chirps.
+  makeBirds() {
+    const ctx = this.ctx;
+    return this.bed((out) => {
+      let next = 0;
+      return {
+        tick: (t) => {
+          if (t < next || this.beds.birds?.target === 0) return;
+          const top = rand(2500, 5000), n = Math.floor(rand(1, 5)), pan = ctx.createStereoPanner();
+          pan.pan.value = rand(-0.8, 0.8); pan.connect(out);
+          for (let i = 0; i < n; i++) {
+            const s = t + i * rand(0.08, 0.16);
+            const o = ctx.createOscillator();
+            const g = ctx.createGain(); g.gain.value = 0;
+            o.frequency.setValueAtTime(top, s); o.frequency.exponentialRampToValueAtTime(top * rand(0.6, 1.3), s + 0.07);
+            g.gain.linearRampToValueAtTime(0.12, s + 0.01); g.gain.linearRampToValueAtTime(0, s + 0.08);
+            o.connect(g).connect(pan); o.start(s); o.stop(s + 0.1);
+          }
+          setTimeout(() => pan.disconnect(), 2000);
+          next = t + rand(0.4, 2.5);
+        },
+      };
+    });
+  }
+
+  // A brook or stream: bubbling band of noise.
+  makeStream() {
+    const ctx = this.ctx;
+    return this.bed((out) => {
+      const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1200; bp.Q.value = 1.2;
+      const g = ctx.createGain(); g.gain.value = 0.5;
+      this.noiseSource('white').connect(bp).connect(g).connect(out);
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 500;
+      const body = ctx.createGain(); body.gain.value = 0.3;
+      this.noiseSource('pink').connect(lp).connect(body).connect(out);
+      let next = 0;
+      return {
+        tick: (t) => {
+          if (t < next || this.beds.stream?.target === 0) return;
+          bp.frequency.setTargetAtTime(rand(700, 2000), t, 0.08);
+          g.gain.setTargetAtTime(rand(0.3, 0.6), t, 0.1);
+          next = t + rand(0.1, 0.3);
+        },
+      };
+    });
+  }
+
+  // Night outdoors: crickets.
+  makeNight() {
+    const ctx = this.ctx;
+    return this.bed((out) => {
+      const voices = [0, 1, 2].map(() => {
+        const o = ctx.createOscillator(); o.frequency.value = rand(4200, 5200);
+        const g = ctx.createGain(); g.gain.value = 0;
+        const pan = ctx.createStereoPanner(); pan.pan.value = rand(-0.8, 0.8);
+        o.connect(g).connect(pan).connect(out); o.start();
+        return { g, next: rand(0, 1) };
+      });
+      return {
+        tick: (t) => {
+          if (this.beds.night?.target === 0) return;
+          for (const v of voices) {
+            if (t < v.next) continue;
+            for (let i = 0; i < 3; i++) { // one chirp is three quick pulses
+              const s = t + i * 0.045;
+              v.g.gain.setValueAtTime(0, s); v.g.gain.linearRampToValueAtTime(0.05, s + 0.01);
+              v.g.gain.linearRampToValueAtTime(0, s + 0.035);
+            }
+            v.next = t + rand(0.5, 1.2);
+          }
+        },
+      };
+    });
+  }
+
   makePad(chord, intensity) {
     const ctx = this.ctx;
     const gain = ctx.createGain(); gain.gain.value = 0;
@@ -592,9 +777,11 @@ export class AmbienceEngine {
 
   playOneshot(type, when, cue = false) {
     const fn = this.oneshots[type];
-    if (!fn) return;
+    // Some sounds (animals, engines) have no synthesized version: they play the
+    // recording even when recorded sounds are switched off, or nothing at all.
+    const rec = (this.useRecorded || !fn) && this.recorded.oneshots[type];
+    if (!fn && !rec) return;
     this.cueBoost = cue; // phrase cues are a little louder than background one-shots
-    const rec = this.useRecorded && this.recorded.oneshots[type];
     if (rec) this.playRecorded(rec, when); else fn.call(this, when);
     this.cueBoost = false;
     this.lastEvent = { type, at: Date.now(), cue };
@@ -707,6 +894,63 @@ export class AmbienceEngine {
       for (let i = 0; i < steps; i++) {
         const fade = 1 - Math.abs(i - steps / 2) / steps; // approach and recede
         this.click(out, when + i * gap + rand(-0.03, 0.03), 0.07, tone, 0.5 * fade);
+      }
+    },
+    knock(when) {
+      const out = this.oneshotOut(0.4, 0.5);
+      const n = Math.floor(rand(2, 5)), gap = rand(0.18, 0.3);
+      for (let i = 0; i < n; i++) this.click(out, when + i * gap, 0.06, rand(180, 260), 0.9);
+    },
+    clock(when) {
+      const out = this.oneshotOut(0.3, 0.2);
+      for (let i = 0; i < 6; i++) this.click(out, when + i * 0.5, 0.012, i % 2 ? 2600 : 3200, 0.6);
+    },
+    typing(when) {
+      const out = this.oneshotOut(0.3, 0.2);
+      let t = when;
+      for (let i = 0; i < 18; i++) { this.click(out, t, 0.02, rand(1800, 3000), rand(0.3, 0.6)); t += rand(0.07, 0.22); }
+    },
+    glass(when) {
+      this.oneshots.clink.call(this, when);
+      const out = this.oneshotOut(0.5, 0.25);
+      for (let i = 0; i < 10; i++) this.click(out, when + rand(0, 0.4), rand(0.01, 0.04), rand(3000, 7000), rand(0.2, 0.7));
+    },
+    carhorn(when) {
+      const ctx = this.ctx, out = this.oneshotOut(0.7, 0.08);
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2000; lp.connect(out);
+      const dur = rand(0.3, 0.8);
+      for (const f of [400, 500]) {
+        const o = ctx.createOscillator(); o.type = 'square'; o.frequency.value = f;
+        const g = ctx.createGain(); g.gain.setValueAtTime(0, when);
+        g.gain.linearRampToValueAtTime(0.5, when + 0.02); g.gain.setValueAtTime(0.5, when + dur);
+        g.gain.linearRampToValueAtTime(0, when + dur + 0.05);
+        o.connect(g).connect(lp); o.start(when); o.stop(when + dur + 0.1);
+      }
+    },
+    siren(when) {
+      const ctx = this.ctx, out = this.oneshotOut(0.6, 0.06);
+      const o = ctx.createOscillator(); o.type = 'triangle';
+      for (let i = 0; i < 3; i++) {
+        o.frequency.setValueAtTime(650, when + i * 1.6);
+        o.frequency.linearRampToValueAtTime(1300, when + i * 1.6 + 0.8);
+        o.frequency.linearRampToValueAtTime(650, when + i * 1.6 + 1.6);
+      }
+      const g = ctx.createGain(); g.gain.setValueAtTime(0, when);
+      g.gain.linearRampToValueAtTime(1, when + 1.5); g.gain.linearRampToValueAtTime(0, when + 4.8);
+      o.connect(g).connect(out); o.start(when); o.stop(when + 5);
+    },
+    churchbells(when) {
+      const ctx = this.ctx, out = this.oneshotOut(0.5, 0.08);
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1800; lp.connect(out);
+      const base = rand(280, 360);
+      for (let s = 0; s < 4; s++) {
+        const f = base * [1, 1.122, 1.26, 1][s], t = when + s * 0.9;
+        for (const [ratio, amp, decay] of [[0.5, 0.6, 4], [1, 1, 3], [1.2, 0.4, 2], [2, 0.3, 1.5], [2.5, 0.15, 1]]) {
+          const o = ctx.createOscillator(); o.frequency.value = f * ratio;
+          const g = ctx.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(amp, t + 0.005);
+          g.gain.exponentialRampToValueAtTime(0.0005, t + decay);
+          o.connect(g).connect(lp); o.start(t); o.stop(t + decay + 0.1);
+        }
       }
     },
   };

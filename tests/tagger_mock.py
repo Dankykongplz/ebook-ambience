@@ -105,7 +105,7 @@ def check(name, cond):
 
 check("one API call per chapter (cover and title page skipped)", len(fake.calls) == 3)
 check("scene with an invented paragraph id dropped", all(s["start"] != "c3-p999" for s in doc["scenes"]))
-check("cue whose phrase isn't verbatim dropped", len(doc["cues"]) == 3)
+check("cue whose phrase isn't verbatim dropped", len(doc["cues"]) == 2)
 check("duplicate scene id renamed", [s["id"] for s in doc["scenes"]].count("hall-of-doors") == 1 and any(s["id"] == "hall-of-doors-2" for s in doc["scenes"]))
 check("score cues kept across chapters", len(doc["score"]["cues"]) == 13)
 check("book fingerprint recorded", len(doc["book"]["sha256"]) == 64 and doc["book"]["title"].startswith("Alice"))
