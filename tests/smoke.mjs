@@ -15,7 +15,9 @@ ok(pace.learn(300, 60) && pace.wpm > 230, `pace learns from a normal page turn (
 const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
 const errors = [];
 async function open(query) {
-  const page = await browser.newPage({ viewport: { width: 1100, height: 800 } });
+  // 773 high keeps the page area the size these checks were written for (633 px) now that the
+  // scene card is a single fixed-height row on wide screens.
+  const page = await browser.newPage({ viewport: { width: 1100, height: 773 } });
   page.on('pageerror', (e) => errors.push(String(e)));
   // epub.js registers an unload handler inside its iframe; Chromium logs that as a policy violation. Harmless.
   page.on('console', (m) => { if (m.type() === 'error' && !m.text().includes('unload is not allowed') && !m.text().includes('404')) errors.push(m.text()); });
