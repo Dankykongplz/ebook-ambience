@@ -29,12 +29,12 @@ export const VOICES = {
 // length in seconds. echo: [delay s, feedback]. pitch: playback rate (lower is
 // deeper and slower). pan: -1 left .. 1 right, 'drift' moves across.
 export const EFFECTS = {
-  distant: { hp: 250, lp: 1700, dry: 0.12, wet: 1.0, room: 5, predelay: 0.09, pitch: 0.94, gain: 1.4 },
-  whisper: { hp: 350, lp: 9000, dry: 1.0, wet: 0.18, room: 1.2, pan: 'drift', pitch: 1, gain: 0.8 },
-  echo:    { hp: 200, lp: 3200, dry: 0.55, wet: 0.45, room: 3, echo: [0.42, 0.5], pitch: 0.96, gain: 1.0 },
-  wall:    { hp: 90, lp: 520, dry: 0.9, wet: 0.25, room: 0.8, pitch: 0.97, gain: 1.6 },
-  radio:   { hp: 600, lp: 2800, dry: 1.0, wet: 0.08, room: 1, crunch: true, pitch: 1, gain: 0.7 },
-  inside:  { hp: 120, lp: 6000, dry: 0.8, wet: 0.5, room: 2, pitch: 0.9, gain: 0.9 }, // in your head
+  distant: { hp: 250, lp: 1700, dry: 0.1, wet: 1.25, room: 7, predelay: 0.12, echo: [0.55, 0.45], pitch: 0.94, gain: 1.5 },
+  whisper: { hp: 350, lp: 9000, dry: 0.9, wet: 0.45, room: 3, echo: [0.38, 0.35], pan: 'drift', pitch: 1, gain: 0.85 },
+  echo:    { hp: 200, lp: 3200, dry: 0.5, wet: 0.7, room: 5, echo: [0.5, 0.6], pitch: 0.96, gain: 1.0 },
+  wall:    { hp: 90, lp: 520, dry: 0.85, wet: 0.45, room: 2.5, echo: [0.3, 0.3], pitch: 0.97, gain: 1.6 },
+  radio:   { hp: 600, lp: 2800, dry: 1.0, wet: 0.25, room: 2.5, echo: [0.45, 0.35], crunch: true, pitch: 1, gain: 0.7 },
+  inside:  { hp: 120, lp: 6000, dry: 0.7, wet: 0.8, room: 5, echo: [0.42, 0.5], pitch: 0.9, gain: 0.9 }, // in your head
 };
 const DEFAULTS = { voice: 'soft', effect: 'distant', speed: 0.85 };
 
@@ -239,12 +239,20 @@ export class VoiceLayer {
 
     let tail = fx.room;
     if (fx.echo) {
+      // Ping-pong delay: repeats bounce left, right, left... and each one feeds the reverb.
       const [time, fb] = fx.echo;
-      const d = ctx.createDelay(2); d.delayTime.value = time;
-      const g = ctx.createGain(); g.gain.value = fb;
       const send = ctx.createGain(); send.gain.value = 0.6;
-      pan.connect(send).connect(d); d.connect(g).connect(d); d.connect(out); d.connect(conv);
-      tail += time * 8;
+      const l = ctx.createDelay(2); l.delayTime.value = time;
+      const r = ctx.createDelay(2); r.delayTime.value = time;
+      const g = ctx.createGain(); g.gain.value = fb;
+      const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 2400; // each repeat a little darker
+      const pl = ctx.createStereoPanner(); pl.pan.value = -0.7;
+      const pr = ctx.createStereoPanner(); pr.pan.value = 0.7;
+      pan.connect(send).connect(l);
+      l.connect(r); r.connect(tone).connect(g).connect(l);
+      l.connect(pl); r.connect(pr);
+      for (const p of [pl, pr]) { p.connect(out); p.connect(conv); }
+      tail += time * 2 * Math.ceil(Math.log(0.01) / Math.log(fb));
     }
 
     // Let the voice through: dip the scene's sounds while it speaks.
