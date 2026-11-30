@@ -46,7 +46,7 @@ begins halfway down the page starts halfway down the page.
 
 The settings (⚙) menu has:
 
-- **Mood music layer:** a quiet sustained chord that follows the scene's mood.
+- **Ambience mood chord** (off by default): a quiet sustained chord that follows the scene's mood. The score layer below is the fuller version of this idea.
 - **Pause sound after…:** fades out and suspends audio when you stop reading
   (no page turns, clicks, or keys) for 30 s to 5 min, or never. Switching
   tabs also pauses. The next page turn resumes.

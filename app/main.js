@@ -214,9 +214,9 @@ $('sound').addEventListener('click', async () => {
   noteActivity();
 });
 
-$('mood').checked = store.get('mood', true);
+$('mood').checked = store.get('moodChord', false); // off by default: the score layer covers music
 engine.setMoodEnabled($('mood').checked);
-$('mood').addEventListener('change', (e) => { engine.setMoodEnabled(e.target.checked); store.set('mood', e.target.checked); });
+$('mood').addEventListener('change', (e) => { engine.setMoodEnabled(e.target.checked); store.set('moodChord', e.target.checked); });
 
 $('debug').checked = store.get('debug', true);
 $('card').hidden = !$('debug').checked;

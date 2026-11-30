@@ -37,7 +37,7 @@ const s = await st();
 ok(s.mood === 'tense' && s.intensity >= 0.85, `paging to the tomahawk scene (${s.para}) crossfades to tense (${s.mood} ${s.intensity}); while flipping: ${seen.join(', ')}`);
 ok(await page.evaluate(() => document.getElementById('scoreTag')?.textContent.includes('tense')), 'scene card shows the score mood');
 
-await page.click('#scoreBtn'); await wait(3000);
+await page.click('#scoreBtn'); await wait(4500); // let the fade and reverb tail finish
 ok((await lvl()) < 0.002, 'score off silences it');
 // Idle pause follows the reader (idle is 4 s here).
 await page.goto(`${base}/?idle=4`);
