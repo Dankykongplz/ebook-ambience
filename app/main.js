@@ -29,7 +29,11 @@ window.voices = voices; // used by the browser test
 const book = ePub(currentBook.epub);
 const cfiKey = currentBook.kind === 'builtin' ? 'cfi' : `cfi:${currentBook.key}`;
 const rendition = book.renderTo('viewer', { width: '100%', height: '100%', spread: 'none', flow: 'paginated' });
-rendition.themes.default({ body: { 'font-size': '18px !important' } });
+// Text size: A− / A+ in the header (or - and + keys), remembered between visits.
+const FONT_SIZES = [14, 16, 18, 20, 22, 24, 27, 30, 34];
+let fontSize = +params.get('font') || store.get('fontSize', 18);
+if (!FONT_SIZES.includes(fontSize)) fontSize = 18;
+rendition.themes.override('font-size', `${fontSize}px`, true);
 if (matchMedia('(prefers-color-scheme: dark)').matches) {
   rendition.themes.default({ body: { color: '#e9e3d8', background: '#24221f' } });
 }
@@ -186,6 +190,7 @@ const onKey = (e) => {
   if (e.key === 'ArrowLeft') rendition.prev();
   if (e.key === 'ArrowRight' || e.key === ' ') next();
   if ((e.key === 'p' || e.key === 'P') && !e.target?.closest?.('input, textarea, select')) togglePause();
+  if ((e.key === '-' || e.key === '+' || e.key === '=') && !e.target?.closest?.('input, textarea, select')) setFontSize(e.key === '-' ? -1 : 1);
   noteActivity();
 };
 document.addEventListener('keyup', onKey);
@@ -219,6 +224,27 @@ new ResizeObserver(() => {
     rendition.resize(); // re-measures #viewer and re-displays the current spot
   }, 150);
 }).observe($('viewer'));
+
+function setFontSize(step) {
+  const i = Math.max(0, Math.min(FONT_SIZES.length - 1, FONT_SIZES.indexOf(fontSize) + step));
+  if (FONT_SIZES[i] === fontSize) return;
+  fontSize = FONT_SIZES[i];
+  store.set('fontSize', fontSize);
+  const at = rendition.currentLocation()?.start?.cfi;
+  rendition.themes.override('font-size', `${fontSize}px`, true);
+  relayout = true; // same spot, new page breaks: keep the scene that is playing
+  if (at) rendition.display(at);
+  renderFontButtons();
+}
+function renderFontButtons() {
+  $('fontDown').disabled = fontSize === FONT_SIZES[0];
+  $('fontUp').disabled = fontSize === FONT_SIZES[FONT_SIZES.length - 1];
+  $('fontDown').title = $('fontUp').title = `Text size ${fontSize}px (- and + keys)`;
+}
+$('fontDown').addEventListener('click', () => setFontSize(-1));
+$('fontUp').addEventListener('click', () => setFontSize(1));
+renderFontButtons();
+window.setFontSize = setFontSize; // console and tests
 
 // ---------- manual scene override ----------
 function skipScene(delta) {

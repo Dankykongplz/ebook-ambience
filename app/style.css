@@ -18,10 +18,15 @@ body {
 .muted { color: var(--muted); font-weight: 400; }
 .controls { display: flex; align-items: center; gap: 10px; }
 button, select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; cursor: pointer; }
-#toc { max-width: 260px; }
+#toc { max-width: 190px; } /* narrow enough that the header stays one row on a 1100px-wide window */
+.font-size { display: flex; }
+.font-size button { padding-left: 7px; padding-right: 7px; font-weight: 600; }
+.font-size button:first-child { border-radius: 8px 0 0 8px; font-size: 13px; }
+.font-size button:last-child { border-radius: 0 8px 8px 0; border-left: none; font-size: 17px; line-height: 1.1; }
+.font-size button:disabled { opacity: .4; cursor: default; }
 #pause.on, .sound.on { background: var(--accent); color: #fff; border-color: var(--accent); }
 .vol { display: flex; align-items: center; gap: 4px; }
-.vol input { width: 100px; accent-color: var(--accent); }
+.vol input { width: 84px; accent-color: var(--accent); }
 .bar { position: relative; }
 .settings { position: absolute; z-index: 5; top: 50px; max-height: calc(100dvh - 70px); overflow-y: auto; right: 16px; left: 16px; max-width: 720px; margin-left: auto; display: flex; gap: 12px 20px; flex-wrap: wrap; padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
 .settings[hidden] { display: none; }
@@ -56,7 +61,9 @@ main { flex: 1; display: flex; align-items: stretch; min-height: 0; min-width: 0
 @media (max-width: 640px) {
   .bar { gap: 6px 8px; padding: 6px 10px; }
   .bar .muted, .lbl { display: none; }
-  .title { min-width: 0; flex: 1 1 calc(100% - 70px); } /* row 1: title + open book */
+  .title { min-width: 0; flex: 1 1 calc(100% - 140px); } /* row 1: title + open book + text size */
+  .title, #openBook { order: -2; }
+  .font-size { order: -1; }
   #toc { flex: 1 1 0; min-width: 0; max-width: none; } /* row 2: chapter + sound controls */
   .controls { gap: 6px; }
   .vol input { width: 64px; }
