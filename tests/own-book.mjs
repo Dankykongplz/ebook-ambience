@@ -68,6 +68,15 @@ ok(await page.evaluate(() => window.currentBook.autoTagged), 'a book without a t
 await pick('alice-test.ambience.json');
 ok(await page.evaluate(() => window.currentBook.tagged), 'picking just the tag file adds it to the open book');
 
+// --- a tag file for a different book, picked on its own, is refused ---
+const other = JSON.parse(readFileSync(`${fx}alice-test.ambience.json`, 'utf8'));
+other.book = { ...other.book, title: 'Some Other Book', sha256: '0'.repeat(64) };
+await page.setInputFiles('#bookFile', { name: 'other.ambience.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(other)) });
+await page.waitForSelector('#notice:not([hidden])');
+const wrong = await page.locator('#notice').textContent();
+ok(/Some Other Book/.test(wrong) && /\.epub/.test(wrong), `a tag file for another book is refused with its title ("${wrong.slice(0, 70)}…")`);
+ok((await title()).startsWith('Alice'), 'refusing it leaves the current book open');
+
 // --- back to the sample ---
 await page.click('#settingsBtn');
 const nav = page.waitForNavigation(); await page.click('#builtinBook'); await nav; await ready();
