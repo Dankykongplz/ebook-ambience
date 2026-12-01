@@ -78,18 +78,10 @@ applyScoreVolume();
 vol.addEventListener('input', () => { applyScoreVolume(); store.set('volume', +vol.value); });
 window.addEventListener('ambience:volume', (e) => { overall = e.detail; applyScoreVolume(); });
 
-btn.addEventListener('click', async () => {
-  await score.setEnabled(!score.enabled);
-  store.set('on', score.enabled); // remembered: someone who turns the score off keeps it off
-});
+btn.addEventListener('click', () => score.setEnabled(!score.enabled));
 
-// The score is on by default: when the reader's sound comes on (by itself on
-// the first interaction, or from the Sound button), the score comes on with it
-// and fades in alongside, unless the reader has turned the score off before.
-window.addEventListener('ambience:sound', (e) => {
-  const { on, fadeSeconds = 0 } = e.detail || {};
-  if (on && !score.enabled && store.get('on', true)) score.setEnabled(true, { fadeSeconds: Math.max(fadeSeconds, 2) });
-});
+// The score never starts by itself, not even when the reader's sound starts.
+// It only comes on from its own Score button.
 
 function render() {
   const s = score.status();
