@@ -187,6 +187,8 @@ couple per chapter at most:
   - `effect`: `distant` (far off, long reverb), `whisper` (close, drifts across your
     ears), `echo`, `wall` (muffled, through a wall), `radio`, `inside` (in your head).
   - Optional `pitch` (playback rate, e.g. 0.9 is deeper), `gain`, `pan`.
+  - House style (Perry's pick): `soft` + `distant` for every line. Kokoro's male voices
+    sound robotic, so avoid them unless a line really needs one.
 
 The voice is [Kokoro](https://github.com/hexgrad/kokoro) (Apache-2.0) running in
 the browser through kokoro-js (`app/vendor/kokoro.web.js`) in a worker. Its model
