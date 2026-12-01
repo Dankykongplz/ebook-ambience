@@ -138,7 +138,7 @@ ok(await page.evaluate(() => !window.ambience.enabled && !document.getElementByI
 await page.mouse.click(600, 300); // anywhere on the page
 await wait(page, 1200);
 const early = await page.evaluate(() => window.ambience.enabled && window.ambience.master.gain.value);
-ok(await page.evaluate(() => window.score.enabled), 'the score comes on with the sound');
+ok(await page.evaluate(() => !window.score.enabled), 'the score does not start with the sound');
 await wait(page, 4000);
 const later = await page.evaluate(() => window.ambience.master.gain.value);
 ok(early > 0 && early < later * 0.6 && await page.evaluate(() => document.getElementById('startHint').hidden),

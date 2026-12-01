@@ -242,7 +242,8 @@ tritone with slow tremolo and `warm` is an open G major.
 A second, independent music layer that follows the emotional tone of the
 paragraph you are reading. It has its own **🎼 Score** button in the header and
 a **Score volume** slider in settings, so it can be on while ambience is off
-and the other way round.
+and the other way round. The score stays off until you press its button: starting
+the sound does not start the score.
 
 - `book/score.json` holds mood cues keyed by paragraph id, like scenes but
   finer grained (84 cues in chapters 1 to 13): `{ "start": "c3-p60", "mood":

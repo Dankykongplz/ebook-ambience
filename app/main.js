@@ -267,7 +267,7 @@ $('sound').addEventListener('click', async () => {
 // with the page, so it starts on the first click, tap or key press anywhere
 // (including inside the book) and fades in over a few seconds.
 const AUTO_FADE = 6;
-// The score listens for this and comes on with the sound.
+// Other modules can listen for this (the score does not start with it).
 function announceSound(on, fadeSeconds) { window.dispatchEvent(new CustomEvent('ambience:sound', { detail: { on, fadeSeconds } })); }
 waitingToStart = params.get('autosound') !== '0' && store.get('soundOn', true);
 function autoStart(e) {
