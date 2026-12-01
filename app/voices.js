@@ -29,13 +29,15 @@ export const VOICES = {
 // length in seconds. echo: [delay s, feedback]. pitch: playback rate (lower is
 // deeper and slower). pan: -1 left .. 1 right, 'drift' moves across.
 export const EFFECTS = {
-  distant: { hp: 250, lp: 1700, dry: 0.1, wet: 1.25, room: 7, predelay: 0.12, echo: [0.55, 0.45], pitch: 0.94, gain: 1.5 },
-  whisper: { hp: 350, lp: 9000, dry: 0.9, wet: 0.45, room: 3, echo: [0.38, 0.35], pan: 'drift', pitch: 1, gain: 0.85 },
-  echo:    { hp: 200, lp: 3200, dry: 0.5, wet: 0.7, room: 5, echo: [0.5, 0.6], pitch: 0.96, gain: 1.0 },
-  wall:    { hp: 90, lp: 520, dry: 0.85, wet: 0.45, room: 2.5, echo: [0.3, 0.3], pitch: 0.97, gain: 1.6 },
-  radio:   { hp: 600, lp: 2800, dry: 1.0, wet: 0.25, room: 2.5, echo: [0.45, 0.35], crunch: true, pitch: 1, gain: 0.7 },
-  inside:  { hp: 120, lp: 6000, dry: 0.7, wet: 0.8, room: 5, echo: [0.42, 0.5], pitch: 0.9, gain: 0.9 }, // in your head
+  distant: { hp: 250, lp: 1300, dry: 0.12, wet: 1.1, room: 5, predelay: 0.08, echo: [0.26, 0.35], pitch: 0.94, gain: 1.6 },
+  whisper: { hp: 350, lp: 4500, dry: 0.9, wet: 0.4, room: 2.5, echo: [0.2, 0.25], pan: 'drift', pitch: 1, gain: 0.9 },
+  echo:    { hp: 200, lp: 2200, dry: 0.55, wet: 0.6, room: 4, echo: [0.28, 0.45], pitch: 0.96, gain: 1.05 },
+  wall:    { hp: 90, lp: 450, dry: 0.85, wet: 0.4, room: 2, echo: [0.16, 0.25], pitch: 0.97, gain: 1.7 },
+  radio:   { hp: 600, lp: 2400, dry: 1.0, wet: 0.2, room: 2, echo: [0.22, 0.25], crunch: true, pitch: 1, gain: 0.75 },
+  inside:  { hp: 120, lp: 3200, dry: 0.7, wet: 0.7, room: 4, echo: [0.22, 0.35], pitch: 0.9, gain: 0.95 }, // in your head
 };
+// Everything wet (echoes and reverb) passes this low-pass on the way out, so the tails stay soft and dark.
+const WET_LP = 1600;
 const DEFAULTS = { voice: 'soft', effect: 'distant', speed: 0.85 };
 
 const kokoroId = (v) => VOICES[v] || (/^[a-z]{2}_[a-z]+$/.test(v || '') ? v : VOICES[DEFAULTS.voice]);
@@ -235,7 +237,9 @@ export class VoiceLayer {
     const conv = ctx.createConvolver(); conv.buffer = this.rooms.get(fx.room);
     const pre = ctx.createDelay(1); pre.delayTime.value = fx.predelay || 0.02;
     const wet = ctx.createGain(); wet.gain.value = fx.wet;
-    pan.connect(pre).connect(conv).connect(wet).connect(out);
+    const wetLp = ctx.createBiquadFilter(); wetLp.type = 'lowpass'; wetLp.frequency.value = Math.min(WET_LP, fx.lp); wetLp.Q.value = 0.5;
+    wetLp.connect(out);
+    pan.connect(pre).connect(conv).connect(wet).connect(wetLp);
 
     let tail = fx.room;
     if (fx.echo) {
@@ -245,13 +249,13 @@ export class VoiceLayer {
       const l = ctx.createDelay(2); l.delayTime.value = time;
       const r = ctx.createDelay(2); r.delayTime.value = time;
       const g = ctx.createGain(); g.gain.value = fb;
-      const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 2400; // each repeat a little darker
+      const tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 1400; // each repeat darker (damped)
       const pl = ctx.createStereoPanner(); pl.pan.value = -0.7;
       const pr = ctx.createStereoPanner(); pr.pan.value = 0.7;
       pan.connect(send).connect(l);
       l.connect(r); r.connect(tone).connect(g).connect(l);
       l.connect(pl); r.connect(pr);
-      for (const p of [pl, pr]) { p.connect(out); p.connect(conv); }
+      for (const p of [pl, pr]) { p.connect(wetLp); p.connect(conv); }
       tail += time * 2 * Math.ceil(Math.log(0.01) / Math.log(fb));
     }
 
