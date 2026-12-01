@@ -106,6 +106,11 @@ export async function openFiles(files) {
   // Only a tag file: attach it to the book that's already open.
   const current = await idbGet('current').catch(() => null);
   if (!current) throw new Error('Open the book’s .epub first (you can pick it together with the tag file).');
+  // A tag file made from a different book would silently reopen the old book with the wrong tags.
+  if (sidecar.book?.sha256 && current.sha && sidecar.book.sha256 !== current.sha) {
+    const which = sidecar.book.title ? `“${sidecar.book.title}”` : 'a different book';
+    throw new Error(`${jsonFile.name} is the tag file for ${which}, not the book that’s open. Pick that book’s .epub together with the .json (Ctrl-click both).`);
+  }
   current.sidecar = sidecar;
   current.sidecarName = jsonFile.name;
   await idbPut('current', current);
