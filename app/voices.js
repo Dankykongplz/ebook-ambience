@@ -29,12 +29,12 @@ export const VOICES = {
 // length in seconds. echo: [delay s, feedback]. pitch: playback rate (lower is
 // deeper and slower). pan: -1 left .. 1 right, 'drift' moves across.
 export const EFFECTS = {
-  distant: { hp: 250, lp: 1300, dry: 0.12, wet: 1.1, room: 5, predelay: 0.08, echo: [0.26, 0.35], pitch: 0.94, gain: 1.6 },
-  whisper: { hp: 350, lp: 4500, dry: 0.9, wet: 0.4, room: 2.5, echo: [0.2, 0.25], pan: 'drift', pitch: 1, gain: 0.9 },
-  echo:    { hp: 200, lp: 2200, dry: 0.55, wet: 0.6, room: 4, echo: [0.28, 0.45], pitch: 0.96, gain: 1.05 },
-  wall:    { hp: 90, lp: 450, dry: 0.85, wet: 0.4, room: 2, echo: [0.16, 0.25], pitch: 0.97, gain: 1.7 },
-  radio:   { hp: 600, lp: 2400, dry: 1.0, wet: 0.2, room: 2, echo: [0.22, 0.25], crunch: true, pitch: 1, gain: 0.75 },
-  inside:  { hp: 120, lp: 3200, dry: 0.7, wet: 0.7, room: 4, echo: [0.22, 0.35], pitch: 0.9, gain: 0.95 }, // in your head
+  distant: { hp: 250, lp: 1300, dry: 0.12, wet: 1.1, room: 2.5, predelay: 0.08, echo: [0.26, 0.35], pitch: 0.94, gain: 1.6 },
+  whisper: { hp: 350, lp: 4500, dry: 0.9, wet: 0.4, room: 1.25, echo: [0.2, 0.25], pan: 'drift', pitch: 1, gain: 0.9 },
+  echo:    { hp: 200, lp: 2200, dry: 0.55, wet: 0.6, room: 2, echo: [0.28, 0.45], pitch: 0.96, gain: 1.05 },
+  wall:    { hp: 90, lp: 450, dry: 0.85, wet: 0.4, room: 1, echo: [0.16, 0.25], pitch: 0.97, gain: 1.7 },
+  radio:   { hp: 600, lp: 2400, dry: 1.0, wet: 0.2, room: 1, echo: [0.22, 0.25], crunch: true, pitch: 1, gain: 0.75 },
+  inside:  { hp: 120, lp: 3200, dry: 0.7, wet: 0.7, room: 2, echo: [0.22, 0.35], pitch: 0.9, gain: 0.95 }, // in your head
 };
 // Everything wet (echoes and reverb) passes this low-pass on the way out, so the tails stay soft and dark.
 const WET_LP = 1600;
