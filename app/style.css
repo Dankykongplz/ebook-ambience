@@ -19,7 +19,7 @@ body {
 .controls { display: flex; align-items: center; gap: 10px; }
 button, select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; cursor: pointer; }
 #toc { max-width: 260px; }
-.sound.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+#pause.on, .sound.on { background: var(--accent); color: #fff; border-color: var(--accent); }
 .vol { display: flex; align-items: center; gap: 4px; }
 .vol input { width: 100px; accent-color: var(--accent); }
 .bar { position: relative; }

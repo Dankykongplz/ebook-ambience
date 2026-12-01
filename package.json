@@ -12,7 +12,8 @@
     "test:score": "node tests/score.mjs http://localhost:8000",
     "samples:score": "node tools/record_score_samples.mjs http://localhost:8000 samples/score 14",
     "test:wpm": "node tests/wpm-test.mjs http://localhost:8000",
-    "test:voices": "node tests/voices.mjs http://localhost:8000"
+    "test:voices": "node tests/voices.mjs http://localhost:8000",
+    "test:pause": "node tests/pause.mjs http://localhost:8000"
   },
   "devDependencies": {
     "playwright": "^1.63.0"

@@ -40,6 +40,7 @@ rendition.hooks.content.register((contents) => {
 });
 
 // ---------- reading cursor ----------
+let paused = false, pausedAt = 0; // the Pause button: everything stops until Resume
 const pace = new Pace(+(params.get('wpm') || store.get('wpm', 230)));
 pace.fixed = params.has('wpm') || store.get('wpmFixed', false);
 const START_DELAY = 1.5; // seconds to take in a new page before reading starts
@@ -59,6 +60,7 @@ reader.pace = pace;
 window.rendition = rendition;
 
 function cursorWords(now = performance.now()) {
+  if (paused) now = Math.min(now, pausedAt); // the cursor stands still while paused
   const secs = Math.max(0, (now - reader.shownAt) / 1000 - reader.delay);
   return Math.min(reader.page?.words ?? 0, reader.anchor + (secs / 60) * pace.wpm);
 }
@@ -87,7 +89,7 @@ function setScene(scene, source) {
 // are only marked as done (used when jumping forward with a tap).
 function advance(silent = false) {
   const page = reader.page;
-  if (!page) return;
+  if (!page || paused) return;
   const at = cursorWords();
   for (const m of page.markers) {
     if (m.pos > at || reader.fired.has(m.el)) continue;
@@ -183,6 +185,7 @@ $('next').addEventListener('click', next);
 const onKey = (e) => {
   if (e.key === 'ArrowLeft') rendition.prev();
   if (e.key === 'ArrowRight' || e.key === ' ') next();
+  if ((e.key === 'p' || e.key === 'P') && !e.target?.closest?.('input, textarea, select')) togglePause();
   noteActivity();
 };
 document.addEventListener('keyup', onKey);
@@ -238,6 +241,7 @@ let idleSeconds = urlIdle !== null ? +urlIdle : +store.get('idle', 180);
 if ([...$('idle').options].some((o) => o.value === String(idleSeconds))) $('idle').value = String(idleSeconds);
 let idleTimer = null;
 function noteActivity() {
+  if (paused) { render(); return; } // only Resume brings the sound back
   engine.setActive(true);
   clearTimeout(idleTimer);
   if (idleSeconds > 0) idleTimer = setTimeout(() => { engine.setActive(false); render(); }, idleSeconds * 1000);
@@ -248,6 +252,32 @@ rendition.on('touchstart', noteActivity);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) engine.setActive(false); else noteActivity();
 });
+
+// ---------- pause button ----------
+// Pauses the ambience, score and spoken words together (they all follow engine.active),
+// and freezes the reading cursor so no cues fire. Resume carries on from the same spot.
+function togglePause() {
+  if (!paused) {
+    paused = true;
+    pausedAt = performance.now();
+    reader.testedPage = true; // time spent paused doesn't count toward learning reading speed
+    clearTimeout(idleTimer);
+    engine.setActive(false);
+  } else {
+    const now = performance.now();
+    const words = cursorWords(now);
+    const readSecs = Math.max(0, (pausedAt - reader.shownAt) / 1000);
+    paused = false;
+    reader.anchor = words;
+    reader.delay = Math.max(0, reader.delay - readSecs); // a fresh page still gets its moment to settle
+    reader.shownAt = now;
+    reader.testedPage = true; // nor does the time before it on this page
+    noteActivity();
+  }
+  render();
+}
+$('pause').addEventListener('click', togglePause);
+window.togglePause = togglePause; // console and tests
 $('idle').addEventListener('change', (e) => { idleSeconds = +e.target.value; store.set('idle', idleSeconds); noteActivity(); });
 
 // ---------- controls ----------
@@ -381,6 +411,9 @@ function render() {
   $('sound').classList.toggle('on', engine.enabled);
   $('sound').classList.toggle('off', !engine.enabled);
   $('sound').setAttribute('aria-pressed', String(engine.enabled));
+  setLabel($('pause'), paused ? '▶' : '⏸', paused ? 'Resume' : 'Pause');
+  $('pause').classList.toggle('on', paused);
+  $('pause').setAttribute('aria-pressed', String(paused));
   $('sceneHold').classList.toggle('on', reader.pinned === 'hold');
   $('sceneHold').setAttribute('aria-pressed', String(reader.pinned === 'hold'));
   if (document.activeElement !== $('wpm')) $('wpm').value = pace.wpm;
@@ -391,7 +424,8 @@ function render() {
     renderLayers(s.ambience?.layers || {});
   }
   let status;
-  if (!engine.enabled) status = waitingToStart ? 'Tap anywhere to start the sound' : 'Turn sound on to hear the scene';
+  if (paused) status = 'Paused · press Resume to carry on';
+  else if (!engine.enabled) status = waitingToStart ? 'Tap anywhere to start the sound' : 'Turn sound on to hear the scene';
   else if (!engine.active) status = 'Paused while you are away';
   else status = `Playing · reading ${reader.para?.id || '…'} · ${pace.wpm} wpm`;
   $('status').textContent = status;
