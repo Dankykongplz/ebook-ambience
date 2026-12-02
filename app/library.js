@@ -162,11 +162,31 @@ async function ensureTags(saved, notices) {
   }
 }
 
+// ?book=<name> opens shelf/<name>.epub (and shelf/<name>.ambience.json if there)
+// from the server, so a bookmarked link opens that book on any device.
+// shelf/ is gitignored: it holds the reader's own books.
+async function openFromShelf(name) {
+  const saved = await idbGet('current').catch(() => null);
+  if (saved?.name === `${name}.epub`) return; // already open: keep its tags and place
+  const get = async (file) => {
+    const res = await fetch(`shelf/${encodeURIComponent(file)}`);
+    return res.ok ? new File([await res.blob()], file) : null;
+  };
+  const [epub, tags] = await Promise.all([get(`${name}.epub`), get(`${name}.ambience.json`)]);
+  if (!epub) throw new Error(`shelf/${name}.epub is not on the server.`);
+  await openFiles(tags ? [epub, tags] : [epub]);
+}
+
 async function load() {
   const params = new URLSearchParams(location.search);
+  const shelfName = params.get('book');
+  let shelfError = null;
+  if (shelfName && shelfName !== 'builtin') {
+    await openFromShelf(shelfName).catch((err) => { shelfError = err.message; });
+  }
   const saved = params.get('book') === 'builtin' ? null : await idbGet('current').catch(() => null);
   if (saved) {
-    const notices = [];
+    const notices = shelfError ? [shelfError] : [];
     await ensureTags(saved, notices);
     const side = saved.sidecar;
     if (!side) {
@@ -196,7 +216,7 @@ async function load() {
     fetch('book/scenes.json').then((r) => r.json()),
     fetch('book/score.json').then((r) => r.json()).catch(() => ({ cues: [] })),
   ]);
-  return { kind: 'builtin', key: 'moby', epub: 'book/moby-dick.epub', scenesDoc, scoreCues: score.cues || [], tagged: true, autoTagged: false, notices: [] };
+  return { kind: 'builtin', key: 'moby', epub: 'book/moby-dick.epub', scenesDoc, scoreCues: score.cues || [], tagged: true, autoTagged: false, notices: shelfError ? [shelfError] : [] };
 }
 
 export const currentBook = await load();

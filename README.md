@@ -88,6 +88,13 @@ open). `--dry-run` prints a rough cost first. With Claude Opus 5.5 it is about
 40 cents per 6,000 words, so around $5 for a 90,000-word novel. `--chapters 3-10` tags part of a book (the
 numbers come from `--dry-run`).
 
+### Books on the server (`shelf/`)
+
+To open a book on another device without picking files there, put
+`<name>.epub` (and `<name>.ambience.json`, if you have one) in `shelf/` next to
+`index.html`, then open `http://localhost:8000/?book=<name>`. Bookmark that
+link. `shelf/` is gitignored, so your books never get committed.
+
 What works and what doesn't:
 
 - **DRM-free EPUBs** work: Project Gutenberg, Standard Ebooks, Calibre

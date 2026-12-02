@@ -5,3 +5,4 @@ __pycache__/
 book/scenes.generated.json
 tests/score-screenshot.png
 tests/wpm-test-*.png
+shelf/
