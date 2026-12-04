@@ -5,6 +5,7 @@ import './score.js';
 import './auto-tag-ui.js';
 import { currentBook, assignParagraphIds, openFiles, closeUserBook } from './library.js';
 import { setupWpmTest } from './wpm-test.js';
+import { VoiceLayer } from './voices.js';
 
 const $ = (id) => document.getElementById(id);
 const STORE = 'ebook-ambience:';
@@ -22,6 +23,8 @@ const scenesDoc = currentBook.scenesDoc;
 const scenes = scenesDoc.scenes;
 const cues = scenesDoc.cues || [];
 const sceneById = Object.fromEntries(scenes.map((s) => [s.id, s]));
+const voices = new VoiceLayer(engine, scenesDoc.voices, { mode: params.get('voice') });
+window.voices = voices; // used by the browser test
 
 const book = ePub(currentBook.epub);
 const cfiKey = currentBook.kind === 'builtin' ? 'cfi' : `cfi:${currentBook.key}`;
@@ -90,7 +93,9 @@ function advance(silent = false) {
     if (m.pos > at || reader.fired.has(m.el)) continue;
     reader.fired.add(m.el);
     if (m.kind === 'scene') setScene(sceneById[m.id], 'auto');
-    else if (!silent) engine.playCue(cues[m.index].sound);
+    else if (silent) continue;
+    else if (m.kind === 'voice') voices.say(m.index);
+    else engine.playCue(cues[m.index].sound);
   }
   // paragraph under the cursor, for display
   let para = page.paragraphs[0];
@@ -128,6 +133,7 @@ rendition.on('relocated', (loc) => {
   reader.para = null;
   // A re-layout keeps the scene that is playing; the reading cursor picks up from the page top.
   if (!wasRelayout) setScene(sceneById[page.sceneAtStart] || sceneBeforeChapter(page.chapter), 'auto');
+  voices.prepareChapter(page.chapter);
   advance();
 
   store.set(cfiKey, loc.start.cfi);
@@ -140,7 +146,7 @@ rendition.on('click', (e) => {
   noteActivity();
   const page = reader.page;
   if (!page || !e.target.closest) return;
-  const cueEl = e.target.closest('.cue');
+  const cueEl = e.target.closest('.cue, .voice');
   const p = e.target.closest('p[data-pid]');
   if (!cueEl && !p) return;
   const target = cueEl || p;
@@ -156,7 +162,8 @@ rendition.on('click', (e) => {
   setScene(scene, 'auto');
   if (cueEl) {
     reader.fired.add(cueEl);
-    engine.playCue(cues[+cueEl.dataset.cue].sound);
+    if (cueEl.dataset.voice !== undefined) voices.say(+cueEl.dataset.voice);
+    else engine.playCue(cues[+cueEl.dataset.cue].sound);
   }
   advance(true);
 });
@@ -292,6 +299,16 @@ $('mood').addEventListener('change', (e) => { engine.setMoodEnabled(e.target.che
 $('recorded').checked = store.get('recorded', true);
 engine.setUseRecorded($('recorded').checked);
 $('recorded').addEventListener('change', (e) => { engine.setUseRecorded(e.target.checked); store.set('recorded', e.target.checked); });
+
+// Spoken words: on by default, but the voice only downloads for books that have them.
+$('voicesOn').checked = store.get('voicesOn', true);
+$('voicesVolume').value = store.get('voicesVolume', voices.volume);
+voices.setVolume(+$('voicesVolume').value);
+voices.enabled = $('voicesOn').checked;
+$('voicesOn').addEventListener('change', (e) => { voices.setEnabled(e.target.checked); store.set('voicesOn', e.target.checked); if (e.target.checked && reader.page) voices.prepareChapter(reader.page.chapter); });
+$('voicesVolume').addEventListener('input', (e) => { voices.setVolume(+e.target.value); store.set('voicesVolume', +e.target.value); });
+const renderVoices = () => { $('voicesInfo').textContent = voices.describe(); $('voicesRow').hidden = voices.state === 'none'; };
+voices.onChange(renderVoices); renderVoices();
 
 $('debug').checked = store.get('debug', true);
 $('card').hidden = !$('debug').checked;

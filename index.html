@@ -26,6 +26,10 @@
     <label class="vol">Background loops <input id="loopsVolume" type="range" min="0" max="1" step="0.01" aria-label="Background loops volume"></label>
     <label class="vol">Effects <input id="effectsVolume" type="range" min="0" max="1" step="0.01" aria-label="Effects volume"></label>
   </div>
+  <div id="voicesRow" class="voices-row">
+    <label title="A few words from the book, spoken by an AI voice with an echo. Downloads the voice (about 90 MB) once."><input id="voicesOn" type="checkbox" checked> Spoken words <span id="voicesInfo" class="hint"></span></label>
+    <label class="vol">Voice <input id="voicesVolume" type="range" min="0" max="1.5" step="0.01" aria-label="Spoken words volume"></label>
+  </div>
   <label><input id="mood" type="checkbox"> Ambience mood chord</label>
   <label title="Recorded sounds (see Sound credits). Off plays the synthesized versions."><input id="recorded" type="checkbox" checked> Recorded sounds <span id="recordedInfo" class="hint"></span></label>
   <a class="credits" href="credits.html" target="_blank" rel="noopener">Sound credits</a>

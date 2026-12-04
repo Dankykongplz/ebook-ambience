@@ -571,5 +571,54 @@
       "phrase": "parted the weather-sheet",
       "sound": "creak"
     }
-  ]
+  ],
+  "voices": [
+    {
+      "at": "c1-p0",
+      "phrase": "Call me Ishmael",
+      "voice": "soft",
+      "effect": "distant"
+    },
+    {
+      "at": "c1-p14",
+      "phrase": "one grand hooded phantom",
+      "say": "phantom",
+      "voice": "soft",
+      "effect": "distant"
+    },
+    {
+      "at": "c3-p62",
+      "phrase": "Who-e debel you?",
+      "voice": "soft",
+      "effect": "distant"
+    },
+    {
+      "at": "c4-p2",
+      "phrase": "seemed closely seated by my bed-side",
+      "say": "by my bedside",
+      "voice": "soft",
+      "effect": "distant"
+    },
+    {
+      "at": "c7-p2",
+      "phrase": "SACRED TO THE MEMORY",
+      "say": "Sacred to the memory",
+      "voice": "soft",
+      "effect": "distant"
+    },
+    {
+      "at": "c9-p24",
+      "phrase": "Woe to him",
+      "voice": "soft",
+      "effect": "distant"
+    },
+    {
+      "at": "c10-p4",
+      "phrase": "phantoms gathering round the casements",
+      "say": "phantoms",
+      "voice": "soft",
+      "effect": "distant"
+    }
+  ],
+  "voicesKey": "Voices speak a few words aloud (AI voice + effect) when the reader reaches `phrase` in paragraph `at`. `say` overrides the words spoken. voice: woman, man, soft, deep, girl, british-woman, british-man, old (or a Kokoro id). effect: distant, whisper, echo, wall, radio, inside."
 }
